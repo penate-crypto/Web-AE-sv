@@ -1,0 +1,2377 @@
+[
+ {
+  "id": "q1",
+  "cat": "JRV e Instalación",
+  "q": "¿A qué hora deben presentarse obligatoriamente los miembros de la JRV para su instalación legal según el Código Electoral?",
+  "ctx": "Conforme al Art. 190 del Código Electoral, la preparación de la mesa debe iniciar previo a la apertura ciudadana.",
+  "ops": [
+   "A las 05:00 AM",
+   "A las 06:00 AM",
+   "A las 06:30 AM",
+   "A las 07:00 AM"
+  ],
+  "ok": 1,
+  "exp": "El Art. 190 del Código Electoral establece que las Juntas Receptoras de Votos se instalarán a las 06:00 horas del día señalado para la elección.",
+  "ref": "Código Electoral Art. 190",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 190",
+  "pag": 72,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q2",
+  "cat": "JRV e Instalación",
+  "q": "¿Con qué número mínimo de miembros propietarios puede instalarse y funcionar válidamente una Junta Receptora de Votos?",
+  "ctx": "En caso de inasistencia de algunos integrantes designados por el TSE.",
+  "ops": [
+   "Con 2 miembros",
+   "Con mínimo 3 miembros",
+   "Únicamente con los 5 miembros completos",
+   "Con 4 miembros"
+  ],
+  "ok": 1,
+  "exp": "El Art. 100 del Código Electoral dice que las Juntas Receptoras de Votos podrán instalarse con un mínimo de tres miembros propietarios (de un máximo de cinco).",
+  "ref": "Código Electoral Art. 100",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 100",
+  "pag": 41,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q3",
+  "cat": "Votación y Sufragio",
+  "q": "¿Cuál es el único documento legalmente válido para que un ciudadano vote en las elecciones nacionales en El Salvador?",
+  "ctx": "Un elector se presenta a la mesa electoral solicitando emitir el sufragio.",
+  "ops": [
+   "Licencia de conducir vigente",
+   "Pasaporte ordinario",
+   "Documento Único de Identidad (DUI) vigente",
+   "Carné electoral histórico"
+  ],
+  "ok": 2,
+  "exp": "El Art. 31 del Código Electoral estipula que el Documento Único de Identidad (DUI) vigente es el único que acredita al ciudadano o ciudadana para emitir el voto.",
+  "ref": "Código Electoral Art. 31",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 31",
+  "pag": 13,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q4",
+  "cat": "Calificación de Votos",
+  "q": "¿Cómo debe calificarse el siguiente voto según la legislación electoral salvadoreña?",
+  "ctx": "En una papeleta de elección presidencial, el elector marcó con una cruz perfectamente clara sobre la bandera de un solo partido político contendiente.",
+  "ops": [
+   "VOTO VÁLIDO",
+   "VOTO NULO",
+   "VOTO IMPUGNADO",
+   "ABSTENCIÓN"
+  ],
+  "ok": 0,
+  "exp": "El Art. 205 del Código Electoral determina que es voto válido cuando la voluntad del votante esté claramente determinada por cualquier marca sobre la bandera del partido.",
+  "ref": "Código Electoral Art. 205",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 205",
+  "pag": 79,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q5",
+  "cat": "Calificación de Votos",
+  "q": "¿Cómo debe calificarse el siguiente voto según la legislación electoral salvadoreña?",
+  "ctx": "El elector marcó con una cruz sobre la bandera del Partido A y también marcó con una cruz sobre la bandera del Partido B (ambos partidos NO están coaligados).",
+  "ops": [
+   "VOTO VÁLIDO (se divide entre dos)",
+   "VOTO NULO",
+   "VOTO IMPUGNADO",
+   "ABSTENCIÓN"
+  ],
+  "ok": 1,
+  "exp": "El Art. 207 lit. a del Código Electoral establece que el voto será nulo cuando en la papeleta apareciere claramente marcada la intención de voto en dos o más banderas de partidos no coaligados.",
+  "ref": "Código Electoral Art. 207 lit. a",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 207 lit. a",
+  "pag": 80,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q6",
+  "cat": "Calificación de Votos",
+  "q": "¿Cómo debe calificarse una papeleta que contiene frases o dibujos obscenos e insultos?",
+  "ctx": "Durante el escrutinio preliminar aparece una papeleta con insultos y dibujos grotescos sobre los candidatos.",
+  "ops": [
+   "VOTO VÁLIDO",
+   "VOTO NULO",
+   "ABSTENCIÓN",
+   "VOTO IMPUGNADO"
+  ],
+  "ok": 1,
+  "exp": "El Art. 207 lit. h del Código Electoral establece expresamente la nulidad del voto si la papeleta contiene palabras o figuras obscenas.",
+  "ref": "Código Electoral Art. 207 lit. h",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 207 lit. h",
+  "pag": 80,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q7",
+  "cat": "Derechos y Permisos",
+  "q": "Según el Art. 113 del Código Electoral, ¿qué tipo de permiso laboral tienen por ley los ciudadanos nombrados para integrar una JRV?",
+  "ctx": "Un empleador privado amenaza con descontar el día de salario a un empleado que asistirá a capacitarse y servir en la JRV.",
+  "ops": [
+   "Permiso sin goce de sueldo",
+   "Permiso obligatorio con goce de sueldo durante capacitación, elección y día posterior",
+   "Únicamente medio día de descanso",
+   "No tienen ningún permiso garantizado"
+  ],
+  "ok": 1,
+  "exp": "El Art. 113 obliga a todo empleador público o privado a conceder permiso con goce de sueldo durante la capacitación, el desempeño de las funciones electorales (incluido el escrutinio final) y el día siguiente a la elección.",
+  "ref": "Código Electoral Art. 113",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 113",
+  "pag": 44,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q8",
+  "cat": "Seguridad Electoral",
+  "q": "¿Quiénes son los únicos autorizados para portar armas dentro de un centro de votación en El Salvador?",
+  "ctx": "Un vigilante o guardaespaldas privado desea ingresar armado al aula electoral.",
+  "ops": [
+   "Cualquier persona con matrícula y licencia de portación",
+   "Los vigilantes de partidos políticos",
+   "Únicamente los miembros de la Policía Nacional Civil (PNC) en servicio",
+   "Los miembros de la JRV"
+  ],
+  "ok": 2,
+  "exp": "El Art. 290 del Código Electoral prohíbe taxativamente la portación de armas de cualquier naturaleza, a excepción de los miembros de la PNC encargados del orden público.",
+  "ref": "Código Electoral Art. 290",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 290",
+  "pag": 108,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q9",
+  "cat": "Horarios y Procedimiento",
+  "q": "¿A qué hora concluye oficialmente la votación ciudadana según el Código Electoral salvadoreño?",
+  "ctx": "Son las 17:00 horas (5:00 PM) y el Presidente de la JRV debe ordenar el cierre.",
+  "ops": [
+   "A las 16:00 horas (4:00 PM)",
+   "A las 17:00 horas (5:00 PM)",
+   "A las 18:00 horas (6:00 PM)",
+   "Cuando se agote el padrón"
+  ],
+  "ok": 1,
+  "exp": "El Art. 198 del Código Electoral establece que la votación será continua y terminará a las diecisiete horas (5:00 PM).",
+  "ref": "Código Electoral Art. 198",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 198",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q10",
+  "cat": "Calificación de Votos",
+  "q": "¿Cómo se califica el voto si el elector marca dos banderas que conforman una COALICIÓN legalmente inscrita?",
+  "ctx": "El Partido X y el Partido Y van en coalición oficial. El elector marcó ambas banderas en la misma papeleta.",
+  "ops": [
+   "VOTO NULO",
+   "VOTO VÁLIDO para la coalición",
+   "VOTO IMPUGNADO",
+   "ABSTENCIÓN"
+  ],
+  "ok": 1,
+  "exp": "El Art. 207 inc. final del Código Electoral dispone expresamente que NO será nulo el voto cuando se hayan marcado dos o más banderas de partidos en coalición legal inscrita.",
+  "ref": "Código Electoral Art. 207 inc. final",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 207 inc. final",
+  "pag": 80,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q11",
+  "cat": "Escrutinio y Documentación",
+  "q": "¿Qué debe hacerse primero al cerrar la votación a las 5:00 PM antes de abrir la urna de votos?",
+  "ctx": "La JRV inicia las operaciones preliminares del escrutinio (Art. 200).",
+  "ops": [
+   "Abrir la urna de inmediato",
+   "Contar e inutilizar las papeletas sobrantes y las inutilizadas y guardarlas",
+   "Firmar las actas en blanco",
+   "Ingresar datos a la computadora"
+  ],
+  "ok": 1,
+  "exp": "El Art. 200 lit. a del Código Electoral ordena que lo primero es contar las papeletas sobrantes e inutilizadas, consignar el número en el acta, inutilizarlas, empaquetarlas y guardarlas.",
+  "ref": "Código Electoral Art. 200 lit. a",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 200 lit. a",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q12",
+  "cat": "Seguridad y Sanciones",
+  "q": "¿Qué período comprende la prohibición de venta y consumo de bebidas embriagantes (Ley Seca)?",
+  "ctx": "Aplicación del Art. 284 del Código Electoral para eventos comiciales.",
+  "ops": [
+   "Solo el domingo de votación",
+   "El día anterior a la elección, el de la votación y el día siguiente",
+   "Una semana antes",
+   "Desde el viernes hasta el lunes"
+  ],
+  "ok": 1,
+  "exp": "El Art. 284 del Código Electoral prohíbe la venta, distribución y consumo de bebidas embriagantes el día anterior a la elección, el de la votación y el siguiente.",
+  "ref": "Código Electoral Art. 284",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 284",
+  "pag": 107,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q13",
+  "cat": "Fiscalización Partidaria",
+  "q": "¿Qué derecho tienen los vigilantes de partidos políticos acreditados ante una JRV?",
+  "ctx": "Un vigilante exige manipular directamente las papeletas de la urna.",
+  "ops": [
+   "Voto en las decisiones de la mesa y conteo de votos",
+   "Derecho únicamente a voz y fiscalización visual, sin manipular papeletas ni urnas",
+   "Mando sobre la Policía Nacional Civil",
+   "Llenado de las actas oficiales"
+  ],
+  "ok": 1,
+  "exp": "Los Arts. 127 y 128 señalan que los vigilantes participan con derecho únicamente a voz y fiscalización, siendo potestad exclusiva de la JRV la conducción del acto.",
+  "ref": "Código Electoral Arts. 127 y 128",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 127",
+  "pag": 49,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q14",
+  "cat": "Votación y Sufragio",
+  "q": "Después de que el votante firma o pone su huella en el padrón de firma, ¿dónde se le coloca preferiblemente la marca de tinta indeleble?",
+  "ctx": "El votante acaba de depositar sus papeletas y firmar el padrón de firma.",
+  "ops": [
+   "En el dedo meñique de la mano izquierda",
+   "En el dedo pulgar de la mano derecha",
+   "En el dorso de la mano",
+   "En cualquier uña"
+  ],
+  "ok": 1,
+  "exp": "El Art. 197 del Código Electoral ordena poner una marca visible e indeleble preferiblemente en el dedo pulgar de la mano derecha. A quien carezca de ambas manos se le marca en un lugar visible del cuerpo.",
+  "ref": "Código Electoral Art. 197 inc. final",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 197 inc. final",
+  "pag": 75,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q15",
+  "cat": "Organismos Electorales",
+  "q": "¿Cuál es la jerarquía correcta de los organismos electorales temporales en El Salvador?",
+  "ctx": "Estructura establecida en el Art. 38 del Código Electoral.",
+  "ops": [
+   "JRV -> JEM -> JED -> TSE",
+   "TSE -> JED -> JEM -> JRV",
+   "JED -> TSE -> JRV -> JEM",
+   "Alcaldías -> JEM -> JRV"
+  ],
+  "ok": 1,
+  "exp": "El Art. 38 del Código Electoral establece la jerarquía descendente: a) TSE (permanente), b) JED (departamental), c) JEM (municipal) y d) JRV (mesas receptoras).",
+  "ref": "Código Electoral Art. 38",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 38",
+  "pag": 15,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q16",
+  "cat": "Calificación de Votos",
+  "q": "¿Cómo se califica una papeleta introducida en la urna totalmente en blanco (sin ninguna marca)?",
+  "ctx": "Escrutinio preliminar de una urna con papeletas depositadas sin señal.",
+  "ops": [
+   "VOTO VÁLIDO para el partido oficialista",
+   "ABSTENCIÓN (se anota en su casilla del acta)",
+   "VOTO NULO",
+   "VOTO IMPUGNADO"
+  ],
+  "ok": 1,
+  "exp": "El Art. 203 del Código Electoral dice que se entienden como abstenciones las papeletas depositadas que no tengan marca alguna. Las papeletas sobrantes nunca se cuentan como abstenciones.",
+  "ref": "Código Electoral Art. 203",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 203",
+  "pag": 79,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q17",
+  "cat": "Procedimiento de Votación",
+  "q": "¿En qué momento se le debe aplicar la tinta indeleble al votante?",
+  "ctx": "Procedimiento regular de la mesa de votación conforme al Art. 197.",
+  "ops": [
+   "Al llegar al centro escolar",
+   "Antes de recibir las papeletas de votación",
+   "Inmediatamente después de haber depositado el voto en la urna y firmado el padrón",
+   "Al salir a la calle"
+  ],
+  "ok": 2,
+  "exp": "El Art. 197 manda que, inmediatamente después de votar, el votante firme o ponga su huella en el padrón de firma y luego se le ponga la marca indeleble, preferiblemente en el pulgar derecho; después se le devuelve el DUI.",
+  "ref": "Código Electoral Art. 197 inc. final",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 197 inc. final",
+  "pag": 75,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q18",
+  "cat": "Sanciones Electorales",
+  "q": "¿Qué consecuencia legal tiene para un ciudadano no concurrir a desempeñar el cargo en JRV habiendo sido legalmente notificado y sin excusa legal comprobada?",
+  "ctx": "Inasistencia injustificada de miembros seleccionados por el TSE.",
+  "ops": [
+   "Ninguna, el cargo es totalmente opcional",
+   "Multa administrativa impuesta por el TSE y restricciones administrativas temporales",
+   "Detención policial inmediata el lunes",
+   "Inhabilitación de por vida"
+  ],
+  "ok": 1,
+  "exp": "El Art. 242 del Código Electoral establece multa a quienes sin causa legal no concurran a desempeñar los cargos para los que fueron designados en organismos electorales.",
+  "ref": "Código Electoral Art. 242",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 242",
+  "pag": 94,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q19",
+  "cat": "Escrutinio y Calificación",
+  "q": "¿Quién tiene la facultad legal exclusiva de calificar los votos durante el escrutinio de la JRV?",
+  "ctx": "Discusión en mesa entre miembros y vigilantes de partidos políticos.",
+  "ops": [
+   "Los vigilantes de los partidos políticos",
+   "El delegado de la PNC",
+   "Los miembros de la JRV, en presencia de los vigilantes",
+   "El observador internacional"
+  ],
+  "ok": 2,
+  "exp": "El Art. 200 del Código Electoral establece que los miembros de la JRV, con la presencia de los vigilantes, separan y cuentan los votos válidos, impugnados, nulos y las abstenciones. Los vigilantes solo tienen derecho a voz (Art. 127).",
+  "ref": "Código Electoral Art. 200 lit. b",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 200 lit. b",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q20",
+  "cat": "Calificación de Votos",
+  "q": "¿Cómo se califica el voto si la marca del votante sobrepasa ligeramente el marco de la bandera pero sin tocar ninguna otra bandera vecina?",
+  "ctx": "El elector marcó con una 'X' grande sobre la bandera del partido pero una esquina del trazo sale unos milímetros fuera del recuadro.",
+  "ops": [
+   "VOTO NULO",
+   "VOTO VÁLIDO (prevalece la intención indudable del elector)",
+   "VOTO IMPUGNADO",
+   "ABSTENCIÓN"
+  ],
+  "ok": 1,
+  "exp": "El Art. 205 del Código Electoral considera válido el voto cuando la voluntad del votante está claramente determinada por cualquier marca sobre la bandera o la fotografía del candidato.",
+  "ref": "Código Electoral Art. 205",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 205",
+  "pag": 79,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q21",
+  "cat": "Voto Asistido",
+  "q": "¿En qué caso se permite el voto asistido para un ciudadano?",
+  "ctx": "Un elector no vidente o con discapacidad motriz severa se presenta a votar a la JRV.",
+  "ops": [
+   "En ningún caso, el voto es estrictamente individual sin excepciones",
+   "Cuando por su discapacidad necesita ayuda: puede acompañarlo un familiar o persona de confianza que se identifique con su DUI",
+   "Para cualquier persona que lo solicite por prisa",
+   "Solo si el Presidente de la JRV marca la papeleta"
+  ],
+  "ok": 1,
+  "exp": "El instructivo 2027 (Caso 3) indica que la persona con discapacidad que necesite asistencia puede hacerse acompañar de un familiar o persona de confianza, quien debe pedir permiso a la JRV e identificarse con su DUI.",
+  "ref": "Instructivo JRV 2027, Caso 3: atención a personas con discapacidad",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Caso 3: atención a personas con discapacidad",
+  "pag": 25,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "q22",
+  "cat": "Funciones del Secretario",
+  "q": "¿Quién es la única persona encargada de firmar y sellar la papeleta de votación al reverso antes de entregarla al ciudadano?",
+  "ctx": "Art. 196 del Código Electoral respecto a las formalidades esenciales de la papeleta.",
+  "ops": [
+   "El Presidente de JRV",
+   "El Secretario de la JRV",
+   "El 1er Vocal",
+   "El Vigilante del partido que obtuvo más votos"
+  ],
+  "ok": 1,
+  "exp": "El Art. 196 inc. 2° del Código Electoral establece que el Secretario de la JRV deberá firmar y sellar la papeleta de votación y desprender la esquina correlativa.",
+  "ref": "Código Electoral Art. 196",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q23",
+  "cat": "Propaganda Electoral",
+  "q": "¿Qué prohíbe el Art. 177 del Código Electoral a los miembros propietarios y suplentes de las JRV el día de la elección?",
+  "ctx": "Un miembro de mesa viste una camiseta con los colores y logos de su partido político.",
+  "ops": [
+   "Almorzar en el centro de votación",
+   "Portar cualquier clase de símbolo o distintivo alusivo a cualquier partido político o coalición",
+   "Hablar con los vigilantes",
+   "Usar teléfono celular"
+  ],
+  "ok": 1,
+  "exp": "El Art. 177 prohíbe terminantemente a los miembros de JRV portar cualquier símbolo o distintivo partidario en los centros de votación el día de la elección.",
+  "ref": "Código Electoral Art. 177",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 177",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q24",
+  "cat": "Calificación de Votos",
+  "q": "¿Cómo se califica el voto en elecciones legislativas si el elector marca una bandera partidaria y además marca rostros de candidatos de ese mismo partido?",
+  "ctx": "El elector marcó la bandera del Partido A y dos rostros de candidatos a diputados de la lista de ese mismo Partido A.",
+  "ops": [
+   "VOTO NULO por doble marca",
+   "VOTO VÁLIDO para el partido con marcas de preferencia para dichos candidatos",
+   "VOTO IMPUGNADO",
+   "ABSTENCIÓN"
+  ],
+  "ok": 1,
+  "exp": "El Art. 185 lit. b.ii y Art. 205 lit. b y d del Código Electoral validan el voto entero para el partido y asignan las preferencias a los candidatos marcados.",
+  "ref": "Código Electoral Arts. 185 y 205",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 205",
+  "pag": 79,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "q25",
+  "cat": "Entrega y Clausura",
+  "q": "¿A quién entrega personalmente la JRV los paquetes y las actas de escrutinio al finalizar el conteo?",
+  "ctx": "Cierre de la jornada electoral conforme al Art. 210 del Código Electoral.",
+  "ops": [
+   "A los vigilantes de partidos para que se los lleven a su sede",
+   "A la Junta Electoral Municipal (JEM) mediante acta por duplicado",
+   "A la Alcaldía Municipal",
+   "A la Fiscalía General"
+  ],
+  "ok": 1,
+  "exp": "El Art. 210 del Código Electoral manda que las papeletas y actas se empacan y entregan personalmente por la JRV a la Junta Electoral Municipal (JEM) con acta por duplicado.",
+  "ref": "Código Electoral Art. 210",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 210",
+  "pag": 82,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q1",
+  "cat": "Miembros de la JRV",
+  "q": "¿Cuántos miembros propietarios integran como máximo una Junta Receptora de Votos (JRV)?",
+  "ctx": null,
+  "ops": [
+   "3 miembros propietarios.",
+   "5 miembros propietarios.",
+   "4 miembros propietarios.",
+   "6 miembros propietarios."
+  ],
+  "ok": 1,
+  "exp": "El Art. 100 del Código Electoral establece un máximo de cinco miembros propietarios (presidente, secretario, primer, segundo y tercer vocal) con sus suplentes. La JRV puede instalarse con un mínimo de tres.",
+  "ref": "Código Electoral Art. 100",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 100",
+  "pag": 41,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q2",
+  "cat": "Miembros de la JRV",
+  "q": "Después de constatar que el votante aparece en el padrón de búsqueda y no tiene marca de tinta, ¿qué hace el presidente de la JRV?",
+  "ctx": null,
+  "ops": [
+   "Le marca el dedo con tinta indeleble.",
+   "Le entrega las papeletas.",
+   "Sella el nombre del votante en el padrón de búsqueda.",
+   "Le pide que firme el padrón de búsqueda."
+  ],
+  "ok": 2,
+  "exp": "El Art. 196 del Código Electoral dice que, verificado lo anterior, se sella el nombre del votante en el padrón de búsqueda, sin que el sello abarque otros nombres.",
+  "ref": "Código Electoral Art. 196",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q3",
+  "cat": "Miembros de la JRV",
+  "q": "¿Cuál es el rol principal del Secretario de la JRV durante la recepción de votos?",
+  "ctx": null,
+  "ops": [
+   "Vigilar la puerta de entrada.",
+   "Contar el dinero de viáticos.",
+   "Firmar y sellar las papeletas, mostrarlas y retirar la esquina desprendible antes de entregarlas.",
+   "Aplicar la tinta indeleble al votante."
+  ],
+  "ok": 2,
+  "exp": "Según el Art. 196 del Código Electoral, el secretario firma y sella la papeleta, muestra el reverso a la JRV, a los vigilantes y al votante, retira la esquina desprendible y la entrega.",
+  "ref": "Código Electoral Art. 196",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q4",
+  "cat": "Miembros de la JRV",
+  "q": "¿A qué hora deben presentarse los miembros propietarios de la JRV para la fase de instalación?",
+  "ctx": null,
+  "ops": [
+   "A las 7:00 AM.",
+   "A las 6:00 AM.",
+   "A las 5:00 AM.",
+   "A las 6:30 AM."
+  ],
+  "ok": 1,
+  "exp": "El Código Electoral establece las 6:00 AM como la hora de convocatoria obligatoria para la instalación de las JRV y revisión del paquete electoral.",
+  "ref": "Código Electoral Art. 190",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 190",
+  "pag": 72,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q5",
+  "cat": "Miembros de la JRV",
+  "q": "Si falta el presidente propietario al momento de instalar la JRV, ¿cómo se cubre el cargo según el instructivo 2027?",
+  "ctx": null,
+  "ops": [
+   "Suspender la votación en esa mesa.",
+   "Los cargos se asumen en forma ascendente, de las vocalías hacia la presidencia, con los integrantes y suplentes presentes.",
+   "Esperar hasta las 9:00 a. m.",
+   "Cerrar el centro de votación."
+  ],
+  "ok": 1,
+  "exp": "El instructivo 2027 indica que, si faltan integrantes, los puestos se asumen de forma ascendente desde las vocalías hasta la presidencia, y que la JRV se integra con al menos 3 personas (presidente, secretario y primer vocal).",
+  "ref": "Instructivo JRV 2027, Paso 1: Ingreso al centro de votación",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Paso 1: Ingreso al centro de votación",
+  "pag": 13,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q6",
+  "cat": "Miembros de la JRV",
+  "q": "Según el instructivo 2027, ¿qué integrante de la JRV pide al votante que introduzca el dedo en la tinta indeleble?",
+  "ctx": null,
+  "ops": [
+   "El presidente.",
+   "El segundo vocal.",
+   "El secretario.",
+   "El tercer vocal."
+  ],
+  "ok": 1,
+  "exp": "El instructivo 2027 indica que, cuando el votante ya firmó o puso su huella en el padrón, el segundo vocal le pide que introduzca preferiblemente el pulgar derecho en el frasco de tinta indeleble.",
+  "ref": "Instructivo JRV 2027, Procedimiento para la emisión del voto",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Procedimiento para la emisión del voto",
+  "pag": 22,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q7",
+  "cat": "Miembros de la JRV",
+  "q": "¿Qué documento acredita formalmente a un ciudadano para desempeñarse como miembro de JRV?",
+  "ctx": null,
+  "ops": [
+   "El carné de afiliación a un partido.",
+   "La credencial oficial emitida por el Tribunal Supremo Electoral (TSE).",
+   "Una carta firmada por el alcalde municipal.",
+   "El recibo de pago de viáticos."
+  ],
+  "ok": 1,
+  "exp": "Solo la credencial oficial extendida y sellada por el TSE confiere la facultad legal para actuar como integrante de la JRV el día comicial.",
+  "ref": "Código Electoral Arts. 101 y 191",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 191",
+  "pag": 72,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q8",
+  "cat": "Miembros de la JRV",
+  "q": "¿Qué papel desempeñan los suplentes de la JRV el día de las elecciones?",
+  "ctx": null,
+  "ops": [
+   "No asisten a menos que se les llame por teléfono.",
+   "Deben presentarse a las 6:00 AM para sustituir a cualquier propietario ausente y asumir su cargo en propiedad si no asiste.",
+   "Solo van a almorzar.",
+   "Se encargan del conteo externo de votos."
+  ],
+  "ok": 1,
+  "exp": "Los miembros suplentes están legalmente obligados a presentarse a la hora de instalación (6:00 AM) para sustituir a los propietarios ausentes.",
+  "ref": "Código Electoral Arts. 100 y 190",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 190",
+  "pag": 72,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q9",
+  "cat": "Miembros de la JRV",
+  "q": "¿Qué ocurre si un miembro de JRV se abandona injustificadamente de la mesa antes del escrutinio?",
+  "ctx": null,
+  "ops": [
+   "No pasa nada.",
+   "Incurre en infracción al Código Electoral, se llama al suplente y se deja constancia en el acta.",
+   "Se anulan todos los votos de la mesa.",
+   "La mesa se clausura de inmediato."
+  ],
+  "ok": 1,
+  "exp": "El abandono de funciones constituye una falta sancionable por el TSE; la JRV debe asentar el incidente en el acta y llamar inmediatamente al suplente.",
+  "ref": "Código Electoral Art. 242",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 242",
+  "pag": 94,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q10",
+  "cat": "Miembros de la JRV",
+  "q": "Un vigilante de partido interrumpe gravemente, de palabra o de obra, el trabajo de la JRV. ¿Qué establece el Código Electoral?",
+  "ctx": null,
+  "ops": [
+   "Golpearlo físicamente.",
+   "Renunciar a la mesa.",
+   "Permitirle hacer lo que desee.",
+   "Privarlo de su función, llamar a su suplente y hacerlo constar en el acta."
+  ],
+  "ok": 3,
+  "exp": "El Art. 129 del Código Electoral dice que el vigilante que interrumpa gravemente será privado de su función sin trámite y sustituido por el suplente; todo se hace constar en acta y se informa al TSE y al fiscal electoral.",
+  "ref": "Código Electoral Art. 129",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 129",
+  "pag": 50,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q11",
+  "cat": "Miembros de la JRV",
+  "q": "¿Pueden los miembros de la JRV vestir ropa con banderas o símbolos partidarios?",
+  "ctx": null,
+  "ops": [
+   "Sí, es su derecho constitucional.",
+   "No, está estrictamente prohibido usar simbología o propaganda partidaria durante el ejercicio de sus funciones.",
+   "Solo si es del partido ganador.",
+   "Solo si el Presidente lo autoriza."
+  ],
+  "ok": 1,
+  "exp": "El Art. 177 del Código Electoral prohíbe taxativamente a los miembros de organismos electorales portar distintivos partidarios el día de los comicios.",
+  "ref": "Código Electoral Art. 177",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 177",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q12",
+  "cat": "Miembros de la JRV",
+  "q": "Según el instructivo 2027, ¿quién entrega al votante las papeletas y el crayón?",
+  "ctx": null,
+  "ops": [
+   "El primer vocal.",
+   "El secretario.",
+   "El presidente.",
+   "Un vigilante de partido."
+  ],
+  "ok": 1,
+  "exp": "En el instructivo 2027 (paso 7), el secretario entrega al votante las papeletas ya firmadas, selladas y sin la esquina desprendible, junto con el crayón.",
+  "ref": "Instructivo JRV 2027, Procedimiento para la emisión del voto",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Procedimiento para la emisión del voto",
+  "pag": 22,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q13",
+  "cat": "Miembros de la JRV",
+  "q": "¿Quiénes firman las actas de instalación, cierre y escrutinio preliminar?",
+  "ctx": null,
+  "ops": [
+   "Solo el Presidente.",
+   "Todos los miembros propietarios presentes de la JRV y opcionalmente los vigilantes acreditados.",
+   "Únicamente el delegado del TSE.",
+   "Los votantes de la fila."
+  ],
+  "ok": 1,
+  "exp": "El acta de instalación la firman los miembros en funciones y los vigilantes (Art. 192); el acta de cierre y escrutinio la firman y sellan los miembros y la firman los vigilantes que quieran (Art. 200 lit. d). Firmar es obligatorio para los miembros (Art. 114).",
+  "ref": "Código Electoral Arts. 114, 192 y 200",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 200 lit. d",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q14",
+  "cat": "Miembros de la JRV",
+  "q": "¿Qué sucede si un miembro propietario se niega a firmar el acta de escrutinio por desacuerdo?",
+  "ctx": null,
+  "ops": [
+   "Debe hacer constar su desacuerdo (voto negativo) y firmar de todos modos.",
+   "El acta se anula automáticamente.",
+   "Se repite la votación completa.",
+   "Es arrestado de inmediato."
+  ],
+  "ok": 0,
+  "exp": "El Art. 114 del Código Electoral obliga a los miembros de los organismos electorales a firmar todas sus actuaciones sin excusa; si no están de acuerdo, hacen constar su voto negativo y firman.",
+  "ref": "Código Electoral Art. 114",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 114",
+  "pag": 44,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q15",
+  "cat": "Miembros de la JRV",
+  "q": "¿A quién debe entregar obligatoriamente la JRV una copia del acta de escrutinio?",
+  "ctx": null,
+  "ops": [
+   "A cada vigilante de partido o coalición que asistió, firmada y sellada.",
+   "Al conserje de la escuela.",
+   "A la Policía Nacional Civil.",
+   "A los observadores extranjeros."
+  ],
+  "ok": 0,
+  "exp": "El Art. 211 del Código Electoral dice que la JRV dará obligatoriamente copia del acta a cada vigilante de los partidos o coaliciones que asistieron, firmada por sus miembros y sellada.",
+  "ref": "Código Electoral Art. 211",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 211",
+  "pag": 82,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q16",
+  "cat": "Miembros de la JRV",
+  "q": "¿Qué requisito de instrucción exige el TSE para ser miembro capacitado de JRV?",
+  "ctx": null,
+  "ops": [
+   "Tener título universitario obligatorio.",
+   "Haber completado y aprobado las jornadas de capacitación y evaluación impartidas por el TSE.",
+   "Pertenecer a una directiva partidaria.",
+   "Saber manejar computadora."
+  ],
+  "ok": 1,
+  "exp": "El Art. 101 del Código Electoral exige, entre otros requisitos, que los miembros de JRV sean previamente capacitados y acreditados por el Tribunal Supremo Electoral.",
+  "ref": "Código Electoral Art. 101",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 101",
+  "pag": 41,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q17",
+  "cat": "Miembros de la JRV",
+  "q": "Si a la hora de instalar no hay al menos 3 integrantes (propietarios o suplentes), ¿qué deben hacer las personas presentes?",
+  "ctx": null,
+  "ops": [
+   "Pedir a cualquier persona de la fila que se siente en la mesa.",
+   "Comunicarlo a la JEM o a sus delegados (Art. 109 CE).",
+   "Cerrar la mesa e irse.",
+   "Rifar los cargos entre los vigilantes."
+  ],
+  "ok": 1,
+  "exp": "El instructivo 2027 indica que, si la JRV no puede integrarse por no estar presentes al menos 3 integrantes, las personas presentes lo comunican a la JEM o sus delegados (Art. 109 CE).",
+  "ref": "Instructivo JRV 2027, Paso 1: Ingreso al centro de votación",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Paso 1: Ingreso al centro de votación",
+  "pag": 13,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q18",
+  "cat": "Miembros de la JRV",
+  "q": "¿Quién firma el acta de recepción del paquete electoral según el instructivo 2027?",
+  "ctx": null,
+  "ops": [
+   "El motorista del TSE.",
+   "El secretario; si no está, el presidente verifica el contenido y firma.",
+   "El vigilante del partido de gobierno.",
+   "Nadie, no hay acta de recepción."
+  ],
+  "ok": 1,
+  "exp": "El instructivo 2027 indica que el secretario firma el acta de recepción del paquete electoral; si no está disponible, el presidente verifica el contenido y firma de recibido.",
+  "ref": "Instructivo JRV 2027, Paso 2: Recepción del paquete electoral",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Paso 2: Recepción del paquete electoral",
+  "pag": 14,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q19",
+  "cat": "Miembros de la JRV",
+  "q": "¿Qué rol desempeña la Fiscalía General de la República (FGR) en relación a los miembros de JRV?",
+  "ctx": null,
+  "ops": [
+   "Velar por que el evento electoral se desarrolle conforme a la ley en el centro de votación.",
+   "Dirigir el conteo de votos.",
+   "Elegir al Presidente de la mesa.",
+   "Votar dos veces."
+  ],
+  "ok": 0,
+  "exp": "Según el instructivo 2027, en cada centro de votación hay al menos un Fiscal Electoral de la FGR, encargado de que el evento se desarrolle conforme a la ley (Art. 278 CE). La JRV puede acudir a él ante una ilegalidad, pero no debe permitir que intervenga en sus deliberaciones.",
+  "ref": "Instructivo JRV 2027 (Fiscal electoral) y Código Electoral Art. 278",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Generalidades: Fiscal electoral",
+  "pag": 12,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q20",
+  "cat": "Miembros de la JRV",
+  "q": "¿Qué sanción aplica a los ciudadanos nombrados miembros de JRV que no se presenten a cumplir su deber cívico sin justa causa?",
+  "ctx": null,
+  "ops": [
+   "Pena de muerte.",
+   "Multa económica impuesta por el TSE e impedimento temporal para ciertos trámites administrativos.",
+   "Expulsión del país.",
+   "Ninguna sanción."
+  ],
+  "ok": 1,
+  "exp": "El Art. 242 del Código Electoral fija una multa de 25 a 114.28 dólares. Quien no la pague en plazo puede tener restricciones migratorias, de antecedentes penales y policiales, de trámites del DUI y de licencia de conducir.",
+  "ref": "Código Electoral Art. 242",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 242",
+  "pag": 94,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q21",
+  "cat": "Código Electoral",
+  "q": "Según la Constitución de El Salvador, ¿cuáles son las características fundamentales del voto?",
+  "ctx": null,
+  "ops": [
+   "Público, obligatorio, delegado y transferible.",
+   "Libre, directo, igualitario y secreto.",
+   "Condicionado, secreto, censitario y partidario.",
+   "Voluntario solo para empleados públicos."
+  ],
+  "ok": 1,
+  "exp": "El Art. 78 de la Constitución y el Art. 3 del Código Electoral establecen que el sufragio es un derecho y un deber cívico, siendo libre, directo, igualitario y secreto.",
+  "ref": "Constitución de la República Art. 78 \/ Código Electoral Art. 3",
+  "doc": "Constitución de la República de El Salvador (1983)",
+  "art": "Art. 78",
+  "pag": 16,
+  "docId": "constitucion_republica_1983"
+ },
+ {
+  "id": "json_q22",
+  "cat": "Código Electoral",
+  "q": "Según el Art. 3 del Código Electoral, ¿cómo es el ejercicio del sufragio?",
+  "ctx": null,
+  "ops": [
+   "Delegable en un familiar.",
+   "Indelegable e irrenunciable.",
+   "Opcional para los empleados públicos.",
+   "Renunciable por escrito ante el TSE."
+  ],
+  "ok": 1,
+  "exp": "El Art. 3 del Código Electoral establece que el sufragio es un derecho y un deber de los ciudadanos; su ejercicio es indelegable e irrenunciable, y el voto es libre, directo, igualitario y secreto.",
+  "ref": "Código Electoral Art. 3",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 3",
+  "pag": 4,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q23",
+  "cat": "Código Electoral",
+  "q": "¿Qué ciudadanías pierden o tienen suspendido el derecho al ejercicio del sufragio?",
+  "ctx": null,
+  "ops": [
+   "Quienes no paguen impuestos municipales.",
+   "Aquellos contra quienes se dicte auto de prisión formal o condena penal ejecutoriada.",
+   "Quienes vivan fuera de la capital.",
+   "Los mayores de 70 años."
+  ],
+  "ok": 1,
+  "exp": "El Art. 74 de la Constitución suspende los derechos de ciudadanía por auto de prisión formal, enajenación mental e interdicción judicial, entre otras causas; el Art. 7 del Código Electoral dice que esas personas no pueden ejercer el sufragio.",
+  "ref": "Constitución de la República Art. 74 \/ Código Electoral Art. 7",
+  "doc": "Constitución de la República de El Salvador (1983)",
+  "art": "Art. 74",
+  "pag": 15,
+  "docId": "constitucion_republica_1983"
+ },
+ {
+  "id": "json_q24",
+  "cat": "Código Electoral",
+  "q": "¿Cuál es el organismo máximo con jurisdicción en materia electoral en El Salvador?",
+  "ctx": null,
+  "ops": [
+   "La Corte Suprema de Justicia.",
+   "El Tribunal Supremo Electoral (TSE).",
+   "El Ministerio de Gobernación.",
+   "La Asamblea Legislativa."
+  ],
+  "ok": 1,
+  "exp": "El Art. 208 de la Constitución de la República consagra al Tribunal Supremo Electoral como la máxima autoridad jurisdiccional y administrativa en materia comicial.",
+  "ref": "Constitución de la República Art. 208 \/ Código Electoral Art. 38",
+  "doc": "Constitución de la República de El Salvador (1983)",
+  "art": "Art. 208",
+  "pag": 47,
+  "docId": "constitucion_republica_1983"
+ },
+ {
+  "id": "json_q25",
+  "cat": "Código Electoral",
+  "q": "¿Qué padrones se utilizan en la JRV el día de la elección?",
+  "ctx": null,
+  "ops": [
+   "El padrón de búsqueda, el padrón de firma y el padrón de exhibición.",
+   "Una lista de candidatos inscritos.",
+   "El registro de gastos de los partidos.",
+   "El inventario de urnas de plástico."
+  ],
+  "ok": 0,
+  "exp": "El paquete electoral trae el padrón de búsqueda (lo usa el presidente para ubicar y sellar al votante), el padrón de firma (donde el votante firma o pone su huella) y el padrón de exhibición.",
+  "ref": "Instructivo JRV 2027, Padrón electoral (Art. 193 CE)",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Padrón electoral (Art. 193 CE)",
+  "pag": 16,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q26",
+  "cat": "Código Electoral",
+  "q": "¿Dónde tienen su sede las Juntas Electorales Departamentales (JED)?",
+  "ctx": null,
+  "ops": [
+   "En la capital, para todo el país.",
+   "En cada centro de votación.",
+   "En la cabecera departamental, con jurisdicción en su departamento.",
+   "En la alcaldía de cada municipio."
+  ],
+  "ok": 2,
+  "exp": "El Art. 91 del Código Electoral dice que las JED tienen su sede en la cabecera departamental con jurisdicción en sus respectivos departamentos.",
+  "ref": "Código Electoral Art. 91",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 91",
+  "pag": 35,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q27",
+  "cat": "Código Electoral",
+  "q": "¿En qué consiste el principio de 'sufragio activo'?",
+  "ctx": null,
+  "ops": [
+   "Postularse a la presidencia.",
+   "El derecho y deber de todo ciudadano habilitado para emitir su voto.",
+   "Hacer campaña en redes sociales.",
+   "Fiscalizar las urnas."
+  ],
+  "ok": 1,
+  "exp": "El sufragio activo se refiere al derecho de los ciudadanos a votar (elegir), mientras que el pasivo es el derecho a ser votado (ser electo).",
+  "ref": "Constitución de la República Arts. 72 y 73",
+  "doc": "Constitución de la República de El Salvador (1983)",
+  "art": "Arts. 72-73",
+  "pag": 15,
+  "docId": "constitucion_republica_1983"
+ },
+ {
+  "id": "json_q28",
+  "cat": "Código Electoral",
+  "q": "Según el Art. 75 de la Constitución, ¿qué consecuencia tiene comprar o vender votos en las elecciones?",
+  "ctx": null,
+  "ops": [
+   "Es una práctica legal aceptada.",
+   "Se pierden los derechos de ciudadano.",
+   "Solo se sanciona si supera los 100 dólares.",
+   "Se resuelve con una disculpa pública."
+  ],
+  "ok": 1,
+  "exp": "El Art. 75 de la Constitución dice que pierden los derechos de ciudadano, entre otros, los que compren o vendan votos en las elecciones. Además, el Código Penal lo sanciona como delito electoral.",
+  "ref": "Constitución de la República Art. 75",
+  "doc": "Constitución de la República de El Salvador (1983)",
+  "art": "Art. 75",
+  "pag": 16,
+  "docId": "constitucion_republica_1983"
+ },
+ {
+  "id": "json_q29",
+  "cat": "Código Electoral",
+  "q": "Según el Art. 184 del Código Electoral, ¿qué está prohibido a funcionarios y empleados públicos?",
+  "ctx": null,
+  "ops": [
+   "Votar el día de la elección.",
+   "Valerse de su cargo para hacer política partidista y usar vehículos oficiales en actividades partidistas.",
+   "Trabajar como miembros de JRV.",
+   "Informarse sobre los candidatos."
+  ],
+  "ok": 1,
+  "exp": "El Art. 184 del Código Electoral prohíbe que funcionarios o empleados públicos se prevalgan de su cargo para hacer política partidista y prohíbe usar vehículos oficiales para actividades partidistas.",
+  "ref": "Código Electoral Art. 184",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 184",
+  "pag": 67,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q30",
+  "cat": "Código Electoral",
+  "q": "¿Qué organismo temporal electoral está entre la JED y las JRV a nivel de municipio?",
+  "ctx": null,
+  "ops": [
+   "La Junta Electoral Municipal (JEM).",
+   "La Alcaldía.",
+   "El Concejo Municipal.",
+   "El Juzgado de Paz."
+  ],
+  "ok": 0,
+  "exp": "La JEM es el organismo encargado de la logística, distribución de paquetes y supervisión directa de los centros de votación en cada municipio.",
+  "ref": "Código Electoral Art. 38 lit. c",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 38 lit. c",
+  "pag": 15,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q31",
+  "cat": "Código Electoral",
+  "q": "¿Qué es la 'papeleta de votación'?",
+  "ctx": null,
+  "ops": [
+   "Un volante publicitario.",
+   "Un recibo de pago.",
+   "Un acta provisional de escrutinio.",
+   "La papeleta oficial que entrega la JRV; en el reverso lleva el sello del TSE, el escudo de la República y un número correlativo."
+  ],
+  "ok": 3,
+  "exp": "El Art. 185 dice que se vota con papeletas oficiales que entrega la JRV, y el Art. 186 que en el reverso llevan impresos el sello del Tribunal, el escudo de la República y un número correlativo de orden.",
+  "ref": "Código Electoral Arts. 185 y 186",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 186",
+  "pag": 69,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q32",
+  "cat": "Código Electoral",
+  "q": "¿Qué estipula la ley respecto a la accesibilidad para personas con discapacidad o adultos mayores?",
+  "ctx": null,
+  "ops": [
+   "No pueden votar.",
+   "Deben votar por internet obligatoriamente.",
+   "Solo pueden votar después de las 5:00 PM.",
+   "Darles prioridad en la fila y, si lo necesitan, permitir que los asista un familiar o persona de confianza."
+  ],
+  "ok": 3,
+  "exp": "El instructivo 2027 manda dar prioridad en la fila a personas con discapacidad, adultos mayores, mujeres embarazadas y personas con bebé en brazos, y permite la asistencia de un acompañante identificado con su DUI.",
+  "ref": "Instructivo JRV 2027, Caso 3: atención a personas con discapacidad",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Caso 3: atención a personas con discapacidad",
+  "pag": 25,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q33",
+  "cat": "Código Electoral",
+  "q": "¿Está permitido tomar fotos a la papeleta de votación marcada dentro de la cabina?",
+  "ctx": null,
+  "ops": [
+   "Sí, para publicarla en redes sociales.",
+   "Solo si el vigilante lo pide.",
+   "Solo con celular de gama alta.",
+   "No, está prohibido y viola el secreto del voto."
+  ],
+  "ok": 3,
+  "exp": "El instructivo 2027 indica que la JRV informa a los votantes que está prohibido usar celulares o cámaras durante la emisión del voto; el voto es secreto (Art. 78 de la Constitución).",
+  "ref": "Instructivo JRV 2027 \/ Constitución Art. 78",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Generalidades del evento electoral",
+  "pag": 20,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q34",
+  "cat": "Código Electoral",
+  "q": "¿Para qué sirve la firma o huella del votante en el padrón de firma?",
+  "ctx": null,
+  "ops": [
+   "Ninguna, solo es decorativo.",
+   "Solo sirven para cobrar viáticos.",
+   "Son para el censo de población.",
+   "Deja constancia de que votó: es obligatoria y el total de votantes se anota en el acta."
+  ],
+  "ok": 3,
+  "exp": "El Art. 197 obliga a que el votante firme o ponga su huella en el padrón de firma bajo pena de sanción, y el Art. 202 lit. k manda anotar en el acta el número de votantes del padrón de firmas.",
+  "ref": "Código Electoral Arts. 197 y 202 lit. k",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 197 inc. final",
+  "pag": 75,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q35",
+  "cat": "Código Electoral",
+  "q": "¿Quiénes componen la Junta Electoral Departamental (JED)?",
+  "ctx": null,
+  "ops": [
+   "Hasta cinco integrantes: cuatro propuestos por los partidos más votados en la última elección legislativa y uno por sorteo.",
+   "Por militares retirados.",
+   "Por jueces de tránsito.",
+   "Por observadores de la ONU."
+  ],
+  "ok": 0,
+  "exp": "El Art. 91 del Código Electoral dice que las JED se conforman con un máximo de cinco integrantes propietarios: cuatro propuestos por los partidos con más votos en la última elección legislativa y el quinto por sorteo.",
+  "ref": "Código Electoral Art. 91",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 91",
+  "pag": 35,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q36",
+  "cat": "Código Electoral",
+  "q": "¿Qué es el Escrutinio Final?",
+  "ctx": null,
+  "ops": [
+   "El conteo que hace la JRV a las 5:00 PM.",
+   "El cómputo oficial y definitivo realizado por el TSE en los días posteriores a la elección con las actas físicas.",
+   "La encuesta que sacan los canales de televisión.",
+   "La juramentación de los ganadores."
+  ],
+  "ok": 1,
+  "exp": "El Escrutinio Final es la etapa jurídica culminante donde los Magistrados del TSE revisan acta por acta para declarar los resultados oficiales irrevocables.",
+  "ref": "Código Electoral Arts. 214 y 215",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 214",
+  "pag": 83,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q37",
+  "cat": "Código Electoral",
+  "q": "¿Qué autoridad resuelve en última instancia sobre las impugnaciones de votación en una JRV?",
+  "ctx": null,
+  "ops": [
+   "El Alcalde de la localidad.",
+   "El Tribunal Supremo Electoral (TSE).",
+   "La Policía Nacional Civil.",
+   "La Asamblea General de las Naciones Unidas."
+  ],
+  "ok": 1,
+  "exp": "El Art. 215 del Código Electoral dice que en el escrutinio final el Tribunal Supremo Electoral resuelve sobre la validez de los votos impugnados ante las JRV.",
+  "ref": "Código Electoral Art. 215",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 215",
+  "pag": 85,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q38",
+  "cat": "Código Electoral",
+  "q": "¿Puede un ciudadano votar si se presenta con una fotocopia certificada por notario de su DUI?",
+  "ctx": null,
+  "ops": [
+   "Sí, si está bien notariada.",
+   "No, el votante debe identificarse obligatoriamente con el DUI físico original y vigente.",
+   "Solo si el Presidente de la JRV lo conoce.",
+   "Solo en horas de la tarde."
+  ],
+  "ok": 1,
+  "exp": "El Art. 31 del Código Electoral exige estrictamente el Documento Único de Identidad en su formato original emitido por el RNPN.",
+  "ref": "Código Electoral Art. 31",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 31",
+  "pag": 13,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q39",
+  "cat": "Código Electoral",
+  "q": "Según el Art. 21 del Código Electoral, ¿qué inscripciones se excluyen del registro electoral?",
+  "ctx": null,
+  "ops": [
+   "Las de personas fallecidas o declaradas muertas presuntas, las inhabilitadas, las repetidas y las hechas en fraude.",
+   "Las de miembros de mesa que faltaron.",
+   "Las de candidatos no inscritos.",
+   "Las de deudores de impuestos municipales."
+  ],
+  "ok": 0,
+  "exp": "El Art. 21 del Código Electoral excluye del registro las inscripciones de fallecidos y declarados muertos presuntos, de los inhabilitados según el Art. 7, las repetidas y las hechas en fraude.",
+  "ref": "Código Electoral Art. 21",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 21",
+  "pag": 10,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q40",
+  "cat": "Código Electoral",
+  "q": "¿Qué prohibición constitucional existe sobre los ministros de cultos religiosos en relación a la política?",
+  "ctx": null,
+  "ops": [
+   "No pueden votar nunca.",
+   "No pueden realizar propaganda política ni afiliarse a partidos ni postularse a cargos de elección popular.",
+   "Solo pueden votar vestidos de civil.",
+   "No tienen prohibiciones."
+  ],
+  "ok": 1,
+  "exp": "El Art. 82 de la Constitución de la República prohíbe expresamente a los ministros de cultos religiosos hacer propaganda política y pertenecer a partidos políticos.",
+  "ref": "Constitución de la República Art. 82 \/ Código Electoral Art. 184",
+  "doc": "Constitución de la República de El Salvador (1983)",
+  "art": "Art. 82",
+  "pag": 17,
+  "docId": "constitucion_republica_1983"
+ },
+ {
+  "id": "json_q41",
+  "cat": "Procesos Electorales",
+  "q": "¿A qué hora exacta se debe abrir el centro de votación para la entrada general de la ciudadanía?",
+  "ctx": null,
+  "ops": [
+   "A las 6:00 AM.",
+   "A las 7:00 AM.",
+   "A las 8:00 AM.",
+   "A las 6:30 AM."
+  ],
+  "ok": 1,
+  "exp": "El Art. 190 del Código Electoral dice que las JRV se instalan a las seis horas para que la votación comience a las siete horas (7:00 a. m.).",
+  "ref": "Código Electoral Art. 190",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 190",
+  "pag": 72,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q42",
+  "cat": "Procesos Electorales",
+  "q": "¿A qué hora se declara oficialmente cerrado el proceso de votación e ingreso de electores?",
+  "ctx": null,
+  "ops": [
+   "A las 4:00 PM.",
+   "A las 5:00 PM.",
+   "A las 6:00 PM.",
+   "A las 7:00 PM."
+  ],
+  "ok": 1,
+  "exp": "A las 17:00 horas (5:00 PM) se cierran las puertas del centro comicial, permitiendo el sufragio únicamente a quienes ya estén en la fila interna.",
+  "ref": "Código Electoral Art. 198",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 198",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q43",
+  "cat": "Procesos Electorales",
+  "q": "Si a las 5:00 PM aún hay ciudadanos formados DENTRO de la fila del centro de votación, ¿qué se debe hacer?",
+  "ctx": null,
+  "ops": [
+   "Cerrarles la puerta y no dejarlos votar.",
+   "Permitirles votar hasta que el último ciudadano que estaba dentro del centro a las 5:00 PM ejerza su derecho.",
+   "Llamar a la PNC para desalojarlos.",
+   "Hacer un sorteo."
+  ],
+  "ok": 1,
+  "exp": "La votación termina a las 17:00 horas (Art. 198). Según el instructivo 2027, votan quienes ya estaban en la fila al anunciarse el cierre; quienes lleguen después ya no pueden votar.",
+  "ref": "Código Electoral Art. 198 \/ Instructivo JRV 2027",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 198",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q44",
+  "cat": "Procesos Electorales",
+  "q": "Durante la fase de instalación (6:00 AM - 7:00 AM), ¿cuál es el primer paso operativo que realiza la JRV?",
+  "ctx": null,
+  "ops": [
+   "Contar los votos de la urna.",
+   "Verificar el contenido del paquete electoral, contar papeletas en blanco y completar el Acta de Instalación.",
+   "Abrir las urnas para el público.",
+   "Comer desayuno."
+  ],
+  "ok": 1,
+  "exp": "La JRV debe cotejar inventario, verificar sellos, contar papeletas asignadas y firmar el Acta de Instalación antes de recibir votos.",
+  "ref": "Código Electoral Arts. 190 y 192",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 192",
+  "pag": 73,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q45",
+  "cat": "Procesos Electorales",
+  "q": "¿Quién solicita el DUI al votante y verifica que su fotografía y datos coincidan con el padrón de búsqueda?",
+  "ctx": null,
+  "ops": [
+   "El secretario.",
+   "El presidente de la JRV.",
+   "El tercer vocal.",
+   "Un vigilante de partido."
+  ],
+  "ok": 1,
+  "exp": "Según el instructivo 2027 (pasos 1 a 3) y el Art. 196, el presidente solicita el DUI, verifica que la foto y los datos coincidan con el padrón de búsqueda y que no haya marca de tinta, y sella el nombre del votante.",
+  "ref": "Instructivo JRV 2027 \/ Código Electoral Art. 196",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Procedimiento para la emisión del voto",
+  "pag": 21,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q46",
+  "cat": "Procesos Electorales",
+  "q": "Antes de entregar las papeletas al ciudadano para que pase al estrado secreto, ¿qué firma\/sello debe llevar la papeleta?",
+  "ctx": null,
+  "ops": [
+   "La firma del elector.",
+   "El sello oficial de la JRV y la firma del miembro designado (Secretario) en el reverso.",
+   "El sello de la alcaldía municipal.",
+   "La firma del vigilante de partido."
+  ],
+  "ok": 1,
+  "exp": "Sin la firma del Secretario y el sello reglamentario al reverso, la papeleta no posee validez legal al momento del escrutinio.",
+  "ref": "Código Electoral Art. 196",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q47",
+  "cat": "Procesos Electorales",
+  "q": "Una vez que el elector deposita sus papeletas en las urnas correspondientes, ¿cuál es el último paso en la mesa?",
+  "ctx": null,
+  "ops": [
+   "Se le da un premio en efectivo.",
+   "Se le hace una entrevista grabada.",
+   "Se le acompaña hasta su casa.",
+   "Firma o pone su huella en el padrón de firma, se le marca el dedo con tinta indeleble y se le devuelve el DUI."
+  ],
+  "ok": 3,
+  "exp": "El Art. 197 dice que, después de votar, el votante firma o pone su huella en el padrón de firma, se le pone la marca indeleble (preferiblemente en el pulgar derecho) y se le devuelve su DUI.",
+  "ref": "Código Electoral Art. 197 inc. final",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 197 inc. final",
+  "pag": 75,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q48",
+  "cat": "Procesos Electorales",
+  "q": "¿En qué momento del día electoral se procede al inicio del Escrutinio de Mesa (conteo de votos)?",
+  "ctx": null,
+  "ops": [
+   "A las 12:00 del mediodía.",
+   "Inmediatamente después de cerrar la votación a las 5:00 PM y atender al último votante de la fila.",
+   "A las 8:00 PM.",
+   "Al día siguiente por la mañana."
+  ],
+  "ok": 1,
+  "exp": "El escrutinio preliminar es ininterrumpido y debe iniciar de inmediato tras declarar clausurada la fase de sufragio a las 17:00 horas.",
+  "ref": "Código Electoral Arts. 198 y 200",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 200",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q49",
+  "cat": "Procesos Electorales",
+  "q": "Durante el conteo de votos en la mesa, ¿cuál es el orden correcto para clasificar las papeletas extraídas de la urna?",
+  "ctx": null,
+  "ops": [
+   "Votos válidos de cada contendiente, votos impugnados, votos nulos y abstenciones.",
+   "Votos de amigos primero, los demás después.",
+   "Solo se cuentan los votos del partido que preside la mesa.",
+   "Se meten todos en una bolsa sin clasificar."
+  ],
+  "ok": 0,
+  "exp": "El Art. 200 lit. b del Código Electoral manda abrir el depósito y separar y contar los votos a favor de cada contendiente, los impugnados, los nulos y las abstenciones.",
+  "ref": "Código Electoral Art. 200 lit. b",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 200 lit. b",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q50",
+  "cat": "Procesos Electorales",
+  "q": "¿Qué define a un 'Voto Nulo' según la legislación electoral salvadoreña?",
+  "ctx": null,
+  "ops": [
+   "Cualquier voto a favor de la oposición.",
+   "Por ejemplo, cuando se marcan dos o más banderas de partidos no coaligados, la papeleta está mutilada en lo esencial o tiene palabras o figuras obscenas.",
+   "Un voto con tinta de color azul.",
+   "Una papeleta doblada en cuatro partes."
+  ],
+  "ok": 1,
+  "exp": "El Art. 207 del Código Electoral enumera las causas de nulidad, entre ellas marcar dos o más banderas de partidos no coaligados, la papeleta mutilada en lo esencial y la que contiene palabras o figuras obscenas.",
+  "ref": "Código Electoral Art. 207",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 207",
+  "pag": 80,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q51",
+  "cat": "Procesos Electorales",
+  "q": "¿Las papeletas sobrantes se cuentan como abstenciones?",
+  "ctx": null,
+  "ops": [
+   "Sí, todas las sobrantes son abstenciones.",
+   "No: abstención es solo la papeleta depositada sin ninguna marca; las sobrantes nunca son abstenciones.",
+   "Solo si sobran más de 100.",
+   "Solo en la elección presidencial."
+  ],
+  "ok": 1,
+  "exp": "El Art. 203 del Código Electoral dice que son abstenciones las papeletas depositadas sin marca alguna y que en ningún caso las sobrantes se tomarán como abstenciones.",
+  "ref": "Código Electoral Art. 203",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 203",
+  "pag": 79,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q52",
+  "cat": "Procesos Electorales",
+  "q": "¿Qué es un 'Voto Impugnado'?",
+  "ctx": null,
+  "ops": [
+   "Un voto cuya validez se reclama y en el que no se puede determinar con claridad la intención del votante; lo resuelve el TSE en el escrutinio final.",
+   "Un voto comprado en la calle.",
+   "Un voto de un ciudadano extranjero.",
+   "Un voto con crayón rojo."
+  ],
+  "ok": 0,
+  "exp": "El Art. 206 define el voto impugnado como aquel cuya validez se reclama y en el que no se puede determinar con claridad la intención del votante; el TSE resuelve su validez en el escrutinio final (Art. 215).",
+  "ref": "Código Electoral Arts. 206 y 215",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 206",
+  "pag": 80,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q53",
+  "cat": "Procesos Electorales",
+  "q": "¿Qué se hace con las papeletas inutilizadas o no utilizadas (sobrantes) al cerrar la votación a las 5:00 PM?",
+  "ctx": null,
+  "ops": [
+   "Se regalan a los observadores.",
+   "Se cuentan, se inutilizan mediante el procedimiento oficial (trazo\/corte) y se empacan en el sobre de papeletas no usadas.",
+   "Se tiran a la basura escolar.",
+   "Se queman en el patio."
+  ],
+  "ok": 1,
+  "exp": "El primer paso del cierre es el recuento y anulación física de las papeletas sobrantes para evitar cualquier inserción fraudulenta en la urna.",
+  "ref": "Código Electoral Art. 200 lit. a",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 200 lit. a",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q54",
+  "cat": "Procesos Electorales",
+  "q": "Según el Art. 209, ¿quién entrega el acta original de cierre y escrutinio y a quién?",
+  "ctx": null,
+  "ops": [
+   "Un vigilante, a la sede de su partido.",
+   "El presidente de la JRV, a la persona designada por el TSE para transmitirla.",
+   "El tercer vocal, a la PNC.",
+   "Cualquier miembro, al día siguiente en la alcaldía."
+  ],
+  "ok": 1,
+  "exp": "El Art. 209 del Código Electoral manda que el presidente de la JRV entregue de inmediato el acta original a la persona designada por el Tribunal, quien la transmite por los medios que el TSE establezca.",
+  "ref": "Código Electoral Art. 209",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 209",
+  "pag": 81,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q55",
+  "cat": "Procesos Electorales",
+  "q": "¿Qué procedimiento se realiza si el número de papeletas en la urna supera al número de electores que firmaron el padrón?",
+  "ctx": null,
+  "ops": [
+   "Recontar a la vista de los vigilantes y, si la diferencia persiste, hacerla constar exactamente en el acta como incidente.",
+   "Se descartan papeletas al azar.",
+   "Se anula la elección en todo el país.",
+   "Se oculta la información a los fiscales."
+  ],
+  "ok": 0,
+  "exp": "El Art. 202 manda anotar en el acta el número de votantes del padrón de firmas, las papeletas faltantes y los incidentes del conteo. Una diferencia nunca se corrige a la fuerza: se recuenta y se deja constancia.",
+  "ref": "Código Electoral Art. 202",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 202 lit. l",
+  "pag": 78,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q56",
+  "cat": "Procesos Electorales",
+  "q": "¿Qué contiene el Paquete Electoral que se devuelve al terminar el escrutinio?",
+  "ctx": null,
+  "ops": [
+   "Las papeletas ordenadas y separadas por elección, junto con todas las actas.",
+   "Solo basura y vasos de café.",
+   "Las pertenencias personales de los miembros.",
+   "Piedras de contrapeso."
+  ],
+  "ok": 0,
+  "exp": "El Art. 210 del Código Electoral dice que las papeletas, ordenadas y separadas según la elección, se empacan y se entregan personalmente a la JEM junto con todas las actas, con acta de entrega por duplicado.",
+  "ref": "Código Electoral Art. 210",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 210",
+  "pag": 82,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q57",
+  "cat": "Procesos Electorales",
+  "q": "Según el Art. 209 del Código Electoral, ¿a quién corresponde la primera copia del acta de cierre y escrutinio?",
+  "ctx": null,
+  "ops": [
+   "A la Junta Electoral Departamental.",
+   "A la Fiscalía General de la República.",
+   "Al partido con más votos.",
+   "Al presidente de la JRV."
+  ],
+  "ok": 0,
+  "exp": "El Art. 209 distribuye el acta así: el original para el TSE, la primera copia para la JED, la segunda para la FGR y las siguientes para los partidos, la JEM y la Junta de Vigilancia Electoral.",
+  "ref": "Código Electoral Art. 209",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 209",
+  "pag": 81,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q58",
+  "cat": "Procesos Electorales",
+  "q": "Según el instructivo 2027, ¿de qué color es la franja de la copia del acta para la Junta Electoral Municipal (JEM)?",
+  "ctx": null,
+  "ops": [
+   "Verde.",
+   "Gris.",
+   "Amarillo.",
+   "Rosado."
+  ],
+  "ok": 2,
+  "exp": "El instructivo 2027 asigna colores a las copias: JED rosado, FGR verde, partidos y JVE gris, y JEM amarillo.",
+  "ref": "Instructivo JRV 2027, Copias del acta de cierre y escrutinio",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Copias del acta de cierre y escrutinio",
+  "pag": 56,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q59",
+  "cat": "Procesos Electorales",
+  "q": "Según el instructivo 2027, ¿quién introduce la información en el Sistema de Escrutinio Preliminar (SEP) durante el escrutinio?",
+  "ctx": null,
+  "ops": [
+   "El presidente.",
+   "Un vigilante de partido.",
+   "El secretario.",
+   "El delegado de la PNC."
+  ],
+  "ok": 2,
+  "exp": "En la tabla de funciones del instructivo 2027, el secretario es quien introduce la información en el SEP durante el escrutinio preliminar.",
+  "ref": "Instructivo JRV 2027, Función de cada integrante de la JRV",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Función de cada integrante de la JRV",
+  "pag": 8,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q60",
+  "cat": "Procesos Electorales",
+  "q": "Según el Art. 202, ¿qué debe constar en el acta de cierre y escrutinio preliminar?",
+  "ctx": null,
+  "ops": [
+   "Solo el nombre del ganador.",
+   "Entre otros: papeletas recibidas y entregadas, votos de cada partido, nulos, abstenciones, impugnados, inutilizadas, sobrantes, faltantes e incidentes.",
+   "Solo las firmas de los vigilantes.",
+   "El número de personas en la fila a las 5:00 p. m."
+  ],
+  "ok": 1,
+  "exp": "El Art. 202 del Código Electoral enumera el contenido del acta: papeletas recibidas y entregadas, votos válidos por partido, nulos, abstenciones, impugnados, inutilizadas, sobrantes, faltantes, votantes del padrón de firmas e incidentes.",
+  "ref": "Código Electoral Art. 202",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 202",
+  "pag": 78,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q61",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un votante se presenta con su DUI vencido. ¿Qué DEBE HACER la JRV según las disposiciones legales?",
+  "ctx": null,
+  "ops": [
+   "Aplicar la indicación oficial del TSE o la JEM para esa elección; si no hay disposición especial, rige la regla del DUI vigente.",
+   "Dejarlo votar siempre sin importar la ley.",
+   "Romperle el DUI.",
+   "Pedirle dinero para dejarlo votar."
+  ],
+  "ok": 0,
+  "exp": "El Art. 31 exige DUI vigente. Antes de cada elección el TSE indica cómo proceder con los DUI vencidos; la JRV consulta a la JEM y aplica la misma regla a todos los votantes.",
+  "ref": "Código Electoral Art. 31",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 31",
+  "pag": 13,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q62",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un votante llega con camiseta de un partido político. ¿Qué debe hacer la JRV?",
+  "ctx": null,
+  "ops": [
+   "Negarle el voto hasta que se cambie.",
+   "Obligarlo a quitarse la camiseta.",
+   "Dejarlo votar: la ropa no es causa para negar el voto; solo se le pide que no haga propaganda dentro del centro.",
+   "Retenerle el DUI hasta el cierre."
+  ],
+  "ok": 2,
+  "exp": "Las causas para negar el voto son solo las del Art. 196. El Art. 177 prohíbe distintivos solo a los miembros de la JRV; al votante solo se le pide no hacer propaganda dentro del centro (Art. 175).",
+  "ref": "Código Electoral Arts. 175, 177 y 196",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q63",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: El nombre del elector no aparece en el padrón de la JRV pero insiste en votar en esa mesa. ¿Qué se debe hacer?",
+  "ctx": null,
+  "ops": [
+   "Anotarlo a mano al final del padrón y darle papeletas.",
+   "Quitarle el DUI.",
+   "Hacerlo votar en una hoja en blanco.",
+   "No puede votar en esa JRV: se le orienta a verificar dónde le corresponde y se anota en «ciudadanos que no pudieron votar»."
+  ],
+  "ok": 3,
+  "exp": "El Art. 196 lit. e permite denegar el voto cuando el nombre no está en el padrón; se hace constar y se informa a la JEM. El instructivo 2027 indica anotarlo en «ciudadanos que no pudieron votar».",
+  "ref": "Código Electoral Art. 196 lit. e",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196 lit. e",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q64",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "¿Puede un vigilante de partido pedir que el votante se identifique con su DUI?",
+  "ctx": null,
+  "ops": [
+   "No, nunca.",
+   "Sí: el votante se identifica ante la JRV y ante los representantes de los partidos que lo exijan.",
+   "Solo si el presidente lo autoriza por escrito.",
+   "Solo después del mediodía."
+  ],
+  "ok": 1,
+  "exp": "El Art. 196 del Código Electoral dice que todo votante se identifica con su DUI ante la JRV y ante los representantes de los partidos o coaliciones que lo exijan.",
+  "ref": "Código Electoral Art. 196",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q65",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un elector daña involuntariamente su papeleta al doblarla antes de marcarla y pide otra. ¿Qué debe hacer la JRV?",
+  "ctx": null,
+  "ops": [
+   "Negarle el voto y expulsarlo.",
+   "Recibir la papeleta dañada, marcarla como 'Inutilizada por el elector', guardarla en el sobre respectivo y entregarle una nueva papeleta única.",
+   "Cobrarle $10 por la papeleta rota.",
+   "Dejar que vote con dos papeletas a la vez."
+  ],
+  "ok": 1,
+  "exp": "El Art. 196 dice que la papeleta que se dañe o inutilice en el proceso debe reponerse inmediatamente; las inutilizadas se cuentan y anotan en el acta (Arts. 200 y 204).",
+  "ref": "Código Electoral Arts. 196 y 204",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q66",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Se detecta que un elector intentó depositar dos papeletas en lugar de una. ¿Qué NO DEBE HACER la JRV ante este presunto fraude?",
+  "ctx": null,
+  "ops": [
+   "Ocultar la situación y dejar que introduzca ambas papeletas.",
+   "Detener el depósito del voto anómalo.",
+   "Retener el DUI y notificar de inmediato al delegado de la FGR y a la PNC.",
+   "Asentar el hecho circunstanciado en el acta de incidentes."
+  ],
+  "ok": 0,
+  "exp": "El Art. 197 dice que a cada ciudadano le corresponde únicamente un voto. Permitir un doble voto es ilegal; el hecho se detiene y se hace constar en el acta como incidente.",
+  "ref": "Código Electoral Art. 197",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 197",
+  "pag": 75,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q67",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Llega a votar una persona en silla de ruedas. Según el instructivo 2027, ¿qué hace el tercer vocal?",
+  "ctx": null,
+  "ops": [
+   "Le pide que regrese más tarde.",
+   "Le da prioridad en la fila y le indica el anaquel doble con repisa en dos niveles (o el anaquel de mesa).",
+   "Le pide a un familiar que vote por ella.",
+   "La envía a otra JRV del primer piso."
+  ],
+  "ok": 1,
+  "exp": "El instructivo 2027 (Caso 4) indica que el tercer vocal da prioridad en la fila a la persona en silla de ruedas y le indica el anaquel doble con repisa en dos niveles; si no hay, se ofrece el anaquel de mesa.",
+  "ref": "Instructivo JRV 2027, Caso 4: personas en silla de ruedas",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Caso 4: personas en silla de ruedas",
+  "pag": 25,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q68",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Se desata una discusión acalorada entre votantes en la fila fuera de la JRV. ¿Qué NO DEBE HACER el Presidente de la mesa?",
+  "ctx": null,
+  "ops": [
+   "Salir de la JRV con las papeletas y la urna para discutir en la fila.",
+   "Solicitar el apoyo inmediato del personal de seguridad de la PNC destacado en el pasillo.",
+   "Llamar a la calma y mantener la custodia permanente de los materiales electorales.",
+   "Continuar atendiendo a los votantes en la mesa si el ambiente lo permite."
+  ],
+  "ok": 0,
+  "exp": "La JRV nunca abandona ni saca el material electoral. Si hay desorden, pide apoyo a la PNC, que concurre cuando la requieren los organismos electorales (Art. 290), e informa a la JEM.",
+  "ref": "Código Electoral Art. 290",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 290",
+  "pag": 108,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q69",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: A las 12:00 PM se acaba la tinta indeleble en la mesa. ¿Qué procede?",
+  "ctx": null,
+  "ops": [
+   "Usar marcador permanente común de oficina.",
+   "Notificar inmediatamente a la Junta Electoral Municipal (JEM) \/ TSE para que provean un frasco oficial de repuesto antes de seguir entintando.",
+   "Dejar de poner tinta a los siguientes 100 votantes.",
+   "Usar café soluble."
+  ],
+  "ok": 1,
+  "exp": "La marca de tinta es obligatoria (Art. 197). Si se acaba, se avisa de inmediato a la JEM o sus delegados para que repongan el material y se anota en el acta.",
+  "ref": "Código Electoral Arts. 98 y 197",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 98 lit. f",
+  "pag": 39,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q70",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un votante se niega a mancharse el dedo con tinta indeleble tras haber votado. ¿Qué NO DEBE HACER la JRV?",
+  "ctx": null,
+  "ops": [
+   "Explicarle que la marca de tinta es obligatoria.",
+   "Hacer constar la negativa en el acta.",
+   "Consultar de inmediato a la JEM o sus delegados.",
+   "Devolverle el DUI y dejarlo marchar sin registrar el suceso en ninguna parte."
+  ],
+  "ok": 3,
+  "exp": "La ley ordena poner la marca indeleble a todo votante (Art. 197). Si se niega, no se le fuerza: se explica, se hace constar en el acta y se consulta a la JEM, que puede sancionar (Art. 243).",
+  "ref": "Código Electoral Arts. 197 y 243",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 197",
+  "pag": 75,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q71",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Se descubre a una persona fotografiando su papeleta marcada dentro de la cabina de votación. ¿Qué procede?",
+  "ctx": null,
+  "ops": [
+   "Felicitarlo y pedirle que comparta la foto.",
+   "Borrarle todas las fotos familiares del teléfono.",
+   "Quitarle el teléfono y quedárselo.",
+   "Indicarle que está prohibido y que guarde el teléfono; si se sospecha compra o coacción del voto, informar a la JEM y a la FGR."
+  ],
+  "ok": 3,
+  "exp": "Está prohibido usar celulares o cámaras al votar (instructivo 2027). La JRV no puede retener ni revisar el teléfono; si sospecha un voto comprado o coaccionado, informa a la JEM y a la FGR.",
+  "ref": "Instructivo JRV 2027 \/ Constitución Art. 78",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Generalidades del evento electoral",
+  "pag": 20,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q72",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un vigilante de partido quiere revisar por la fuerza el reverso de las papeletas mientras el ciudadano está marcando. ¿Qué NO DEBE HACER la JRV?",
+  "ctx": null,
+  "ops": [
+   "Permitirle al vigilante invadir la privacidad o acercarse al estrado secreto.",
+   "Ordenar al vigilante que permanezca en su asiento asignado.",
+   "Hacer respetar la distancia mínima de secrecía del voto.",
+   "Llamar a la seguridad si el vigilante desobedece."
+  ],
+  "ok": 0,
+  "exp": "El voto es secreto (Art. 78 de la Constitución) y la JRV debe velar por que se emita de forma secreta (Art. 196). Nadie puede acercarse al anaquel mientras el votante marca.",
+  "ref": "Constitución Art. 78 \/ Código Electoral Art. 196",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q73",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Durante el escrutinio se va la luz o falla el internet del kit de transmisión (SEP). ¿Qué debe hacer la JRV?",
+  "ctx": null,
+  "ops": [
+   "Detener el conteo y llevarse las actas a otro lugar con señal.",
+   "Seguir contando voto por voto, pedir asistencia al técnico de transmisión del TSE o a la JEM y anotar la falla.",
+   "Repetir el conteo desde cero.",
+   "Declarar desierta la mesa electoral."
+  ],
+  "ok": 1,
+  "exp": "El escrutinio no se detiene. El kit trae una UPS para mantener el equipo encendido y, si falla el internet, el SEP habilita el envío al terminar. Ante fallas se pide asistencia al técnico del TSE o a la JEM.",
+  "ref": "Instructivo JRV 2027 (SEP) \/ Código Electoral Art. 200",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Escrutinio preliminar: Sistema de Escrutinio Preliminar (SEP)",
+  "pag": 33,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q74",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Hay un error en la suma de votos en la borrador de escrutinio al finalizar la noche. ¿Qué NO DEBE HACER la JRV?",
+  "ctx": null,
+  "ops": [
+   "Alterar o inventar números al azar en el Acta Definitiva para que 'cuadre' de cualquier forma.",
+   "Volver a contar físicamente las papeletas agrupadas por montones.",
+   "Verificar las operaciones aritméticas en la hoja auxiliar con calma.",
+   "Pedir asesoría al facilitador del TSE si hay dudas de sumatoria."
+  ],
+  "ok": 0,
+  "exp": "Falsificar datos en el acta de escrutinio constituye delito electoral de falsedad documental; la sumatoria debe reflejar exactamente el recuento físico real.",
+  "ref": "Código Electoral Art. 202",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 202",
+  "pag": 78,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q75",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Llega a votar una persona en evidente estado de ebriedad, pero se identifica y no altera el orden. ¿Qué hace la JRV?",
+  "ctx": null,
+  "ops": [
+   "Le niega el voto por la Ley Seca.",
+   "Llama a la PNC para que la saque.",
+   "La atiende con calma: la ebriedad ya no es causa para negar el voto; solo se niega por las causas del Art. 196.",
+   "Le retiene el DUI hasta el lunes."
+  ],
+  "ok": 2,
+  "exp": "El instructivo 2027 ya no incluye la ebriedad entre las causas para denegar el voto. Si la persona altera el orden, se pide apoyo a la JEM y, si es necesario, a la PNC.",
+  "ref": "Código Electoral Art. 196 \/ Instructivo JRV 2027",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Denegación de voto",
+  "pag": 27,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q76",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Falta el sello oficial de la JRV en el paquete entregado a las 6:00 AM. ¿Qué debe hacer la mesa?",
+  "ctx": null,
+  "ops": [
+   "Fabricar un sello con una papa o borrador.",
+   "Reportar el hallazgo de inmediato a la JEM para que suministren el sello oficial correspondiente antes de las 7:00 AM.",
+   "Empezar a votar sin sellar ninguna papeleta.",
+   "Irse a casa."
+  ],
+  "ok": 1,
+  "exp": "El secretario verifica el paquete con la hoja de contenido. Si falta material, se informa de inmediato a la JEM o sus delegados y se hace constar en el acta de instalación.",
+  "ref": "Instructivo JRV 2027, Paso 3: Verificación del contenido del paquete",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Paso 3: Verificación del contenido del paquete",
+  "pag": 15,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q77",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un observador internacional solicita ver el padrón electoral de la mesa. ¿Cuál es el procedimiento adecuado?",
+  "ctx": null,
+  "ops": [
+   "Agredirlo verbalmente.",
+   "Permitirle la observación visual a una distancia adecuada sin interrumpir la fluidez del flujo de electores ni manipular los documentos originales.",
+   "Entregarle el padrón original para que se lo lleve.",
+   "Prohibirle la entrada al centro de votación."
+  ],
+  "ok": 1,
+  "exp": "Según el instructivo 2027, los observadores electorales acreditados por el TSE únicamente observan y documentan el proceso; no pueden intervenir ni tomar decisiones dentro de la elección.",
+  "ref": "Instructivo JRV 2027, Generalidades: Observador electoral",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Generalidades: Observador electoral",
+  "pag": 12,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q78",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Se presenta un elector que ya tiene un dedo manchado con tinta indeleble. ¿Qué NO DEBE HACER la JRV?",
+  "ctx": null,
+  "ops": [
+   "Permitirle emitir un segundo voto.",
+   "Revisar cuidadosamente el dedo y corroborar en el padrón.",
+   "Negarle la entrega de papeletas por presentar marca de votación previa.",
+   "Llamar a la FGR para que investigue posible intento de doble voto."
+  ],
+  "ok": 0,
+  "exp": "El Art. 196 lit. d permite denegar el voto a quien tenga los dedos u otra parte del cuerpo manchados con la marca del proceso electoral, informando a la JEM y a la FGR.",
+  "ref": "Código Electoral Art. 196 lit. d",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 196 lit. d",
+  "pag": 74,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q79",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un miembro de la JRV sufre un quebranto grave de salud a las 2:00 PM. ¿Cómo debe proceder la mesa?",
+  "ctx": null,
+  "ops": [
+   "Obligarlo a quedarse desmayado en la mesa.",
+   "Brindarle asistencia médica, tramitar su retiro, incorporar al suplente acreditado y asentarlo en la hoja de incidentes.",
+   "Clausurar definitivamente la JRV.",
+   "Llamar a un familiar del enfermo sin credencial."
+  ],
+  "ok": 1,
+  "exp": "Por razones de fuerza mayor o salud, el miembro es relevado por el suplente oficial, registrando la hora y motivo exacto en el acta de incidencias.",
+  "ref": "Código Electoral Arts. 100 y 198",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 100",
+  "pag": 41,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q80",
+  "cat": "Situaciones en Centro de Voto",
+  "q": "SITUACIÓN: Un medio de comunicación intenta transmitir en vivo enfocado de cerca la marca que hace un ciudadano dentro de la cabina. ¿Qué NO DEBE HACER la JRV?",
+  "ctx": null,
+  "ops": [
+   "Permitir que la prensa filme dentro del estrado violando el secreto del voto.",
+   "Hacer respetar el perímetro de secrecía garantizado por la Constitución.",
+   "Permitir tomas generales del recinto sin enfocar papeletas marcadas.",
+   "Pedir amablemente a los camarógrafos que retrocedan."
+  ],
+  "ok": 0,
+  "exp": "La libertad de prensa no puede sobrepasar la garantía constitucional de secrecía del voto del ciudadano.",
+  "ref": "Constitución de la República Art. 78 \/ Código Electoral Art. 196",
+  "doc": "Constitución de la República de El Salvador (1983)",
+  "art": "Art. 78",
+  "pag": 16,
+  "docId": "constitucion_republica_1983"
+ },
+ {
+  "id": "json_q81",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Cuál es la duración exacta de la conocida 'Ley Seca' durante los procesos electorales en El Salvador?",
+  "ctx": null,
+  "ops": [
+   "Solo 12 horas.",
+   "Tres días consecutivamente: el día anterior a la elección, el día de la votación y el día siguiente a la elección.",
+   "Una semana completa.",
+   "Solo el domingo durante las horas de votación."
+  ],
+  "ok": 1,
+  "exp": "El Art. 284 del Código Electoral fija la prohibición de venta y consumo de licor durante 3 días completos (víspera, día de comicios y día posterior).",
+  "ref": "Código Electoral Art. 284",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 284",
+  "pag": 107,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q82",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿A qué hora entra en vigor la Ley Seca previa al domingo de elecciones (suponiendo domingo de votación)?",
+  "ctx": null,
+  "ops": [
+   "A las 00:00 horas (medianoche) del día sábado.",
+   "A las 6:00 PM del viernes.",
+   "A las 7:00 AM del domingo.",
+   "A las 12:00 PM del sábado."
+  ],
+  "ok": 0,
+  "exp": "El Art. 284 prohíbe la venta, distribución y consumo de bebidas embriagantes durante todo el día anterior a la elección, el día de la votación y el siguiente.",
+  "ref": "Código Electoral Art. 284",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 284",
+  "pag": 107,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q83",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Qué sanciones contempla el Código Electoral para los establecimientos o personas que violen la Ley Seca?",
+  "ctx": null,
+  "ops": [
+   "Cadena perpetua.",
+   "Trabajo comunitario en la mesa electoral.",
+   "Una multa, según el Art. 253 del Código Electoral.",
+   "Ninguna penalización legal."
+  ],
+  "ok": 2,
+  "exp": "El Art. 284 dice que los infractores de la Ley Seca serán sancionados de conformidad al Art. 253, que establece multas.",
+  "ref": "Código Electoral Arts. 284 y 253",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 284",
+  "pag": 107,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q84",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Qué es el período de 'Silencio Electoral'?",
+  "ctx": null,
+  "ops": [
+   "Un período de 3 días antes de las elecciones donde queda totalmente prohibida la propaganda partidaria en medios y lugares públicos.",
+   "Un minuto de silencio por los héroes patrios.",
+   "La hora en que no se puede hablar en la JRV.",
+   "El tiempo en que se cuentan los votos."
+  ],
+  "ok": 0,
+  "exp": "El Art. 175 del Código Electoral manda el cese de toda campaña o propaganda proselitista 3 días antes de la fecha fijada para las elecciones.",
+  "ref": "Código Electoral Art. 175",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 175",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q85",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "Durante los días de Silencio Electoral, ¿está permitido realizar mítines, manifestaciones o perifoneo partidario?",
+  "ctx": null,
+  "ops": [
+   "Sí, si es en colonias privadas.",
+   "No, queda absolutamente vedada toda actividad proselitista en cualquier espacio público o medio masivo.",
+   "Solo los partidos pequeños pueden.",
+   "Solo de noche."
+  ],
+  "ok": 1,
+  "exp": "La veda electoral rige con carácter general en todo el territorio nacional para permitir la reflexión libre de la ciudadanía.",
+  "ref": "Código Electoral Art. 175",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 175",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q86",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿A qué hora deben estar constituidos los miembros de JRV en el recinto el día de la elección?",
+  "ctx": null,
+  "ops": [
+   "A las 5:00 AM.",
+   "A las 6:00 AM.",
+   "A las 7:00 AM.",
+   "A las 6:45 AM."
+  ],
+  "ok": 1,
+  "exp": "La hora reglamentaria establecida en el Art. 190 del Código Electoral son las 6:00 horas.",
+  "ref": "Código Electoral Art. 190",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 190",
+  "pag": 72,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q87",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Cuál es el horario legal de atención al público para la emisión del voto presencial en los centros?",
+  "ctx": null,
+  "ops": [
+   "De 8:00 AM a 4:00 PM.",
+   "De 7:00 AM a 5:00 PM.",
+   "De 6:00 AM a 6:00 PM.",
+   "De 7:00 AM a 7:00 PM."
+  ],
+  "ok": 1,
+  "exp": "El horario oficial e improrrogable de apertura y cierre de urnas es de siete a diecisiete horas (7:00 AM a 5:00 PM).",
+  "ref": "Código Electoral Arts. 190 y 198",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 198",
+  "pag": 76,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q88",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Qué sucede si un medio de televisión difunde encuestas o proyecciones a 'boca de urna' a la 1:00 PM del día de comicios?",
+  "ctx": null,
+  "ops": [
+   "Recibe un premio periodístico.",
+   "No pasa nada.",
+   "Infringe el Art. 176: desde 15 días antes y hasta que los resultados queden firmes no se pueden difundir encuestas ni proyecciones.",
+   "Le dan una felicitación del TSE."
+  ],
+  "ok": 2,
+  "exp": "El Art. 176 del Código Electoral prohíbe publicar o difundir encuestas o proyecciones desde quince días antes de la elección hasta que se declaren firmes los resultados; se sanciona según el Art. 245.",
+  "ref": "Código Electoral Art. 176",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 176",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q89",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Se permite la venta de bebidas alcohólicas en hoteles o restaurantes turísticos durante la Ley Seca?",
+  "ctx": null,
+  "ops": [
+   "Sí, si pagan un impuesto especial.",
+   "No, la prohibición de venta y consumo aplica de forma pareja en todo el territorio nacional sin excepciones.",
+   "Solo a turistas con pasaporte extranjero.",
+   "Solo después de las 8:00 PM."
+  ],
+  "ok": 1,
+  "exp": "La Ley Seca no contempla fueros ni excepciones para comercios turísticos, restaurantes o clubes privados.",
+  "ref": "Código Electoral Art. 284",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 284",
+  "pag": 107,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q90",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Cuántos votos corresponden a cada ciudadano por cada tipo de elección?",
+  "ctx": null,
+  "ops": [
+   "Uno.",
+   "Dos, si vive en otro municipio.",
+   "Tres.",
+   "Los que quiera, si llega temprano."
+  ],
+  "ok": 0,
+  "exp": "El Art. 197 del Código Electoral y el instructivo 2027 indican que a cada ciudadano le corresponde únicamente un voto por cada tipo de elección.",
+  "ref": "Código Electoral Art. 197 \/ Instructivo JRV 2027",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Generalidades del evento electoral",
+  "pag": 20,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q91",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "Según el Art. 179 del Código Electoral, ¿dónde NO se puede colocar ni pintar propaganda política?",
+  "ctx": null,
+  "ops": [
+   "En las sedes de los partidos.",
+   "En edificios y monumentos públicos, árboles, obras de arte, señales de tránsito y casas sin permiso del dueño.",
+   "En los medios de comunicación durante la campaña.",
+   "En ningún lugar del país."
+  ],
+  "ok": 1,
+  "exp": "El Art. 179 prohíbe colocar o pintar propaganda política en edificios y monumentos públicos, árboles, obras de arte, señales de tránsito y en paredes de casas particulares sin autorización del propietario.",
+  "ref": "Código Electoral Art. 179",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 179",
+  "pag": 66,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q92",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "Durante los treinta días anteriores a las elecciones, ¿qué no pueden publicar el Gobierno y los concejos municipales?",
+  "ctx": null,
+  "ops": [
+   "Avisos de emergencia.",
+   "Contrataciones e inauguraciones de obras que hayan realizado o proyecten realizar.",
+   "El horario de los centros de votación.",
+   "Información sobre el DUI."
+  ],
+  "ok": 1,
+  "exp": "El Art. 178 del Código Electoral prohíbe al Gobierno, los concejos municipales y las autónomas publicar contrataciones o inauguraciones de obras durante los treinta días anteriores a la elección.",
+  "ref": "Código Electoral Art. 178",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 178",
+  "pag": 66,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q93",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "Si las elecciones son el domingo 4 de febrero, ¿cuándo finaliza formalmente la Ley Seca?",
+  "ctx": null,
+  "ops": [
+   "El domingo a las 5:00 PM.",
+   "El lunes 5 de febrero a las 23:59 horas (11:59 PM).",
+   "El martes a mediodía.",
+   "El domingo a la medianoche."
+  ],
+  "ok": 1,
+  "exp": "La prohibición abarca todo el día hábil siguiente a la votación, culminando a la medianoche del lunes.",
+  "ref": "Código Electoral Art. 284",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 284",
+  "pag": 107,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q94",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿A quiénes se aplica la prohibición del Art. 177 de portar distintivos partidarios en el centro de votación?",
+  "ctx": null,
+  "ops": [
+   "A todos los votantes.",
+   "Solo a los miembros propietarios y suplentes de la JRV.",
+   "Solo a los vigilantes de partido.",
+   "A los agentes de la PNC."
+  ],
+  "ok": 1,
+  "exp": "El Art. 177 aclara que la prohibición aplica única y exclusivamente a los miembros propietarios y suplentes de las JRV (presidente, secretario y vocales).",
+  "ref": "Código Electoral Art. 177",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 177",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q95",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Puede la Policía Nacional Civil ingresar armada a un aula de votación de una JRV sin llamamiento previo?",
+  "ctx": null,
+  "ops": [
+   "Sí, en cualquier momento que deseen.",
+   "Solo si hay cámaras de TV.",
+   "Tienen prohibido entrar a los centros de votación.",
+   "Los agentes de la PNC concurren cuando los requieren los organismos electorales."
+  ],
+  "ok": 3,
+  "exp": "El Art. 290 prohíbe portar armas donde se vota, salvo a los agentes de la PNC encargados del orden, que concurren cuando los requieren los organismos electorales.",
+  "ref": "Código Electoral Art. 290",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 290",
+  "pag": 108,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q96",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Qué vigencia debe tener el Documento Único de Identidad (DUI) para votar, salvo decreto legislativo en contrario?",
+  "ctx": null,
+  "ops": [
+   "Puede tener 20 años de vencido.",
+   "Debe estar vigente a la fecha del evento electoral, salvo norma especial de prórroga aprobada por la Asamblea Legislativa.",
+   "Solo importa que se vea la foto.",
+   "No se necesita DUI."
+  ],
+  "ok": 1,
+  "exp": "La regla general del Art. 31 del Código Electoral exige DUI vigente; solo decretos legislativos de excepción habilitan DUIs vencidos para comicios puntuales.",
+  "ref": "Código Electoral Art. 31",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 31",
+  "pag": 13,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q97",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "Según el instructivo 2027, ¿quiénes tienen prioridad en la fila para votar?",
+  "ctx": null,
+  "ops": [
+   "Solo los candidatos.",
+   "Personas con discapacidad, adultos mayores, mujeres embarazadas y personas con bebé en brazos.",
+   "Quienes lleguen en vehículo oficial.",
+   "Nadie: todos hacen fila igual."
+  ],
+  "ok": 1,
+  "exp": "El instructivo 2027 manda dar prioridad en la fila a personas con discapacidad, adultos mayores, personas con bebé en brazos y mujeres en evidente estado de embarazo.",
+  "ref": "Instructivo JRV 2027, Caso 3: atención a personas con discapacidad",
+  "doc": "Instructivo para JRV · Elecciones 2027 (TSE)",
+  "art": "Caso 3: atención a personas con discapacidad",
+  "pag": 25,
+  "docId": "instructivo_jrv_tse"
+ },
+ {
+  "id": "json_q98",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Con cuánto tiempo de antelación al día de las elecciones inicia el periodo del Silencio Electoral?",
+  "ctx": null,
+  "ops": [
+   "24 horas antes.",
+   "72 horas antes (3 días completos antes del domingo).",
+   "1 hora antes.",
+   "1 mes antes."
+  ],
+  "ok": 1,
+  "exp": "El Art. 175 del Código Electoral estipula taxativamente que la propaganda electoral se suspende 3 días (72 horas) antes del evento de votación.",
+  "ref": "Código Electoral Art. 175",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 175",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q99",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "¿Qué tipo de propaganda está prohibida el propio día de las elecciones?",
+  "ctx": null,
+  "ops": [
+   "Solo la propaganda radial.",
+   "Toda forma de propaganda: vallas, altoparlantes, entrega de hojas volantes, banderas o movilizaciones de persuasión.",
+   "Solo la de candidatos independientes.",
+   "Ninguna."
+  ],
+  "ok": 1,
+  "exp": "El día de la elección está prohibida toda manifestación, sonido o difusión de propaganda política electoral en todo el territorio de la República.",
+  "ref": "Código Electoral Art. 175",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 175",
+  "pag": 65,
+  "docId": "codigo_electoral_decreto_413"
+ },
+ {
+  "id": "json_q100",
+  "cat": "Ley Seca y Reglamentos",
+  "q": "A las 7:00 a. m., ¿quiénes votan primero en la JRV?",
+  "ctx": null,
+  "ops": [
+   "Los primeros ciudadanos de la fila.",
+   "Los miembros de la JRV y sus vigilantes; se les retiene el DUI hasta el cierre.",
+   "Los candidatos del municipio.",
+   "Los observadores internacionales."
+  ],
+  "ok": 1,
+  "exp": "El Art. 195 dice que a las siete horas la presidencia llama a los miembros y vigilantes para que voten y les retiene el DUI hasta el cierre; después anuncia el inicio de la votación.",
+  "ref": "Código Electoral Art. 195",
+  "doc": "Código Electoral de El Salvador",
+  "art": "Art. 195",
+  "pag": 73,
+  "docId": "codigo_electoral_decreto_413"
+ }
+]

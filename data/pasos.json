@@ -1,0 +1,738 @@
+{
+ "cargos": [
+  {
+   "id": "PRESIDENTE",
+   "titulo": "Presidente de JRV",
+   "corto": "Presidente",
+   "frase": "Dirige la Junta y cuida el orden",
+   "etapas": [
+    {
+     "id": "pres_1",
+     "nombre": "1. Llegada e Instalación (06:00 AM)",
+     "hora": "06:00 AM - 07:00 AM",
+     "resumen": "Apertura del paquete electoral, verificación de miembros y acondicionamiento del área de votación.",
+     "base": "Código Electoral Arts. 100, 190, 191, 192",
+     "aviso": "No puede iniciar la votación antes de las 7:00 AM ni con menos de 3 miembros acreditados.",
+     "tareas": [
+      {
+       "t": "Presentación",
+       "d": "Presentarse a las 6:00 AM con DUI vigente y credencial oficial del TSE."
+      },
+      {
+       "t": "Recepción del Paquete",
+       "d": "Recibir de la JEM el paquete electoral sellado y cotejar su número de JRV."
+      },
+      {
+       "t": "Verificación de Quórum",
+       "d": "Constatar la presencia de al menos 3 miembros propietarios; de faltar, llamar suplentes a las 6:15 AM."
+      },
+      {
+       "t": "Revisión de Urnas",
+       "d": "Mostrar a los vigilantes que las urnas plásticas están vacías y cerrarlas con los sellos."
+      },
+      {
+       "t": "Firma del Acta de Instalación",
+       "d": "Firmar junto a los integrantes y vigilantes presentes el Acta de Instalación."
+      }
+     ]
+    },
+    {
+     "id": "pres_2",
+     "nombre": "2. Apertura y Conducción de la Votación (07:00 AM)",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Anuncio en voz alta del inicio de votación, orden en la mesa y resolución de incidencias.",
+     "base": "Código Electoral Arts. 195, 196, 290",
+     "aviso": "Prohibido admitir votantes sin DUI vigente o personas que ya tengan el dedo entintado.",
+     "tareas": [
+      {
+       "t": "Voto de Miembros y Vigilantes",
+       "d": "A las 7:00 AM convocar a miembros y vigilantes para votar primero y retener temporalmente sus DUI."
+      },
+      {
+       "t": "Anuncio de Apertura",
+       "d": "Declarar formalmente en voz alta abierta la votación para los ciudadanos en fila."
+      },
+      {
+       "t": "Verificación de Elector",
+       "d": "Constatar que el elector figure en el padrón y que su DUI coincida."
+      },
+      {
+       "t": "Mantenimiento del Orden",
+       "d": "Requerir auxilio inmediato de la PNC en caso de desórdenes, armas o propaganda."
+      }
+     ]
+    },
+    {
+     "id": "pres_3",
+     "nombre": "3. Cierre y Escrutinio Preliminar (05:00 PM)",
+     "hora": "05:00 PM en adelante",
+     "resumen": "Cierre de la mesa, conteo voto por voto, calificación y firma del acta oficial.",
+     "base": "Código Electoral Arts. 198, 200, 205, 209, 211",
+     "aviso": "La firma del acta de escrutinio es obligatoria e inexcusable para todos los miembros (Art. 114).",
+     "tareas": [
+      {
+       "t": "Cierre a las 5:00 PM",
+       "d": "Declarar cerrada la votación. Solo votan quienes ya estaban en la fila de la JRV."
+      },
+      {
+       "t": "Inutilización de Sobrantes",
+       "d": "Presenciar que el Secretario cuente e inutilice las papeletas sobrantes."
+      },
+      {
+       "t": "Conteo Voto por Voto",
+       "d": "Abrir la urna, extraer las papeletas y cantar en voz alta la calificación de cada voto."
+      },
+      {
+       "t": "Firma y Transmisión",
+       "d": "Firmar el Acta de Escrutinio, entregar copias a vigilantes y entregar el original al transmisor del TSE."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SECRETARIO",
+   "titulo": "Secretario de JRV",
+   "corto": "Secretario",
+   "frase": "Papeletas, sellos y actas",
+   "etapas": [
+    {
+     "id": "sec_1",
+     "nombre": "1. Conteo y Preparación de Papeletas (06:00 AM)",
+     "hora": "06:00 AM - 07:00 AM",
+     "resumen": "Revisión cuantitativa de paquetes, conteo de papeletas y firma previa en el reverso.",
+     "base": "Código Electoral Arts. 186, 192",
+     "aviso": "No entregar ninguna papeleta sin que antes haya sido firmada y sellada por el Secretario.",
+     "tareas": [
+      {
+       "t": "Inventario de Paquete",
+       "d": "Verificar cantidad exacta de papeletas recibidas y correlativos numéricos."
+      },
+      {
+       "t": "Firma y Sellado",
+       "d": "Firmar y estampar el sello oficial de la JRV en el reverso de cada papeleta."
+      },
+      {
+       "t": "Redacción del Acta de Instalación",
+       "d": "Llenar con letra clara el Acta de Instalación y recabar firmas."
+      }
+     ]
+    },
+    {
+     "id": "sec_2",
+     "nombre": "2. Entrega de Papeletas al Votante (07:00 AM)",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Retiro de la esquina desprendible y entrega formal de la papeleta doblada al ciudadano.",
+     "base": "Código Electoral Arts. 186 inc. 3°, 196 inc. 2°",
+     "aviso": "Nunca entregar la papeleta con la esquina correlativa pegada.",
+     "tareas": [
+      {
+       "t": "Mostrar Reverso",
+       "d": "Mostrar al elector y vigilantes que la papeleta tiene la firma y el sello de la mesa."
+      },
+      {
+       "t": "Desprender Esquina",
+       "d": "Retirar la esquina perforada con el número correlativo y depositarla en la bolsa especial."
+      },
+      {
+       "t": "Entrega al Votante",
+       "d": "Entregar la papeleta al ciudadano indicándole que pase solo al anaquel secreto."
+      }
+     ]
+    },
+    {
+     "id": "sec_3",
+     "nombre": "3. Llenado del Acta de Escrutinio Preliminar",
+     "hora": "05:00 PM en adelante",
+     "resumen": "Inutilización de sobrantes, registro de votos y entrega de copias oficiales.",
+     "base": "Código Electoral Arts. 200, 209, 211",
+     "aviso": "La omisión de entregar copias selladas a vigilantes es sancionada legalmente (Art. 235).",
+     "tareas": [
+      {
+       "t": "Inutilizar Papeletas Sobrantes",
+       "d": "Contar sobrantes, consignar número en el acta y rasgarlas o cruzarlas."
+      },
+      {
+       "t": "Llenado de Formulario",
+       "d": "Anotar votos válidos por partido\/coalición, nulos, abstenciones e impugnados."
+      },
+      {
+       "t": "Copias a Vigilantes",
+       "d": "Llenar y sellar las copias en papel carbón\/autocopiante para cada vigilante acreditado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VOCAL_1",
+   "titulo": "Primer Vocal",
+   "corto": "Vocal 1",
+   "frase": "Padrón de firma y DUI",
+   "etapas": [
+    {
+     "id": "voc1_1",
+     "nombre": "1. Padrón de Búsqueda y Acondicionamiento (06:00 AM)",
+     "hora": "06:00 AM - 07:00 AM",
+     "resumen": "Colocación visible del padrón de consulta externa y organización del padrón de firmas.",
+     "base": "Código Electoral Arts. 193, 197",
+     "aviso": "El padrón debe colocarse donde no obstruya el paso ni sea dañado por la intemperie.",
+     "tareas": [
+      {
+       "t": "Fijación del Padrón",
+       "d": "Pegar un ejemplar del padrón en un muro visible cercano a la mesa."
+      },
+      {
+       "t": "Preparación de Tinta",
+       "d": "Verificar el frasco de tinta indeleble y su almohadilla o aplicador."
+      }
+     ]
+    },
+    {
+     "id": "voc1_2",
+     "nombre": "2. Padrón de Firmas y Tinta Indeleble (07:00 AM)",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Recolección de firma\/huella del ciudadano tras votar y aplicación de tinta indeleble.",
+     "base": "Código Electoral Art. 197 inc. final",
+     "aviso": "No devolver el DUI antes de que el elector haya firmado y recibido la tinta indeleble.",
+     "tareas": [
+      {
+       "t": "Firma o Huella",
+       "d": "Ubicar la casilla del elector en el padrón de firmas y solicitar su firma o huella dactilar."
+      },
+      {
+       "t": "Aplicación de Tinta",
+       "d": "Manchar la cutícula del dedo pulgar derecho (o lugar visible) con tinta indeleble."
+      },
+      {
+       "t": "Devolución del DUI",
+       "d": "Devolver el Documento de Identidad al elector tras constatar el entintado."
+      }
+     ]
+    },
+    {
+     "id": "voc1_3",
+     "nombre": "3. Cuadre del Padrón en el Escrutinio (05:00 PM)",
+     "hora": "05:00 PM en adelante",
+     "resumen": "Conteo exacto de firmas y huellas para cuadrar con las papeletas extraídas de la urna.",
+     "base": "Código Electoral Arts. 200, 202 lit. k",
+     "aviso": "Cualquier sobrante o faltante debe consignarse detalladamente en el acta.",
+     "tareas": [
+      {
+       "t": "Conteo de Firmas",
+       "d": "Sumar el total de ciudadanos que efectivamente firmaron en el padrón."
+      },
+      {
+       "t": "Cotejo con Urna",
+       "d": "Cotejar que el total de firmas coincida con el total de votos dentro de la urna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VOCAL_2",
+   "titulo": "Segundo Vocal",
+   "corto": "Vocal 2",
+   "frase": "Tinta indeleble y control de asistencia",
+   "etapas": [
+    {
+     "id": "voc2_1",
+     "nombre": "1. Búsqueda Rápida y Verificación de Electores",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Revisión rápida en el padrón alfabético para agilizar la fila de votantes.",
+     "base": "Código Electoral Art. 196",
+     "aviso": "Si el DUI no coincide o está vencido\/alterado, avisar al Presidente para resolución.",
+     "tareas": [
+      {
+       "t": "Búsqueda en Padrón",
+       "d": "Buscar el número de correlativo del votante en el padrón de búsqueda."
+      },
+      {
+       "t": "Constatación de Vigencia",
+       "d": "Confirmar que los datos del DUI coincidan con el padrón electoral."
+      }
+     ]
+    },
+    {
+     "id": "voc2_2",
+     "nombre": "2. Apoyo en Escrutinio y Clasificación de Papeletas",
+     "hora": "05:00 PM en adelante",
+     "resumen": "Separación ordenada de votos por partido, nulos, válidos y abstenciones.",
+     "base": "Código Electoral Arts. 200, 205",
+     "aviso": "Manipular las papeletas siempre a la vista de todos los vigilantes presentes.",
+     "tareas": [
+      {
+       "t": "Pilas de Votos",
+       "d": "Colocar las papeletas en montones según la bandera o candidatura calificada."
+      },
+      {
+       "t": "Reconteo de Seguridad",
+       "d": "Recontar en grupos de 10 papeletas para verificar la exactitud de los totales."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VOCAL_3",
+   "titulo": "Tercer Vocal",
+   "corto": "Vocal 3",
+   "frase": "Anaqueles, depósitos y trato preferente",
+   "etapas": [
+    {
+     "id": "voc3_1",
+     "nombre": "1. Custodia de Anaqueles y Voto Accesible",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Resguardo de la privacidad del voto y asistencia prioritaria a grupos vulnerables.",
+     "base": "Código Electoral Arts. 194, 197",
+     "aviso": "Prohibido el ingreso de acompañantes al anaquel salvo casos de asistencia a discapacidad severa.",
+     "tareas": [
+      {
+       "t": "Privacidad del Anaquel",
+       "d": "Verificar que nadie observe ni tome fotografías a la papeleta dentro del anaquel."
+      },
+      {
+       "t": "Voto Preferente",
+       "d": "Facilitar acceso prioritario a adultos mayores, embarazadas y personas con discapacidad."
+      },
+      {
+       "t": "Crayones",
+       "d": "Constatar permanentemente que los crayones no se hayan agotado o roto en los anaqueles."
+      }
+     ]
+    },
+    {
+     "id": "voc3_2",
+     "nombre": "2. Empaque y Sellado de Paquetes Finales",
+     "hora": "Finalización de la jornada",
+     "resumen": "Organización de sobres y custodia física del paquete electoral para entrega a la JEM.",
+     "base": "Código Electoral Art. 210",
+     "aviso": "Nunca abandonar el paquete electoral desatendido en ningún momento.",
+     "tareas": [
+      {
+       "t": "Empaque de Sobres",
+       "d": "Introducir papeletas válidas, nulas, sobrantes e impugnadas en sus bolsas rotuladas."
+      },
+      {
+       "t": "Sellado de Caja",
+       "d": "Cerrar la caja del paquete con la cinta de seguridad adhesiva oficial."
+      },
+      {
+       "t": "Entrega a la JEM",
+       "d": "Acompañar al Presidente y Secretario a la entrega del paquete a la JEM y firmar recibo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VIGILANTE",
+   "titulo": "Vigilante de Partido",
+   "corto": "Vigilante",
+   "frase": "Fiscaliza por su partido",
+   "etapas": [
+    {
+     "id": "vig_1",
+     "nombre": "1. Acreditación e Instalación (06:00 AM)",
+     "hora": "06:00 AM - 07:00 AM",
+     "resumen": "Presentación de credencial sellada y fiscalización del armado de urnas y conteo inicial.",
+     "base": "Código Electoral Arts. 123, 128, 192",
+     "aviso": "Prohibido tocar físicamente papeletas o urnas (Art. 129).",
+     "tareas": [
+      {
+       "t": "Acreditación ante JRV",
+       "d": "Presentar credencial emitida por el partido o TSE junto a su DUI."
+      },
+      {
+       "t": "Vigilancia de Urnas",
+       "d": "Comprobar visualmente que las urnas estén completamente vacías antes de sellarlas."
+      },
+      {
+       "t": "Firma de Instalación",
+       "d": "Firmar el Acta de Instalación de la mesa (o manifestar inconformidad si hubiere anomalía)."
+      }
+     ]
+    },
+    {
+     "id": "vig_2",
+     "nombre": "2. Fiscalización de la Votación (07:00 AM)",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Observar la verificación de identidad en padrón y reportar anomalías a su supervisor o jefe de centro.",
+     "base": "Código Electoral Arts. 127, 128, 195",
+     "aviso": "Prohibido hacer propaganda política o portar distintivos partidarios dentro del centro (Arts. 175, 177).",
+     "tareas": [
+      {
+       "t": "Emisión del Voto",
+       "d": "Votar en la mesa donde está acreditado a las 7:00 AM reteniendo temporalmente su DUI."
+      },
+      {
+       "t": "Fiscalización de Votantes",
+       "d": "Exigir que todo elector presente su DUI original y no tenga el dedo manchado."
+      },
+      {
+       "t": "Derecho a Voz",
+       "d": "Intervenir con respeto ante irregularidades sin interrumpir las funciones de la mesa."
+      }
+     ]
+    },
+    {
+     "id": "vig_3",
+     "nombre": "3. Escrutinio, Impugnaciones y Copia del Acta",
+     "hora": "05:00 PM en adelante",
+     "resumen": "Fiscalización voto por voto, derecho a solicitar impugnaciones y recepción obligatoria de copia sellada.",
+     "base": "Código Electoral Arts. 200, 206, 209, 211",
+     "aviso": "La negativa de la JRV a entregar copia del acta es delito sancionable por ley (Art. 235).",
+     "tareas": [
+      {
+       "t": "Vigilancia del Conteo",
+       "d": "Presenciar la apertura de urna y la calificación de cada papeleta en voz alta."
+      },
+      {
+       "t": "Impugnación Fundada",
+       "d": "Solicitar la impugnación de votos dudosos para resolución en escrutinio final."
+      },
+      {
+       "t": "Recepción de Copia Sellada",
+       "d": "Exigir y recibir copia certificada, firmada y sellada del Acta de Escrutinio Preliminar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SUPERVISOR",
+   "titulo": "Supervisor de Centro",
+   "corto": "Supervisor",
+   "frase": "Asesora a los vigilantes",
+   "etapas": [
+    {
+     "id": "sup_1",
+     "nombre": "1. Coordinación e Instalación de Mesas (06:00 AM)",
+     "hora": "06:00 AM - 07:00 AM",
+     "resumen": "Supervisión de hasta 20 JRV asignadas, verificación de llegada de vigilantes y provisión de insumos.",
+     "base": "Código Electoral Arts. 125, 127",
+     "aviso": "No puede integrar una JRV como miembro de mesa; su rol es fiscalizador.",
+     "tareas": [
+      {
+       "t": "Acreditación",
+       "d": "Portar credencial de Supervisor emitida por el partido político contendiente."
+      },
+      {
+       "t": "Pase de Lista de Vigilantes",
+       "d": "Verificar que cada mesa asignada cuente con su vigilante propietario o suplente."
+      },
+      {
+       "t": "Sustituciones Oportunas",
+       "d": "Coordinar con la JEM la incorporación de vigilantes suplentes ante ausencias."
+      }
+     ]
+    },
+    {
+     "id": "sup_2",
+     "nombre": "2. Emisión del Voto y Asesoría Legal",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Voto en la 2ª JRV del centro y asesoría legal continua a los vigilantes de mesa.",
+     "base": "Código Electoral Arts. 125, 195 inc. 2°",
+     "aviso": "Prohibido interferir físicamente en el desarrollo de las votaciones.",
+     "tareas": [
+      {
+       "t": "Voto en 2ª JRV",
+       "d": "Votar en la 2ª JRV del centro de votación si el centro tiene más de 20 mesas."
+      },
+      {
+       "t": "Asistencia Legal",
+       "d": "Asesorar a los vigilantes ante discrepancias en padrón o calificación de votos."
+      },
+      {
+       "t": "Coordinación con Jefe de Centro",
+       "d": "Reportar anomalías graves al Jefe de Centro y Fiscal Electoral."
+      }
+     ]
+    },
+    {
+     "id": "sup_3",
+     "nombre": "3. Recopilación de Copias de Actas de Escrutinio",
+     "hora": "05:00 PM en adelante",
+     "resumen": "Consolidar las copias de actas de las 20 JRV asignadas y entregarlas al Jefe de Centro.",
+     "base": "Código Electoral Arts. 125, 211",
+     "aviso": "Asegurar que todas las copias cuenten con las firmas y sellos oficiales legibles.",
+     "tareas": [
+      {
+       "t": "Monitoreo de Escrutinio",
+       "d": "Supervisar que el conteo en todas las mesas a su cargo transcurra con normalidad."
+      },
+      {
+       "t": "Recolección de Actas",
+       "d": "Recibir de los vigilantes las copias originales selladas de las actas de escrutinio."
+      },
+      {
+       "t": "Entrega al Jefe de Centro",
+       "d": "Entregar el paquete de actas consolidadas al centro de cómputo partidario."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JEFE_DE_CENTRO",
+   "titulo": "Jefe de Centro de Votación",
+   "corto": "Jefe Centro",
+   "frase": "Representa al partido en el centro",
+   "etapas": [
+    {
+     "id": "jefe_1",
+     "nombre": "1. Apertura del Centro de Votación y Logística (05:30 AM)",
+     "hora": "05:30 AM - 07:00 AM",
+     "resumen": "Máxima representación del partido en el centro escolar o sede de votación.",
+     "base": "Código Electoral Arts. 125, 127, 192",
+     "aviso": "No puede realizar actividades proselitistas dentro del centro de votación.",
+     "tareas": [
+      {
+       "t": "Presentación",
+       "d": "Acreditarse ante el Delegado de la JEM y la PNC con su credencial oficial."
+      },
+      {
+       "t": "Despliegue de Vigilancia",
+       "d": "Verificar la correcta distribución de supervisores y vigilantes en todas las mesas."
+      },
+      {
+       "t": "Colaboración en Instalación",
+       "d": "Colaborar con las autoridades electorales para facilitar la instalación ordenada."
+      }
+     ]
+    },
+    {
+     "id": "jefe_2",
+     "nombre": "2. Emisión del Voto y Representación Institucional",
+     "hora": "07:00 AM - 05:00 PM",
+     "resumen": "Voto en la 1ª JRV del centro e interlocución directa con Fiscalía, JEM y PNC.",
+     "base": "Código Electoral Arts. 125, 195 inc. 2°, 252",
+     "aviso": "Cualquier denuncia formal debe acompañarse de prueba documental o testimonial pertinente.",
+     "tareas": [
+      {
+       "t": "Voto en 1ª JRV",
+       "d": "Votar en la primera Junta Receptora de Votos del centro donde está acreditado."
+      },
+      {
+       "t": "Interlocución con Autoridades",
+       "d": "Gestionar con la JEM y la Fiscalía Electoral cualquier incidencia grave o delito."
+      },
+      {
+       "t": "Resolución de Conflictos",
+       "d": "Apoyar la solución pacífica de discrepancias entre vigilantes y miembros de JRV."
+      }
+     ]
+    },
+    {
+     "id": "jefe_3",
+     "nombre": "3. Transmisión de Resultados y Consolidación",
+     "hora": "05:00 PM en adelante",
+     "resumen": "Presenciar la transmisión de actas al TSE y custodiar el archivo partidario de actas.",
+     "base": "Código Electoral Arts. 210, 211, 212",
+     "aviso": "Verificar que ningún paquete electoral salga del centro sin custodia de la PNC.",
+     "tareas": [
+      {
+       "t": "Presenciar Transmisión",
+       "d": "Presenciar el escaneo y transmisión de actas por el operador del TSE (Art. 210 inc. 6°)."
+      },
+      {
+       "t": "Consolidación General",
+       "d": "Recibir las copias de actas de todos los supervisores del centro."
+      },
+      {
+       "t": "Custodia de Salida",
+       "d": "Acompañar el retiro y custodia policial de los paquetes electorales hacia la JEM."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "jornada": [
+  {
+   "id": "gen_1",
+   "nombre": "Etapa 1: Llegada y Recepción de Paquetes (06:00 AM)",
+   "hora": "06:00 AM - 06:15 AM",
+   "resumen": "Reunión de integrantes acreditados, presentación de credenciales y recepción de materiales de la JEM.",
+   "base": "Código Electoral Arts. 100, 189, 190",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Presentación",
+     "d": "Llegada puntual a las 6:00 AM con DUI vigente y credencial oficial del TSE."
+    },
+    {
+     "t": "Recepción de Material",
+     "d": "Recibir el paquete electoral sellado y comprobar que coincida con el número de JRV."
+    },
+    {
+     "t": "Acreditación de Vigilantes",
+     "d": "Revisar credenciales de los vigilantes de partidos políticos presentes."
+    }
+   ]
+  },
+  {
+   "id": "gen_2",
+   "nombre": "Etapa 2: Instalación de Mesa y Armado de Urnas (06:15 - 07:00 AM)",
+   "hora": "06:15 AM - 07:00 AM",
+   "resumen": "Conteo y firma de papeletas por el Secretario, vaciado y sellado de urnas, y firma del Acta de Instalación.",
+   "base": "Código Electoral Arts. 186, 192, 193, 194",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Conteo de Papeletas",
+     "d": "El Secretario cuenta y firma en el reverso las papeletas oficiales."
+    },
+    {
+     "t": "Cierre de Urnas",
+     "d": "Verificar que las urnas estén vacías y colocar los sellos adhesivos de seguridad."
+    },
+    {
+     "t": "Pegado de Padrón",
+     "d": "Pegar un ejemplar del padrón de electores en un lugar exterior visible."
+    },
+    {
+     "t": "Acta de Instalación",
+     "d": "Llenar y firmar el Acta de Instalación por miembros de JRV y vigilantes."
+    }
+   ]
+  },
+  {
+   "id": "gen_3",
+   "nombre": "Etapa 3: Apertura y Voto de Autoridades de Mesa (07:00 AM)",
+   "hora": "07:00 AM",
+   "resumen": "Inicio formal del sufragio. Votación de integrantes de mesa, vigilantes y apertura al público.",
+   "base": "Código Electoral Art. 195",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Voto de JRV y Vigilantes",
+     "d": "Votan en primer lugar los integrantes de la mesa y vigilantes acreditados."
+    },
+    {
+     "t": "Retención de DUI",
+     "d": "El Presidente retiene los DUI de los miembros de mesa hasta el cierre."
+    },
+    {
+     "t": "Anuncio de Apertura",
+     "d": "El Presidente anuncia en voz alta el inicio de la votación ciudadana."
+    }
+   ]
+  },
+  {
+   "id": "gen_4",
+   "nombre": "Etapa 4: Recepción Continua de Votos Ciudadanos (07:00 AM - 05:00 PM)",
+   "hora": "07:00 AM - 05:00 PM",
+   "resumen": "Flujo ininterrumpido de votación: verificación, papeleta sellada, voto secreto, firma y entintado.",
+   "base": "Código Electoral Arts. 196, 197",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Identificación",
+     "d": "El elector presenta su DUI original vigente; se constata en el padrón de búsqueda."
+    },
+    {
+     "t": "Papeleta y Desprendible",
+     "d": "El Secretario retira la esquina correlativa y entrega la papeleta sellada."
+    },
+    {
+     "t": "Voto Secreto",
+     "d": "El ciudadano vota a solas en el anaquel y deposita la papeleta doblada en la urna."
+    },
+    {
+     "t": "Firma y Tinta",
+     "d": "El ciudadano firma en el padrón de firmas, se mancha el pulgar con tinta indeleble y se le devuelve el DUI."
+    }
+   ]
+  },
+  {
+   "id": "gen_5",
+   "nombre": "Etapa 5: Cierre de Votación (05:00 PM) e Inutilización de Sobrantes",
+   "hora": "05:00 PM",
+   "resumen": "Cierre formal de la votación ciudadana y conteo\/inutilización inmediata de papeletas no utilizadas.",
+   "base": "Código Electoral Arts. 195 inc. 3°, 198, 200 lit. a",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Cierre de Puertas",
+     "d": "A las 5:00 PM se declara cerrada la votación. Solo votan electores ya formados en la fila."
+    },
+    {
+     "t": "Voto de PNC y FAES",
+     "d": "Los agentes destacados votan en la última JRV del centro según Art. 195."
+    },
+    {
+     "t": "Inutilización de Sobrantes",
+     "d": "Se cuentan y anulan las papeletas sobrantes antes de abrir la urna."
+    }
+   ]
+  },
+  {
+   "id": "gen_6",
+   "nombre": "Etapa 6: Escrutinio Preliminar Voto por Voto",
+   "hora": "05:15 PM en adelante",
+   "resumen": "Apertura de la urna, conteo público y calificación de votos válidos, nulos e impugnados.",
+   "base": "Código Electoral Arts. 200, 205, 206, 207",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Apertura de Urna",
+     "d": "Abrir la urna y verificar que el total de papeletas cuadre con las firmas del padrón."
+    },
+    {
+     "t": "Calificación en Voz Alta",
+     "d": "El Presidente muestra cada papeleta y canta el voto por partido\/candidato."
+    },
+    {
+     "t": "Clasificación de Votos",
+     "d": "Separación en montones: Votos Válidos, Votos Nulos y Votos Impugnados."
+    }
+   ]
+  },
+  {
+   "id": "gen_7",
+   "nombre": "Etapa 7: Llenado de Actas, Copias a Vigilantes y Transmisión",
+   "hora": "Conclusión del conteo",
+   "resumen": "Redacción del Acta Oficial de Escrutinio, entrega de copias selladas y transmisión de resultados.",
+   "base": "Código Electoral Arts. 209, 210 inc. 6°, 211",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Llenado del Acta",
+     "d": "Consignar resultados numéricos y firmar\/sellar por todos los miembros."
+    },
+    {
+     "t": "Entrega a Vigilantes",
+     "d": "Entregar obligatoriamente copia sellada y firmada a cada vigilante acreditado."
+    },
+    {
+     "t": "Transmisión al TSE",
+     "d": "Entregar el acta original al técnico transmisor del TSE en presencia de Fiscales y Jefes de Centro."
+    }
+   ]
+  },
+  {
+   "id": "gen_8",
+   "nombre": "Etapa 8: Empaque, Devolución y Custodia Policial",
+   "hora": "Final de la jornada",
+   "resumen": "Empaque de todo el material en la caja oficial, entrega a la JEM y custodia armada de la PNC.",
+   "base": "Código Electoral Arts. 210, 212, 290",
+   "aviso": null,
+   "tareas": [
+    {
+     "t": "Empaque en Bolsas",
+     "d": "Guardar papeletas en sobres rotulados y sellar la caja con cinta de seguridad."
+    },
+    {
+     "t": "Entrega a la JEM",
+     "d": "Entregar personalmente el paquete a la JEM y firmar el acta de entrega y recepción."
+    },
+    {
+     "t": "Custodia de PNC",
+     "d": "La Policía Nacional Civil acompaña el traslado seguro de los paquetes."
+    }
+   ]
+  }
+ ]
+}

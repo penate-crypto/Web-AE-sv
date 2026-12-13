@@ -1,0 +1,98 @@
+[
+ {
+  "id": "codigo_electoral_decreto_413",
+  "titulo": "Código Electoral de la República de El Salvador (Decreto 413)",
+  "cat": "Disposiciones Fundamentales",
+  "resumen": "Decreto No. 413 de la Asamblea Legislativa de la República de El Salvador (D.O. No. 138, Tomo No. 400). Texto oficial consolidado con todas sus reformas, interpretaciones auténticas y sentencias de la Sala de lo Constitucional.",
+  "autoridad": "Asamblea Legislativa de El Salvador • Tribunal Supremo Electoral",
+  "fecha": "Actualizado 2027 • D.O. No. 138, Tomo No. 400"
+ },
+ {
+  "id": "constitucion_republica_1983",
+  "titulo": "Constitución de la República de El Salvador (1983)",
+  "cat": "Disposiciones Fundamentales",
+  "resumen": "Carta Magna y Ley Suprema de la República de El Salvador. Contiene los principios fundamentales del sistema político democrático, la soberanía ciudadana, los derechos políticos fundamentales (Arts. 71-89) y las atribuciones del Tribunal Supremo Electoral (Arts. 208-209).",
+  "autoridad": "Asamblea Constituyente de 1983 • República de El Salvador",
+  "fecha": "D.O. No. 234, Tomo No. 281 (1983)"
+ },
+ {
+  "id": "ley_de_partidos_politicos",
+  "titulo": "Ley de Partidos Políticos (Decreto No. 307)",
+  "cat": "Fiscalización y Vigilancia",
+  "resumen": "Regula la constitución, organización, funcionamiento, financiamiento público y privado, democracia interna, cuotas de género y fiscalización de los partidos políticos en El Salvador.",
+  "autoridad": "Asamblea Legislativa • Tribunal Supremo Electoral",
+  "fecha": "Decreto Legislativo No. 307"
+ },
+ {
+  "id": "ley_acceso_informacion_publica",
+  "titulo": "Ley de Acceso a la Información Pública (LAIP)",
+  "cat": "Disposiciones Fundamentales",
+  "resumen": "Garantiza el derecho de toda persona a acceder a la información en poder de los órganos del Estado, instituciones electorales y partidos políticos receptores de fondos públicos.",
+  "autoridad": "Instituto de Acceso a la Información Pública (IAIP) • Asamblea Legislativa",
+  "fecha": "Decreto Legislativo No. 534"
+ },
+ {
+  "id": "ley_sufragio_extranjero_542",
+  "titulo": "Ley Especial para el Ejercicio del Sufragio en el Extranjero (Decreto No. 542)",
+  "cat": "Votación y Escrutinio",
+  "resumen": "Decreto Legislativo No. 542 que regula las modalidades de votación electrónica por internet (remota) y votación electrónica presencial en sedes diplomáticas y consulares para salvadoreños en el exterior, padrón electoral del exterior y JELVEX.",
+  "autoridad": "Asamblea Legislativa de El Salvador • Tribunal Supremo Electoral",
+  "fecha": "Decreto Legislativo No. 542 (Vigente)"
+ },
+ {
+  "id": "ley_reestructuracion_municipal_763",
+  "titulo": "Ley Especial para la Reestructuración Municipal (Decreto No. 763)",
+  "cat": "Organización Territorial y Municipal",
+  "resumen": "Decreto Legislativo No. 763 que reorganiza la división político-administrativa de El Salvador en 44 Municipios y 262 Distritos Municipales, regulando los Concejos Municipales, cabeceras y circunscripciones electorales.",
+  "autoridad": "Asamblea Legislativa de El Salvador",
+  "fecha": "Decreto Legislativo No. 763 (D.O. No. 110, Tomo 439)"
+ },
+ {
+  "id": "codigo_penal_delitos_electorales",
+  "titulo": "Código Penal de El Salvador (Delitos Electorales)",
+  "cat": "Sanciones, Delitos y Recursos",
+  "resumen": "Tipificación de delitos contra los derechos cívicos y electorales (Arts. 295 a 302): Fraude electoral, coacción del sufragio, falsedad documental, obstaculización, usurpación de funciones y penas de prisión de hasta 15 años.",
+  "autoridad": "Asamblea Legislativa • Órgano Judicial de El Salvador",
+  "fecha": "Código Penal Consolidado"
+ },
+ {
+  "id": "acuerdo_legislativo_reforma_electoral",
+  "titulo": "Acuerdo Legislativo - Reforma y Normativa Electoral",
+  "cat": "Fiscalización y Vigilancia",
+  "resumen": "Acuerdo legislativo y reformas procesales relativas a los cómputos de escrutinio, mayorías absolutas, adjudicación de escaños y plazos para elecciones en la República de El Salvador.",
+  "autoridad": "Asamblea Legislativa de El Salvador",
+  "fecha": "Acuerdos Legislativos Oficiales"
+ },
+ {
+  "id": "ciclo_electoral_salvadoreno",
+  "titulo": "Ciclo Electoral Salvadoreño • Guía Doctrinal y Operativa",
+  "cat": "Organismos Electorales (JRV, JEM, JED, TSE)",
+  "resumen": "Guía integral del Tribunal Supremo Electoral sobre las tres macro-etapas del ciclo eleccionario salvadoreño: Pre-electoral (PLAGEL, padrón, candidaturas), Electoral (jornada y escrutinio preliminar) y Post-electoral (escrutinio final y credenciales).",
+  "autoridad": "Tribunal Supremo Electoral • Dirección de Capacitación",
+  "fecha": "Guía Metodológica TSE"
+ },
+ {
+  "id": "disposiciones_candidaturas_no_partidarias",
+  "titulo": "Disposiciones Especiales para Candidaturas No Partidarias",
+  "cat": "Disposiciones Fundamentales",
+  "resumen": "Normas que regulan los requisitos de inscripción, recolección de firmas ciudadanas, financiamiento y fiscalización para aspirantes independientes no afiliados a partidos políticos.",
+  "autoridad": "Asamblea Legislativa • Sentencias Sala de lo Constitucional",
+  "fecha": "Decreto Legislativo de Candidaturas Independientes"
+ },
+ {
+  "id": "reglamento_observacion_electoral",
+  "titulo": "Reglamento General para la Observación Electoral Nacional e Internacional",
+  "cat": "Fiscalización y Vigilancia",
+  "resumen": "Normas y procedimientos dictados por el TSE para la acreditación, derechos, deberes y código de conducta de las misiones de observación electoral nacionales e internacionales.",
+  "autoridad": "Tribunal Supremo Electoral (TSE)",
+  "fecha": "Reglamento Oficial TSE"
+ },
+ {
+  "id": "instructivo_jrv_tse",
+  "titulo": "Instructivo Oficial para Juntas Receptoras de Votos (JRV)",
+  "cat": "Organismos Electorales (JRV, JEM, JED, TSE)",
+  "resumen": "Guía operativa oficial emitida por el Tribunal Supremo Electoral para los integrantes de las Juntas Receptoras de Votos (JRV). Describe paso a paso la instalación a las 06:00 AM, apertura a las 07:00 AM, recepción de sufragios, escrutinio preliminar a las 05:00 PM y llenado de actas.",
+  "autoridad": "Tribunal Supremo Electoral (TSE)",
+  "fecha": "Instructivo Oficial de Capacitación"
+ }
+]
