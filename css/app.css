@@ -318,3 +318,10 @@ svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .visor .completa-cab .titulo { min-width: 0; text-align: left; padding-left: 4px; }
 .visor .completa-cab .ib { width: 40px; height: 40px; flex: none; }
 @media (max-width: 480px) { .visor [data-v=menos], .visor [data-v=mas] { display: none; } }
+
+/* -------- Instalar app (PWA) -------- */
+.banner-inst { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; margin-bottom: 14px; border-color: var(--turq); background: var(--pcont); }
+.banner-inst img { width: 42px; height: 42px; border-radius: 10px; flex: none; }
+.banner-inst .t { flex: 1; min-width: 0; line-height: 1.25; }
+.banner-inst .t small { display: block; color: var(--text2); font-size: .78em; }
+.banner-inst .btn { height: 38px; padding: 0 14px; }

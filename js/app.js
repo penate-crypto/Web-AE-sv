@@ -29,6 +29,7 @@
     enviar: 'M2.01 21 23 12 2.01 3 2 10l15 2-15 2z',
     mic: 'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z',
     stop: 'M6 6h12v12H6z',
+    bajar: 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
     llave: 'M12.65 10A5.99 5.99 0 0 0 7 6a6 6 0 1 0 5.65 8H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z',
     escudo: 'M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
     candado: 'M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z',
@@ -96,6 +97,38 @@
     cargo: LS.get('cargo', 'PRESIDENTE'), pasoModo: 'mio', hechas: LS.get('hechas', {}), abiertas: {}, elegirCargo: false,
     capAbierto: -1, modal: null,
   };
+  // ---------- Instalación (PWA) ----------
+  const INST = { evento: null, instalada: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, progreso: null };
+  const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INST.evento = e; if (document.querySelector('.shell')) render(); });
+  window.addEventListener('appinstalled', () => { INST.instalada = true; INST.evento = null; LS.set('bannerInstalar', 'no'); if (document.querySelector('.shell')) render(); toast('App instalada'); });
+  const puedeInstalar = () => !INST.instalada && (INST.evento || esIOS);
+  async function instalar() {
+    if (INST.evento) { INST.evento.prompt(); const r = await INST.evento.userChoice; if (r.outcome === 'accepted') INST.evento = null; render(); }
+    else if (esIOS) { S.modal = modalInstalarIOS; rerenderModal(); }
+  }
+  function modalInstalarIOS() {
+    return `<div class="velo" data-a="cerrarModal"></div><div class="tarjeta" style="position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,92vw);padding:20px">
+      <h3 style="margin:0 0 10px">Instalar en iPhone o iPad</h3>
+      <div class="paso-n"><i>1</i><span>Abra esta página en <b>Safari</b>.</span></div>
+      <div class="paso-n"><i>2</i><span>Toque el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></div>
+      <div class="paso-n"><i>3</i><span>Elija <b>Agregar a pantalla de inicio</b> y luego <b>Agregar</b>.</span></div>
+      <button class="btn btn-p btn-full" style="margin-top:12px" data-a="cerrarModal">Entendido</button></div>`;
+  }
+  function descargarLibros() {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) { toast('Vuelva a abrir la página e inténtelo de nuevo.'); return; }
+    INST.progreso = 0; rerenderContenido();
+    navigator.serviceWorker.controller.postMessage({ tipo: 'descargarLibros', ids: D.libros.map(l => l.id) });
+  }
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data && e.data.tipo === 'progresoLibros') {
+      INST.progreso = e.data.hechos / e.data.total;
+      if (INST.progreso >= 1) { LS.set('librosOffline', true); INST.progreso = null; toast('Libros guardados para usar sin internet'); }
+      if (S.tab === 'ajustes') rerenderContenido();
+    }
+  });
+  const htmlBannerInstalar = () => (puedeInstalar() && LS.get('bannerInstalar', 'si') !== 'no') ? `<div class="tarjeta banner-inst"><img src="img/iconos/icono-192.png" alt=""><div class="t"><b>Instale la app</b><small>Ábrala desde su pantalla de inicio y úsela sin internet.</small></div><button class="btn btn-p" data-a="instalar">Instalar</button><button class="ib" data-a="cerrarBanner" aria-label="Cerrar">${ic('cerrar')}</button></div>` : '';
+
   const aplicarTema = () => { document.documentElement.dataset.theme = S.tema; document.documentElement.style.setProperty('--fs', S.fs); };
   aplicarTema();
 
@@ -159,8 +192,9 @@
     const navItems = (cls) => [...TABS, ...EXTRAS].map(([id, n, i], k) => (k === 4 ? '<div class="sep"></div>' : '') +
       `<button class="item-nav ${cls || ''} ${S.tab === id ? 'on' : ''}" data-tab="${id}">${ic(i)}<span>${n}</span></button>`).join('');
     const chatHTML = htmlChat();
+    const itemInstalar = puedeInstalar() ? `<button class="item-nav" data-a="instalar">${ic('bajar')}<span>Instalar app</span></button>` : '';
     $app.innerHTML = `<div class="shell">
-      <nav class="rail"><div class="marca"><img src="img/isotipo_02.png" alt=""><div><b>Asistente Electoral</b><small>El Salvador · Apoyo electoral</small></div></div>${navItems()}</nav>
+      <nav class="rail"><div class="marca"><img src="img/isotipo_02.png" alt=""><div><b>Asistente Electoral</b><small>El Salvador · Apoyo electoral</small></div></div>${navItems()}${itemInstalar}</nav>
       <div class="centro">
         <header class="topbar">
           <button class="ib menu" data-a="cajon" aria-label="Menú">${ic('menu')}</button>
@@ -169,19 +203,19 @@
           <button class="ib" data-a="recargar" aria-label="Volver al inicio">${ic('recargar')}</button>
           <span class="ib"><img src="img/isotipo_02.png" alt=""></span>
         </header>
-        <div class="scroll" id="scroll"><main class="contenido" id="contenido">${htmlTab()}</main></div>
+        <div class="scroll" id="scroll"><main class="contenido" id="contenido">${htmlBannerInstalar()}${htmlTab()}</main></div>
       </div>
       <aside class="panel-chat" id="panelChat">${chatHTML}</aside>
       <nav class="bottomnav">${TABS.map(([id, n, i]) => `<button data-tab="${id}" class="${S.tab === id ? 'on' : ''}"><span class="pill">${ic(i)}</span>${n}</button>`).join('')}</nav>
       <button class="fab" data-a="chat" aria-label="Abrir asistente">${URNITA}</button>
     </div>
     ${S.cajon ? `<div class="velo" data-a="cajon"></div>` : ''}
-    <div class="cajon ${S.cajon ? 'abierto' : ''}"><div class="cajon-cab"><img src="img/isotipo_02.png" alt=""><div><b>Asistente Electoral SV</b><div class="mini">Apoyo para la jornada electoral</div></div></div>${navItems()}</div>
+    <div class="cajon ${S.cajon ? 'abierto' : ''}"><div class="cajon-cab"><img src="img/isotipo_02.png" alt=""><div><b>Asistente Electoral SV</b><div class="mini">Apoyo para la jornada electoral</div></div></div>${navItems()}${itemInstalar}</div>
     ${S.chatAbierto ? `<div class="chat-modal" id="chatModal">${chatHTML}</div>` : ''}
     <div id="modal">${S.modal ? S.modal() : ''}</div>`;
     despuesDeRender();
   }
-  function rerenderContenido() { const c = document.getElementById('contenido'); if (c) { c.innerHTML = htmlTab(); despuesDeRender(); } }
+  function rerenderContenido() { const c = document.getElementById('contenido'); if (c) { c.innerHTML = htmlBannerInstalar() + htmlTab(); despuesDeRender(); } }
   function rerenderModal() { const m = document.getElementById('modal'); if (m) m.innerHTML = S.modal ? S.modal() : ''; }
   function rerenderChat() {
     const h = htmlChat();
@@ -339,7 +373,13 @@
   }
   function htmlAjustes() {
     const oscuro = S.tema === 'dark';
-    return `<div class="etq-sup">AJUSTES Y SISTEMA</div><div class="h1" style="margin-bottom:14px">Ajustes</div><div class="grid-aj">
+    const pr = INST.progreso;
+    const tarjetaApp = `<div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('bajar')}</span><div><b>App en este equipo</b><small>${INST.instalada ? 'La app ya está instalada' : 'Instálela para abrirla como una aplicación'}</small></div></div>
+        ${puedeInstalar() ? `<button class="btn btn-p btn-full" data-a="instalar">${ic('bajar')} Instalar la app</button>` : (INST.instalada ? '' : '<p class="mini" style="margin:0 0 8px">Para instalarla use Chrome o Edge (Android y PC) o Safari (iPhone): menú del navegador → «Instalar app» o «Agregar a pantalla de inicio».</p>')}
+        <div class="fila" style="margin-top:12px"><span class="t">Libros sin internet<small>${pr != null ? 'Descargando… ' + Math.round(pr * 100) + ' %' : LS.get('librosOffline', false) ? 'Los 12 libros están guardados en este equipo' : 'Guarda los 12 PDF (unos 60 MB) para leerlos sin conexión'}</small></span>
+        ${pr != null ? '' : `<button class="btn btn-o" style="height:38px" data-a="descargarLibros">${LS.get('librosOffline', false) ? 'Actualizar' : 'Descargar'}</button>`}</div>
+        ${pr != null ? `<div class="progreso" style="margin:6px 0 0"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}</div>`;
+    return `<div class="etq-sup">AJUSTES Y SISTEMA</div><div class="h1" style="margin-bottom:14px">Ajustes</div><div class="grid-aj">${tarjetaApp}
       <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="ic-c aviso-ic" style="background:var(--info);color:var(--primary)">${ic(oscuro ? 'luna' : 'sol')}</span><div style="flex:1"><b>Tema de la aplicación</b><small>${oscuro ? 'Modo oscuro activo' : 'Modo claro activo'}</small></div>
         <button data-a="tema" aria-label="Cambiar tema" class="switch ${oscuro ? 'on' : ''}"></button></div></div>
       <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('texto')}</span><div><b>Tamaño del texto</b><small>Ajusta la legibilidad en toda la aplicación</small></div></div>
@@ -465,6 +505,9 @@
       case 'libCat': S.libCat = v; rerenderContenido(); break;
       case 'buscarLibro': { const l = D.libros.find(x => x.id === el.dataset.id); VisorPDF.abrir(l.id, l.titulo, 1, '', true); break; }
       case 'pdf': { const l = D.libros.find(x => x.id === el.dataset.id) || { titulo: (PORTADAS[el.dataset.id] || ['', 'Documento'])[1] }; VisorPDF.abrir(el.dataset.id, l.titulo, +(el.dataset.p || 1)); break; }
+      case 'instalar': instalar(); break;
+      case 'cerrarBanner': LS.set('bannerInstalar', 'no'); rerenderContenido(); break;
+      case 'descargarLibros': descargarLibros(); break;
       case 'cerrarModal': S.modal = null; rerenderModal(); break;
       case 'examen': nuevoExamen(); break;
       case 'resp': EX.r[EX.i] = +el.dataset.k; rerenderModal(); break;
@@ -498,5 +541,6 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (S.modal) { S.modal = null; rerenderModal(); } else if (S.chatAbierto) { S.chatAbierto = false; render(); } else if (S.cajon) { S.cajon = false; render(); } } });
 
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   cargarDatos().then(siguiente).catch(() => { $app.innerHTML = '<div class="pantalla-centro"><p>No se pudieron cargar los datos. Abra el sitio desde un servidor web (no con doble clic al archivo).</p></div>'; });
 })();

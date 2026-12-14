@@ -14,7 +14,7 @@
     bajar: 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
   };
   const ic = (n) => `<svg class="ic" viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
-  const doc = (id) => cache[id] || (cache[id] = lib.getDocument({ url: 'libros/' + id + '.pdf' }).promise);
+  const doc = (id) => cache[id] || (cache[id] = lib.getDocument({ url: 'libros/' + id + '.pdf', disableRange: true, disableStream: true }).promise);
 
   let V = null;               // estado del visor abierto
   function cerrar() { if (V) { V.obs && V.obs.disconnect(); V.el.remove(); V = null; document.body.style.overflow = ''; } }

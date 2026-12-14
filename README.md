@@ -16,3 +16,9 @@ Sitio estático (HTML, CSS y JavaScript). No necesita servidor de aplicaciones n
 - La activación se guarda en el navegador de cada persona. Sin servidor, un mismo código no puede marcarse como "usado" entre distintos equipos.
 - El dictado por voz usa el reconocimiento del navegador (Chrome/Edge); "escuchar respuesta" usa la voz del navegador.
 - Los PDF se abren en una pestaña nueva con el visor del navegador.
+
+## Instalar como app (PWA)
+- **Android (Chrome) y PC (Chrome/Edge):** aparece el aviso «Instale la app» y el botón en el menú y en Ajustes. También desde el menú del navegador → «Instalar app».
+- **iPhone/iPad (Safari):** Compartir → «Agregar a pantalla de inicio» (la app muestra estas instrucciones).
+- Sin internet funcionan la app, Urnita, el Test y el Paso a paso. Los PDF quedan guardados al abrirlos, o todos de una vez con **Ajustes → Libros sin internet → Descargar**. La Videoteca necesita internet.
+- Al publicar cambios, sube el número de `VERSION` en `sw.js` para que los teléfonos reciban la actualización.

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Asistente Electoral SV",
+  "short_name": "Asistente SV",
+  "description": "Apoyo y capacitación para la jornada electoral: biblioteca, consultas a Urnita, test, paso a paso y videoteca.",
+  "lang": "es-SV",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F7FA",
+  "theme_color": "#0C7A85",
+  "categories": ["education", "reference"],
+  "icons": [
+    { "src": "img/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
