@@ -442,6 +442,7 @@
       h += `<div class="m-txt">${negrita(l.replace(/^\s+/, ''))}</div>`;
     }
     if (m.pdf) h += `<button class="btn btn-o btn-full" style="margin-top:12px;height:40px" data-a="pdf" data-id="${m.pdf}" data-p="${m.pag}">${ic('pdf')} Ver fuente en el PDF (pág. ${m.pag})</button>`;
+    if (m.prRel && m.prRel.length) h += `<div class="chips-sug"><span class="mini">Preguntas relacionadas</span>${m.prRel.map(s => `<button data-a="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
     if (m.sug && m.sug.length) h += `<div class="chips-sug"><span class="mini">¿Quisiste decir…?</span>${m.sug.map(s => `<button data-a="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
     return h;
   }
@@ -508,6 +509,11 @@
       if (r.ley) { m.ley = r.ley.articles.map(a => ({ n: a.numero, titulo: a.titulo, cap: a.capitulo, texto: a.textoLegible, doc: a.pdfDocId, pag: a.paginaPdf })); m.pdf = null; }
       if (r.resultado && r.resultado.ambiguous) m.opciones = r.resultado.options.map(o => o.titulo);
       if (r.resultado && !r.resultado.top) m.pdf = null;
+      // Apoyo al banco actual: preguntas parecidas que citan la misma página de ley que la situación.
+      if (r.resultado && r.resultado.top) {
+        const top = r.resultado.top, pags = new Set(top.r.fuentesDoc.map(f => f.pdfDocId + '@' + f.pagina));
+        m.prRel = PreguntasRespuestas.relacionadas([top.titulo, q], 50, 0.3).filter(x => x.articulos.some(a => pags.has(a.pdfDocId + '@' + a.pagina))).slice(0, 3).map(x => x.pregunta);
+      }
       S.chat.push(m); S.consultando = false;
       LS.set('historial', S.chat.slice(-40)); rerenderChat();
     }, 350);

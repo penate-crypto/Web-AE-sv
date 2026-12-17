@@ -114,6 +114,23 @@
     return { pregunta, puntaje, relacionadas };
   }
 
+  /** Apoyo al banco actual: preguntas parecidas a la consulta (sin competir con las situaciones). */
+  function relacionadas(textos, n, minimo) {
+    if (!ix) return [];
+    const mejores = new Map();
+    for (const consulta of [].concat(textos)) {
+      const q = tokens(consulta); if (!q.size) continue;
+      let pesoQ = 0; q.forEach(t => { pesoQ += peso(t); });
+      for (const f of ix.frases) {
+        if (f.pregunta === null) continue;
+        let comun = 0; q.forEach(t => { if (f.tokens.has(t)) comun += peso(t); });
+        if (comun > 0) { const p = 2 * comun / (pesoQ + f.peso); if (p > (mejores.get(f.pregunta) || 0)) mejores.set(f.pregunta, p); }
+      }
+    }
+    const lim = minimo === undefined ? 0.35 : minimo;
+    return [...mejores.entries()].filter(e => e[1] >= lim).sort((a, b) => (b[1] - a[1]) || (a[0].numero - b[0].numero)).slice(0, n || 3).map(e => e[0]);
+  }
+
   /** Texto para el historial y la lectura en voz alta. */
   function textoPlano(p) {
     let s = p.respuesta;
@@ -130,7 +147,7 @@
   global.PreguntasRespuestas = {
     ARCHIVO_BANCO: 'data/preguntas_respuestas/banco_preguntas_respuestas.json',
     ARCHIVO_SINONIMOS: 'data/preguntas_respuestas/sinonimos_preguntas_respuestas.json',
-    cargar, exacta, buscar, textoPlano, agrupar, limpia,
+    cargar, exacta, buscar, relacionadas, textoPlano, agrupar, limpia,
     get preguntas() { return ix ? ix.preguntas : []; },
     get categorias() { return ix ? ix.categorias : []; },
     porCategoria: (id) => (ix ? ix.preguntas.filter(p => p.categoriaId === id) : []),
