@@ -1,0 +1,782 @@
+{
+ "version": "1.0",
+ "formato": "SINONIMOS_PREGUNTAS_RESPUESTAS_SV",
+ "descripcion": "Sinónimos exclusivos de Preguntas y respuestas. No modifica ni reemplaza sinonimos_globales.json. Cada término se lee como el id del concepto.",
+ "umbral": 0.55,
+ "frases_protegidas": [
+  "el votante olvido su dui",
+  "votante no trae dui",
+  "llego un bolo a votar",
+  "votante borracho quiere votar",
+  "llego un votante ebrio",
+  "a que hora se instala la mesa y a que hora abre la votacion",
+  "a que hora abre la votacion",
+  "diferencia entre voto valido voto nulo y voto impugnado",
+  "que es un voto nulo",
+  "que es un voto impugnado",
+  "que es un voto valido",
+  "cuando se anula un voto",
+  "como vota un ciego",
+  "como vota una persona sorda",
+  "cuanto pagan a los miembros de la jrv",
+  "votante con celular en el anaquel",
+  "que hace el presidente de la jrv",
+  "que hace el secretario de la jrv",
+  "votante no aparece en el padron",
+  "quien puede ser vigilante",
+  "dui falso",
+  "dui vencido",
+  "funciones del tecnico vocal"
+ ],
+ "conceptos": [
+  {
+   "id": "jrv",
+   "terminos": [
+    "junta receptora de votos",
+    "junta receptora",
+    "mesa receptora",
+    "mesa electoral",
+    "mesa de votacion",
+    "la mesa",
+    "mesa"
+   ]
+  },
+  {
+   "id": "dui",
+   "terminos": [
+    "documento unico de identidad",
+    "documento de identidad",
+    "cedula",
+    "carnet de identidad",
+    "documento unico"
+   ]
+  },
+  {
+   "id": "votante",
+   "terminos": [
+    "ciudadano",
+    "ciudadana",
+    "elector",
+    "electora",
+    "senor",
+    "senora",
+    "persona que vota",
+    "sufragante"
+   ]
+  },
+  {
+   "id": "urna",
+   "terminos": [
+    "deposito de votos",
+    "caja de votos",
+    "caja de votacion",
+    "cajas de votos"
+   ]
+  },
+  {
+   "id": "papeleta",
+   "terminos": [
+    "boleta",
+    "hoja de votacion"
+   ]
+  },
+  {
+   "id": "escrutinio",
+   "terminos": [
+    "conteo de votos",
+    "conteo",
+    "contar los votos",
+    "contar votos",
+    "contando los votos"
+   ]
+  },
+  {
+   "id": "pnc",
+   "terminos": [
+    "policia nacional civil",
+    "policia",
+    "policias",
+    "agente de la pnc",
+    "chota",
+    "agente policial"
+   ]
+  },
+  {
+   "id": "fgr",
+   "terminos": [
+    "fiscalia general",
+    "fiscalia",
+    "fiscal electoral",
+    "delegado fiscal",
+    "fiscal"
+   ]
+  },
+  {
+   "id": "jem",
+   "terminos": [
+    "junta electoral municipal"
+   ]
+  },
+  {
+   "id": "jed",
+   "terminos": [
+    "junta electoral departamental"
+   ]
+  },
+  {
+   "id": "jve",
+   "terminos": [
+    "junta de vigilancia electoral",
+    "junta de vigilancia"
+   ]
+  },
+  {
+   "id": "tse",
+   "terminos": [
+    "tribunal supremo electoral",
+    "tribunal electoral"
+   ]
+  },
+  {
+   "id": "celular",
+   "terminos": [
+    "telefono celular",
+    "telefono movil",
+    "telefono",
+    "movil",
+    "cel"
+   ]
+  },
+  {
+   "id": "vigilante",
+   "terminos": [
+    "vigilante de partido",
+    "representante del partido",
+    "vigilancia del partido"
+   ]
+  },
+  {
+   "id": "miembro",
+   "terminos": [
+    "integrante",
+    "integrantes",
+    "miembros"
+   ]
+  },
+  {
+   "id": "ebrio",
+   "terminos": [
+    "bolo",
+    "bola",
+    "borracho",
+    "borracha",
+    "tomado",
+    "tomada",
+    "ebria",
+    "aliento a alcohol",
+    "aliento a licor",
+    "huele a alcohol",
+    "huele a guaro",
+    "con tragos",
+    "alcoholizado"
+   ]
+  },
+  {
+   "id": "pelea",
+   "terminos": [
+    "pleito",
+    "rina",
+    "golpes",
+    "se agarran",
+    "pelean",
+    "peleando",
+    "se dan duro",
+    "pijazos"
+   ]
+  },
+  {
+   "id": "almorzar",
+   "terminos": [
+    "almuerzo",
+    "comer",
+    "hora de comida",
+    "ir a comer"
+   ]
+  },
+  {
+   "id": "anciano",
+   "terminos": [
+    "adulto mayor",
+    "persona mayor",
+    "viejito",
+    "viejita",
+    "tercera edad",
+    "abuelito",
+    "abuelita",
+    "anciana"
+   ]
+  },
+  {
+   "id": "ciego",
+   "terminos": [
+    "ciega",
+    "persona ciega",
+    "no vidente",
+    "invidente",
+    "no ve"
+   ]
+  },
+  {
+   "id": "sordo",
+   "terminos": [
+    "sorda",
+    "sordomudo",
+    "sordomuda",
+    "no oye",
+    "no escucha",
+    "discapacidad auditiva"
+   ]
+  },
+  {
+   "id": "nino",
+   "terminos": [
+    "nina",
+    "ninos",
+    "cipote",
+    "cipota",
+    "bicho",
+    "hijo pequeno"
+   ]
+  },
+  {
+   "id": "bebe",
+   "terminos": [
+    "recien nacido",
+    "tierno"
+   ]
+  },
+  {
+   "id": "embarazada",
+   "terminos": [
+    "mujer en estado",
+    "encinta",
+    "embarazo"
+   ]
+  },
+  {
+   "id": "trans",
+   "terminos": [
+    "transexual",
+    "transgenero",
+    "mujer trans",
+    "hombre trans"
+   ]
+  },
+  {
+   "id": "apagon",
+   "terminos": [
+    "se fue la luz",
+    "se va la luz",
+    "corte de energia",
+    "sin luz",
+    "no hay luz",
+    "se fue la energia",
+    "corte de luz",
+    "sin energia"
+   ]
+  },
+  {
+   "id": "computadora",
+   "terminos": [
+    "laptop",
+    "compu",
+    "ordenador",
+    "maquina"
+   ]
+  },
+  {
+   "id": "impresora",
+   "terminos": [
+    "printer",
+    "maquina de imprimir"
+   ]
+  },
+  {
+   "id": "escaner",
+   "terminos": [
+    "escanear",
+    "escanea",
+    "scanner",
+    "digitalizar"
+   ]
+  },
+  {
+   "id": "proyector",
+   "terminos": [
+    "canon",
+    "canonera"
+   ]
+  },
+  {
+   "id": "ups",
+   "terminos": [
+    "caja de poder",
+    "bateria",
+    "regleta de energia"
+   ]
+  },
+  {
+   "id": "sep",
+   "terminos": [
+    "sistema de escrutinio preliminar",
+    "kit de transmision",
+    "equipo de transmision",
+    "kit"
+   ]
+  },
+  {
+   "id": "temblor",
+   "terminos": [
+    "tiembla",
+    "temblando la tierra",
+    "terremoto",
+    "sismo",
+    "tembro",
+    "temblo"
+   ]
+  },
+  {
+   "id": "fallecido",
+   "terminos": [
+    "muerto",
+    "difunto",
+    "difunta",
+    "muerta",
+    "fallecio",
+    "ya murio"
+   ]
+  },
+  {
+   "id": "desmayo",
+   "terminos": [
+    "se desmayo",
+    "desmaya",
+    "se desvanecio",
+    "perdio el conocimiento",
+    "baja presion",
+    "bajo la presion"
+   ]
+  },
+  {
+   "id": "perro",
+   "terminos": [
+    "mascota",
+    "chucho",
+    "perro guia",
+    "gato"
+   ]
+  },
+  {
+   "id": "lluvia",
+   "terminos": [
+    "llueve",
+    "lloviendo",
+    "aguacero",
+    "tormenta",
+    "llovio"
+   ]
+  },
+  {
+   "id": "periodista",
+   "terminos": [
+    "prensa",
+    "reportero",
+    "reportera",
+    "medio de comunicacion",
+    "medios de comunicacion",
+    "camarografo",
+    "noticiero"
+   ]
+  },
+  {
+   "id": "soldado",
+   "terminos": [
+    "militar",
+    "fuerza armada",
+    "ejercito"
+   ]
+  },
+  {
+   "id": "lapicero",
+   "terminos": [
+    "lapiz",
+    "boligrafo",
+    "pluma",
+    "plumon",
+    "marcador propio"
+   ]
+  },
+  {
+   "id": "borrosa",
+   "terminos": [
+    "no se distingue",
+    "no se ve bien la foto",
+    "desgastada",
+    "gastada",
+    "opaca"
+   ]
+  },
+  {
+   "id": "mascarilla",
+   "terminos": [
+    "tapaboca",
+    "cubrebocas",
+    "barbijo"
+   ]
+  },
+  {
+   "id": "velo",
+   "terminos": [
+    "hiyab",
+    "hijab",
+    "vestimenta religiosa",
+    "panuelo en la cabeza",
+    "burka"
+   ]
+  },
+  {
+   "id": "amenaza",
+   "terminos": [
+    "amenazo",
+    "amenazan",
+    "amenazando",
+    "me amenaza",
+    "intimida",
+    "intimidando"
+   ]
+  },
+  {
+   "id": "soborno",
+   "terminos": [
+    "sobornar",
+    "mordida",
+    "ofrece dinero",
+    "ofrecen dinero",
+    "ofrece pisto"
+   ]
+  },
+  {
+   "id": "dinero",
+   "terminos": [
+    "pisto",
+    "plata",
+    "billete",
+    "billetes"
+   ]
+  },
+  {
+   "id": "buses",
+   "terminos": [
+    "acarreo",
+    "acarreando",
+    "microbuses",
+    "camionadas",
+    "pick ups"
+   ]
+  },
+  {
+   "id": "rumor",
+   "terminos": [
+    "bola corrida",
+    "chambre",
+    "chisme"
+   ]
+  },
+  {
+   "id": "fraude",
+   "terminos": [
+    "chanchullo",
+    "trampa",
+    "tranza",
+    "movida rara"
+   ]
+  },
+  {
+   "id": "relajo",
+   "terminos": [
+    "desorden",
+    "bochinche",
+    "desvergue",
+    "alboroto"
+   ]
+  },
+  {
+   "id": "regue",
+   "terminos": [
+    "la cague",
+    "meti la pata",
+    "la regue"
+   ]
+  },
+  {
+   "id": "jefe",
+   "terminos": [
+    "mero mero",
+    "manda mas",
+    "mandamas"
+   ]
+  },
+  {
+   "id": "detenido",
+   "terminos": [
+    "arrestado",
+    "arrestaron",
+    "capturaron",
+    "capturado",
+    "detiene",
+    "detuvo",
+    "detuvieron",
+    "preso",
+    "meter preso",
+    "se llevaron preso",
+    "carcel"
+   ]
+  },
+  {
+   "id": "enfermo",
+   "terminos": [
+    "enferma",
+    "se enfermo",
+    "se siente mal",
+    "se sintio mal",
+    "se puso mal"
+   ]
+  },
+  {
+   "id": "anaquel",
+   "terminos": [
+    "cabina",
+    "atril",
+    "cubiculo"
+   ]
+  },
+  {
+   "id": "crayon",
+   "terminos": [
+    "crayola",
+    "marcador",
+    "crayones"
+   ]
+  },
+  {
+   "id": "padron",
+   "terminos": [
+    "lista de votantes",
+    "listado de votantes",
+    "padron electoral"
+   ]
+  },
+  {
+   "id": "gratis",
+   "terminos": [
+    "regalado",
+    "regalan",
+    "regalando",
+    "regalar"
+   ]
+  },
+  {
+   "id": "calcomania",
+   "terminos": [
+    "calcomanias",
+    "sticker",
+    "stickers",
+    "pegatina",
+    "volante impreso",
+    "volantes",
+    "hojas volantes",
+    "afiche",
+    "afiches"
+   ]
+  },
+  {
+   "id": "bano",
+   "terminos": [
+    "banos",
+    "sanitario",
+    "servicio sanitario",
+    "letrina"
+   ]
+  },
+  {
+   "id": "inundo",
+   "terminos": [
+    "inundacion",
+    "inundado",
+    "se metio el agua",
+    "lleno de agua"
+   ]
+  },
+  {
+   "id": "dron",
+   "terminos": [
+    "drone",
+    "drones"
+   ]
+  },
+  {
+   "id": "pago",
+   "terminos": [
+    "pagan",
+    "pagaron",
+    "pagar",
+    "pagado",
+    "sueldo",
+    "remuneracion",
+    "viatico"
+   ]
+  },
+  {
+   "id": "acompanante",
+   "terminos": [
+    "acompana",
+    "acompanar",
+    "acompanantes",
+    "el que lo acompana"
+   ]
+  },
+  {
+   "id": "extranjero",
+   "terminos": [
+    "extranjera",
+    "gringo",
+    "de otro pais",
+    "nacionalizado",
+    "nacionalizada"
+   ]
+  },
+  {
+   "id": "estadosunidos",
+   "terminos": [
+    "estados unidos",
+    "usa",
+    "eeuu",
+    "hermano lejano",
+    "los yunais"
+   ]
+  },
+  {
+   "id": "parlacen",
+   "terminos": [
+    "parlamento centroamericano"
+   ]
+  },
+  {
+   "id": "recolector",
+   "terminos": [
+    "recolectora",
+    "encargado de recoger el acta",
+    "el que recoge el acta"
+   ]
+  },
+  {
+   "id": "tardado",
+   "terminos": [
+    "tarda",
+    "tardan",
+    "atrasado",
+    "atrasa",
+    "se tarda",
+    "demora"
+   ]
+  },
+  {
+   "id": "fila",
+   "terminos": [
+    "cola",
+    "colas",
+    "filas",
+    "haciendo cola"
+   ]
+  },
+  {
+   "id": "segundopiso",
+   "terminos": [
+    "segundo piso",
+    "segunda planta",
+    "planta alta",
+    "segundo nivel",
+    "gradas",
+    "escaleras"
+   ]
+  },
+  {
+   "id": "derramo",
+   "terminos": [
+    "derrama",
+    "derramaron",
+    "derramada",
+    "bote el frasco",
+    "boto el frasco",
+    "se cayo el frasco",
+    "se voltio"
+   ]
+  },
+  {
+   "id": "extendieron",
+   "terminos": [
+    "amplio",
+    "ampliaron",
+    "alargaron",
+    "extendio",
+    "prolongaron",
+    "extender"
+   ]
+  },
+  {
+   "id": "envivo",
+   "terminos": [
+    "en vivo",
+    "live",
+    "transmision en vivo",
+    "transmitiendo en vivo"
+   ]
+  },
+  {
+   "id": "no_hay_agua",
+   "terminos": [
+    "se fue el agua",
+    "no hay agua",
+    "sin agua",
+    "cortaron el agua",
+    "se corto el agua"
+   ]
+  },
+  {
+   "id": "mochila",
+   "terminos": [
+    "mochilas",
+    "maleta",
+    "bolson",
+    "bulto"
+   ]
+  },
+  {
+   "id": "huella",
+   "terminos": [
+    "huellas",
+    "huella dactilar",
+    "huellas dactilares"
+   ]
+  },
+  {
+   "id": "quedo",
+   "terminos": [
+    "me traje",
+    "me lleve",
+    "se me quedo",
+    "se me olvido devolver"
+   ]
+  }
+ ]
+}

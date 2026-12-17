@@ -20,6 +20,7 @@
     test: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-6.99 15c-.7 0-1.26-.56-1.26-1.26 0-.71.56-1.25 1.26-1.25.71 0 1.25.54 1.25 1.25 0 .69-.53 1.26-1.25 1.26zm3.01-7.4c-.76 1.11-1.48 1.46-1.87 2.17-.16.29-.22.48-.22 1.41h-1.82c0-.49-.08-1.29.31-1.98.49-.87 1.42-1.39 1.96-2.16.57-.81.25-2.33-1.37-2.33-1.06 0-1.58.8-1.8 1.48l-1.65-.7C9.01 7.15 10.22 6 11.99 6c1.48 0 2.49.67 3.01 1.52.44.72.7 2.07.02 3.08z',
     paso: 'M14 4l2.29 2.29-2.88 2.88 1.42 1.42 2.88-2.88L20 10V4h-6zm-4 0H4v6l2.29-2.29 4.71 4.7V20h2v-8.41l-5.29-5.3L10 4z',
     video: 'M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-8 12.5v-9l6 4.5-6 4.5z',
+    pregunta: 'M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z',
     escuela: 'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z',
     ajustes: 'M19.14 12.94a7.07 7.07 0 0 0 .06-.94c0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z',
     buscar: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
@@ -84,7 +85,7 @@
     ['Delitos Electorales', 'Conductas delictivas', 'escudo', 'El Código Penal tipifica delitos contra el sufragio del Art. 291-A al 291-I: la inducción al fraude de voto, compra de votos, alteración de urnas, usurpación de funciones electorales e intimidación armada. Conllevan severas penas de prisión de hasta 15 años.', '¿Cuáles son los delitos electorales estipulados en el Código Penal y cuáles son sus respectivas sanciones?'],
     ['Casos Prácticos', 'Simulación Dinámica', 'bombilla', 'La capacitación didáctica requiere el análisis de situaciones imprevistas: rotura accidental de papeletas, fallas mecánicas en cerraduras de urnas o cortes de fluido eléctrico. Aprender los mecanismos de justificación en actas y reportes al Fiscal Electoral.', 'Dame 3 ejemplos prácticos comunes de incidentes en una JRV y su resolución correcta.'],
   ];
-  const TABS = [['biblioteca', 'Biblioteca', 'libro'], ['test', 'Test', 'test'], ['paso', 'Paso a paso', 'paso'], ['videoteca', 'Videoteca', 'video']];
+  const TABS = [['biblioteca', 'Biblioteca', 'libro'], ['test', 'Test', 'test'], ['paso', 'Paso a paso', 'paso'], ['videoteca', 'Videoteca', 'video'], ['preguntas', 'Preguntas', 'pregunta']];
   const EXTRAS = [['capacitacion', 'Capacitación', 'escuela'], ['ajustes', 'Ajustes', 'ajustes']];
 
   // ---------- Estado ----------
@@ -138,6 +139,9 @@
     const r = await Promise.all(nombres.map(n => fetch('data/' + n + '.json').then(x => x.json())));
     nombres.forEach((n, i) => { D[n] = r[i]; });
     MotorElectoral.cargar({ situaciones: D.banco_conocimientos, codigo: D.banco_codigo_electoral, constitucion: D.banco_constitucion, sinonimos: D.sinonimos_globales });
+    // Preguntas y respuestas: después de los 5 bancos, comparando con las situaciones ya cargadas.
+    const [bpr, spr] = await Promise.all([PreguntasRespuestas.ARCHIVO_BANCO, PreguntasRespuestas.ARCHIVO_SINONIMOS].map(u => fetch(u).then(x => x.json())));
+    PreguntasRespuestas.cargar(bpr, spr, MotorElectoral.situaciones().map(s => ({ titulo: s.titulo, descripcion: s.descripcion, claves: [...s.keywords, ...s.sinonimos] })));
   }
 
   // ---------- Activación (igual que la app: SHA-256 del código en mayúsculas) ----------
@@ -189,7 +193,7 @@
 
   // ---------- Estructura ----------
   function render() {
-    const navItems = (cls) => [...TABS, ...EXTRAS].map(([id, n, i], k) => (k === 4 ? '<div class="sep"></div>' : '') +
+    const navItems = (cls) => [...TABS, ...EXTRAS].map(([id, n, i], k) => (k === TABS.length ? '<div class="sep"></div>' : '') +
       `<button class="item-nav ${cls || ''} ${S.tab === id ? 'on' : ''}" data-tab="${id}">${ic(i)}<span>${n}</span></button>`).join('');
     const chatHTML = htmlChat();
     const itemInstalar = puedeInstalar() ? `<button class="item-nav" data-a="instalar">${ic('bajar')}<span>Instalar app</span></button>` : '';
@@ -206,7 +210,7 @@
         <div class="scroll" id="scroll"><main class="contenido" id="contenido">${htmlBannerInstalar()}${htmlTab()}</main></div>
       </div>
       <aside class="panel-chat" id="panelChat">${chatHTML}</aside>
-      <nav class="bottomnav">${TABS.map(([id, n, i]) => `<button data-tab="${id}" class="${S.tab === id ? 'on' : ''}"><span class="pill">${ic(i)}</span>${n}</button>`).join('')}</nav>
+      <nav class="bottomnav">${TABS.map(([id, n, i]) => `<button data-tab="${id}" data-testid="nav_item_${id}" class="${S.tab === id ? 'on' : ''}"><span class="pill">${ic(i)}</span>${n}</button>`).join('')}</nav>
       <button class="fab" data-a="chat" aria-label="Abrir asistente">${URNITA}</button>
     </div>
     ${S.cajon ? `<div class="velo" data-a="cajon"></div>` : ''}
@@ -243,6 +247,7 @@
       case 'videoteca': return htmlVideoteca();
       case 'capacitacion': return htmlCapacitacion();
       case 'ajustes': return htmlAjustes();
+      case 'preguntas': return htmlPreguntas();
     }
     return '';
   }
@@ -440,6 +445,38 @@
     if (m.sug && m.sug.length) h += `<div class="chips-sug"><span class="mini">¿Quisiste decir…?</span>${m.sug.map(s => `<button data-a="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
     return h;
   }
+  // ---------- Preguntas y respuestas ----------
+  function htmlTarjetaPR(p, sug) {
+    return `<div class="tpr"><b class="tpr-q">${esc(p.pregunta)}</b>
+      ${p.orientacionPractica ? '<span class="etq tpr-op">Orientación práctica</span>' : ''}
+      <div class="tpr-r">${esc(p.respuesta)}</div>
+      ${p.tengaCuidado ? `<div class="tpr-box cuidado"><b>Tenga cuidado:</b> ${esc(p.tengaCuidado)}</div>` : ''}
+      ${p.paraPrecisar ? `<div class="tpr-box precisar"><b>Para precisar:</b> ${esc(p.paraPrecisar)}</div>` : ''}
+      ${PreguntasRespuestas.agrupar(p).map(([ley, l]) => `<div class="tpr-ley"><small>${esc(ley)}</small><div>${l.map(a => `<button class="tpr-art" data-a="pdf" data-id="${esc(a.pdfDocId)}" data-p="${a.pagina}">${esc(a.mostrar)}</button>`).join('')}</div></div>`).join('')}
+      ${sug && sug.length ? `<div class="chips-sug"><span class="mini">Preguntas relacionadas</span>${sug.map(s => `<button data-a="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}</div>`;
+  }
+  function htmlPreguntas() {
+    const PRR = PreguntasRespuestas, cab = (t, sub) => `<div class="pr-cab"><button class="ib" data-a="prAtras" aria-label="Atrás">${ic('atras')}</button><div><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
+    const item = (p) => `<button class="tarjeta pr-item" data-a="prVer" data-v="${p.id}"><span class="pr-num">${p.numero}</span><span>${esc(p.pregunta)}</span>${ic('flecha')}</button>`;
+    if (S.prSel) {
+      const p = PRR.porId(S.prSel), c = PRR.categorias.find(x => x.id === p.categoriaId);
+      return `<div class="pr">${cab('Pregunta ' + p.numero, c ? c.nombre : '')}<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('pregunta')}<span>PREGUNTAS Y RESPUESTAS</span><button class="ib" style="width:34px;height:34px" data-a="prLeer" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="prConsultar" aria-label="Consultar en el asistente">${URNITA.replace('<svg', '<svg style="width:22px;height:22px"')}</button></div>${htmlTarjetaPR(p)}</div></div>`;
+    }
+    if (S.prCat) {
+      const c = PRR.categorias.find(x => x.id === S.prCat), l = PRR.porCategoria(S.prCat);
+      return `<div class="pr">${cab(c.nombre, l.length + ' preguntas')}${l.map(item).join('')}</div>`;
+    }
+    const q = PRR.limpia(S.prQ || '');
+    const hits = q ? PRR.preguntas.filter(p => [p.pregunta, ...p.variantes, ...p.palabrasClave].some(t => PRR.limpia(t).includes(q))) : null;
+    return `<div class="pr"><div class="sec-tit"><h2 style="margin:4px 0 2px">Preguntas y respuestas</h2><p class="mini" style="margin:0 0 12px">${PRR.preguntas.length} preguntas frecuentes de la jornada, con sus artículos.</p></div>
+      <label class="campo pr-buscar">${ic('buscar')}<input id="prQ" value="${esc(S.prQ || '')}" placeholder="Buscar una pregunta…" autocomplete="off"></label>
+      ${hits ? (hits.length ? `<p class="mini">${hits.length} resultado${hits.length === 1 ? '' : 's'}</p>` + hits.map(item).join('') : '<p class="mini" style="text-align:center;padding:24px 0">No hay preguntas que coincidan.</p>')
+        : PRR.categorias.map(c => `<button class="tarjeta pr-item" data-a="prCat" data-v="${c.id}"><span class="pr-num">${c.id}</span><span>${esc(c.nombre)}</span><span class="pr-cuenta">${PRR.porCategoria(c.id).length}</span></button>`).join('')}</div>`;
+  }
+  function prIr(cat, sel) { S.prCat = cat; S.prSel = sel; history.pushState({ pr: true }, ''); rerenderContenido(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); }
+  function prSubir() { if (S.prSel) S.prSel = null; else S.prCat = null; rerenderContenido(); }
+  window.addEventListener('popstate', () => { if (S.tab === 'preguntas' && (S.prSel || S.prCat)) prSubir(); });
+
   function htmlChat() {
     const vacio = !S.chat.length && !S.consultando;
     return `<div class="chat"><div class="chat-cab"><span class="av">${URNITA}</span><div class="t"><b>Asistente Electoral</b><br><small>Consulta situaciones de la JRV</small></div>
@@ -447,7 +484,7 @@
       <div class="mensajes">${vacio ? `<div class="vacio">${URNITA.replace('<svg', '<svg style="width:72px;height:72px"')}<p>Escriba su consulta sobre la jornada electoral, un artículo del Código Electoral o de la Constitución.</p>
         <div class="sug">${['un votante llegó sin DUI', 'vigilante con un arma', 'art 113 del código electoral', 'constitución sobre el voto'].map(s => `<button data-a="sug" data-v="${s}">${s}</button>`).join('')}</div></div>` : ''}
       ${S.chat.map(m => m.de === 'yo' ? `<div class="m-user">${ic('info')}<span>${esc(m.text)}</span></div>` :
-        `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${htmlRespuesta(m)}</div>`).join('')}
+        `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${m.preguntaRespuesta && PreguntasRespuestas.porId(m.preguntaRespuesta) ? htmlTarjetaPR(PreguntasRespuestas.porId(m.preguntaRespuesta), m.sug) : htmlRespuesta(m)}</div>`).join('')}
       ${S.consultando ? `<div class="consultando"><div class="spinner" style="margin:0 auto 14px"></div>Consultando información…<small>Consultando leyes y normativa electoral salvadoreña…</small></div>` : ''}</div>
       <form class="entrada" data-form="chat"><input name="q" placeholder="Escribe tu consulta…" autocomplete="off" maxlength="500">
         ${('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) ? `<button type="button" class="redondo ${grabando ? 'grabando' : ''}" data-a="mic" aria-label="Dictar">${ic(grabando ? 'stop' : 'mic')}</button>` : ''}
@@ -458,7 +495,15 @@
     if (/^[1-3]$/.test(q)) { const ult = [...S.chat].reverse().find(m => m.de === 'bot' && m.opciones); if (ult && ult.opciones[+q - 1]) q = ult.opciones[+q - 1]; }
     S.chat.push({ de: 'yo', text: q }); S.consultando = true; rerenderChat();
     setTimeout(() => {
-      const r = MotorElectoral.preguntar(q);
+      // Orden: a) pregunta exacta  b) Código Electoral / Constitución  c) Preguntas y respuestas  d) motor de situaciones
+      let pr = PreguntasRespuestas.exacta(q), r = null;
+      if (!pr) { r = MotorElectoral.preguntar(q); if (!r.ley) { const b = PreguntasRespuestas.buscar(q); if (b) { pr = b.pregunta; pr._rel = b.relacionadas; } } }
+      if (pr) {
+        const rel = pr._rel || ((PreguntasRespuestas.buscar(q) || {}).relacionadas || []); delete pr._rel;
+        const a0 = pr.articulos[0];
+        S.chat.push({ de: 'bot', text: PreguntasRespuestas.textoPlano(pr), sug: rel.slice(0, 3).map(x => x.pregunta), pdf: a0 ? a0.pdfDocId : null, pag: a0 ? a0.pagina : 1, preguntaRespuesta: pr.id });
+        S.consultando = false; LS.set('historial', S.chat.slice(-40)); rerenderChat(); return;
+      }
       const m = { de: 'bot', text: r.text, sug: r.suggestions, pdf: r.pdfDocId, pag: r.pdfPage };
       if (r.ley) { m.ley = r.ley.articles.map(a => ({ n: a.numero, titulo: a.titulo, cap: a.capitulo, texto: a.textoLegible, doc: a.pdfDocId, pag: a.paginaPdf })); m.pdf = null; }
       if (r.resultado && r.resultado.ambiguous) m.opciones = r.resultado.options.map(o => o.titulo);
@@ -486,7 +531,7 @@
   // ---------- Eventos ----------
   document.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tab]');
-    if (tab) { S.tab = tab.dataset.tab; S.cajon = false; render(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); return; }
+    if (tab) { if (tab.dataset.tab === 'preguntas') { S.prCat = null; S.prSel = null; } S.tab = tab.dataset.tab; S.cajon = false; render(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); return; }
     const el = e.target.closest('[data-a]'); if (!el) return;
     const a = el.dataset.a, v = el.dataset.v;
     switch (a) {
@@ -502,6 +547,11 @@
       case 'mic': microfono(); break;
       case 'copiar': { const m = S.chat[+el.dataset.i]; if (m && navigator.clipboard) navigator.clipboard.writeText(m.text).then(() => toast('Respuesta copiada')); break; }
       case 'leer': { const m = S.chat[+el.dataset.i]; if (m && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(m.text.replace(/[*✅ℹ️⚠️📌💡]/g, '')); u.lang = 'es-ES'; speechSynthesis.speak(u); } break; }
+      case 'prCat': prIr(+v, null); break;
+      case 'prVer': prIr(S.prCat, v); break;
+      case 'prAtras': history.back(); break;
+      case 'prLeer': { const p = PreguntasRespuestas.porId(S.prSel); if (p && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(p.pregunta + '. ' + PreguntasRespuestas.textoPlano(p)); u.lang = 'es-ES'; speechSynthesis.speak(u); } break; }
+      case 'prConsultar': { const p = PreguntasRespuestas.porId(S.prSel); if (p) abrirChat(p.pregunta); break; }
       case 'libCat': S.libCat = v; rerenderContenido(); break;
       case 'buscarLibro': { const l = D.libros.find(x => x.id === el.dataset.id); VisorPDF.abrir(l.id, l.titulo, 1, '', true); break; }
       case 'pdf': { const l = D.libros.find(x => x.id === el.dataset.id) || { titulo: (PORTADAS[el.dataset.id] || ['', 'Documento'])[1] }; VisorPDF.abrir(el.dataset.id, l.titulo, +(el.dataset.p || 1)); break; }
@@ -536,6 +586,7 @@
     if (f.dataset.form === 'chat') { e.preventDefault(); const i = f.querySelector('input'); const q = i.value; i.value = ''; preguntar(q); }
   });
   document.addEventListener('input', (e) => {
+    if (e.target.id === 'prQ') { S.prQ = e.target.value; const pos = e.target.selectionStart; rerenderContenido(); const n = document.getElementById('prQ'); n.focus(); n.setSelectionRange(pos, pos); }
     if (e.target.id === 'libQ') { S.libQ = e.target.value; const pos = e.target.selectionStart; rerenderContenido(); const n = document.getElementById('libQ'); n.focus(); n.setSelectionRange(pos, pos); }
     if (e.target.id === 'estQ') { ES.q = e.target.value; const pos = e.target.selectionStart; rerenderModal(); const n = document.getElementById('estQ'); n.focus(); n.setSelectionRange(pos, pos); }
   });

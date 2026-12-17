@@ -325,3 +325,30 @@ svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .banner-inst .t { flex: 1; min-width: 0; line-height: 1.25; }
 .banner-inst .t small { display: block; color: var(--text2); font-size: .78em; }
 .banner-inst .btn { height: 38px; padding: 0 14px; }
+
+/* -------- Preguntas y respuestas -------- */
+.tpr-q { display: block; font-size: 1em; margin-bottom: 6px; }
+.tpr-op { margin: 0 0 8px; }
+.tpr-r { white-space: pre-line; margin-bottom: 8px; }
+.tpr-box { border-radius: 10px; padding: 9px 12px; margin: 8px 0; font-size: .93em; }
+.tpr-box.cuidado { background: var(--errbg); border: 1px solid #F5B5B5; }
+.tpr-box.cuidado b { color: #B42318; }
+.tpr-box.precisar { background: var(--sel); border: 1px solid var(--celeste); }
+.tpr-box.precisar b { color: #1D4ED8; }
+:root[data-theme="dark"] .tpr-box.cuidado { border-color: #7A2E36; } :root[data-theme="dark"] .tpr-box.cuidado b { color: #F8A3A3; }
+:root[data-theme="dark"] .tpr-box.precisar { border-color: #3A4E6E; } :root[data-theme="dark"] .tpr-box.precisar b { color: var(--celeste); }
+.tpr-ley { margin-top: 10px; }
+.tpr-ley small { display: block; color: var(--text2); font-size: .74em; font-weight: 700; margin-bottom: 4px; }
+.tpr-ley > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.tpr-art { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--primary); color: var(--primary); background: var(--surface); font-size: .8em; font-weight: 700; }
+.pr-cab { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; }
+.pr-cab b { display: block; font-size: 1.02em; } .pr-cab small { color: var(--text2); font-size: .8em; }
+.pr-buscar { margin-top: 4px; }
+.pr-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; margin-bottom: 10px; }
+.pr-item > span:nth-child(2) { flex: 1; }
+.pr-num { flex: none; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 16px; display: grid; place-items: center; background: var(--pcont); color: var(--secondary); font-weight: 700; font-size: .82em; }
+:root[data-theme="dark"] .pr-num { color: var(--primary); }
+.pr-cuenta { flex: none; font-size: .8em; font-weight: 700; color: var(--primary); }
+.pr-item svg.ic { color: var(--outline); }
+.bottomnav button { white-space: nowrap; font-size: .7em; min-width: 0; }
+.bottomnav .pill { width: 52px; }
