@@ -270,6 +270,8 @@
     if (s.id === 'ARM-010' && W(q,'quien puede') && W(q,'arma')) total += 25;
     if (s.id === 'ARM-001' && W(q,'vigilante') && W(q,'arma') && !P(q,'amenaz')) total += 20;
     if (s.id === 'ARM-002' && (W(q,'votante') || W(q,'elector')) && P(q,'amenaz')) total += 25;
+    // Persona trans o LGBTI: su caso propio manda sobre el cotejo general de la foto del DUI.
+    if (s.id === 'VOT-015' && (W(q,'trans') || W(q,'lgbti') || W(q,'transgenero'))) total += 40;
     if (s.id === 'DUI-002' && (W(q,'foto') || W(q,'fotografia')) && (W(q,'parece') || W(q,'rasgos'))) total += 35;
     if ((s.id === 'INST-001' || s.id === 'INS-001') && P(q,'instala') && (W(q,'mesa') || W(q,'jrv') || W(q,'necesita'))) total += 30;
     if (s.id === 'ESC-001' && ((W(q,'cierre') && (W(q,'voto') || W(q,'votacion') || W(q,'mesa'))) || (W(q,'5') && (W(q,'cierre') || W(q,'escrutinio') || W(q,'tarde') || W(q,'pm'))))) total += 35;

@@ -1,5 +1,5 @@
 /* Service worker de Asistente Electoral SV: permite instalar la app y usarla sin internet. */
-const VERSION = 'aesv-v5';
+const VERSION = 'aesv-v6';
 const APP = 'app-' + VERSION;          // la app y sus datos: se guardan al instalar
 const LIBROS = 'libros-v1';            // los PDF: se guardan al abrirlos o con «Descargar libros»
 const EXTRA = 'extra-v1';              // fuentes de Google

@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "descripcion": "Lenguaje cotidiano salvadoreño para el asistente. 'reemplazos' traduce el caliche de la consulta a palabras que conocen los bancos. 'frases_de_apoyo' agrega a cada situación frases como las dice la gente sin conocimiento electoral. No modifica banco_conocimientos.json ni sinonimos_globales.json. 'combinaciones' agrega una frase de apoyo cuando la consulta tiene una palabra de cada grupo.",
+ "descripcion": "Lenguaje cotidiano salvadoreño para el asistente. 'reemplazos' traduce el caliche de la consulta a palabras que conocen los bancos. 'frases_de_apoyo' agrega a cada situación frases como las dice la gente sin conocimiento electoral. No modifica banco_conocimientos.json ni sinonimos_globales.json. 'combinaciones' agrega una frase de apoyo cuando la consulta tiene una palabra de cada grupo. 'salvo' evita que una combinación se aplique si aparece alguna de esas palabras.",
  "reemplazos": [
   {
    "significa": "borracho",
@@ -454,6 +454,62 @@
     "librarme",
     "no quiero ir a la mesa",
     "no quiero ser de la mesa"
+   ]
+  },
+  {
+   "significa": "persona lgbti trans",
+   "dice": [
+    "culero",
+    "culera",
+    "culeros",
+    "cochon",
+    "cochona",
+    "maricon",
+    "maricona",
+    "marica",
+    "maricas",
+    "playo",
+    "playito",
+    "hueco",
+    "huecos",
+    "pipian",
+    "pipianes",
+    "joto",
+    "jotos",
+    "puto",
+    "lela",
+    "lelas",
+    "tortillera",
+    "marimacha",
+    "machorra",
+    "lesbiana",
+    "lesbianas",
+    "gay",
+    "gays",
+    "gei",
+    "homosexual",
+    "homosexuales",
+    "bisexual",
+    "travesti",
+    "travestis",
+    "trava",
+    "transexual",
+    "transgenero",
+    "trans",
+    "persona trans",
+    "mujer trans",
+    "hombre trans",
+    "de la diversidad",
+    "diversidad sexual",
+    "lgbt",
+    "lgbti",
+    "lgbtiq",
+    "vestido de mujer",
+    "vestida de hombre",
+    "se viste de mujer",
+    "se viste de hombre",
+    "con ropa de mujer",
+    "con ropa de hombre"
    ]
   }
  ],
@@ -1026,6 +1082,14 @@
   "REG-001": [
    "hasta cuando puedo sacar el dui",
    "ultimo dia para sacar el dui"
+  ],
+  "VOT-015": [
+   "persona lgbti trans quiere votar",
+   "persona lgbti trans puede votar",
+   "persona lgbti trans",
+   "persona lgbti trans no se parece a la foto",
+   "persona lgbti trans foto del dui",
+   "persona lgbti trans nombre del dui"
   ]
  },
  "combinaciones": [
@@ -1088,7 +1152,10 @@
     "foto",
     "parece|distinto|diferente|otra cara|no es el"
    ],
-   "agrega": "no se parece a la foto"
+   "agrega": "no se parece a la foto",
+   "salvo": [
+    "lgbti trans"
+   ]
   },
   {
    "si": [
@@ -1184,6 +1251,13 @@
     "vot"
    ],
    "agrega": "requisitos para votar edad"
+  },
+  {
+   "si": [
+    "lgbti trans",
+    "foto|parece|dui|nombre|documento|cara|aspecto|apariencia|coincide"
+   ],
+   "agrega": "persona trans no se parece a su foto por su expresion de genero"
   }
  ]
 }

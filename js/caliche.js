@@ -13,23 +13,22 @@
 
   function cargar(json) {
     DATOS = json;
-    REEMPLAZOS = [];
-    for (const g of json.reemplazos || []) {
-      for (const t of g.dice) REEMPLAZOS.push([new RegExp('(^|[^a-z0-9])' + esc(sinTildes(t)) + '(?=$|[^a-z0-9])', 'g'), g.significa]);
-    }
-    COMBINACIONES = (json.combinaciones || []).map(c => ({ grupos: c.si.map(grupo), agrega: c.agrega }));
-    // primero las expresiones más largas
-    REEMPLAZOS.sort((a, b) => b[0].source.length - a[0].source.length);
+    // Un solo recorrido: lo ya traducido no se vuelve a traducir (evita «persona lgbti lgbti trans»).
+    const mapa = new Map();
+    for (const g of json.reemplazos || []) for (const t of g.dice) { const k = sinTildes(t).trim(); if (k && !mapa.has(k)) mapa.set(k, g.significa); }
+    const claves = [...mapa.keys()].sort((x, y) => y.length - x.length);
+    REEMPLAZOS = claves.length ? [[new RegExp('(^|[^a-z0-9])(' + claves.map(esc).join('|') + ')(?=$|[^a-z0-9])', 'g'), mapa]] : [];
+    COMBINACIONES = (json.combinaciones || []).map(c => ({ grupos: c.si.map(grupo), salvo: (c.salvo || []).map(grupo), agrega: c.agrega }));
   }
 
   /** Devuelve la consulta con el caliche traducido (sin tildes ni signos raros, en minúsculas). */
   function traducir(q) {
     if (!DATOS) return q;
     let t = ' ' + sinTildes(q).replace(/[¿?¡!,;:"]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-    for (const [rx, s] of REEMPLAZOS) t = t.replace(rx, (m, pre) => pre + s);
+    for (const [rx, mapa] of REEMPLAZOS) t = t.replace(rx, (m, pre, w) => pre + mapa.get(w));
     t = t.replace(/\s+/g, ' ').trim();
     // combinaciones: si la consulta tiene una palabra de cada grupo, se agrega la frase que la explica
-    const extra = COMBINACIONES.filter(c => c.grupos.every(g => g.test(t))).map(c => c.agrega);
+    const extra = COMBINACIONES.filter(c => c.grupos.every(g => g.test(t)) && !c.salvo.some(g => g.test(t))).map(c => c.agrega);
     return extra.length ? t + ' ' + extra.join(' ') : t;
   }
 
