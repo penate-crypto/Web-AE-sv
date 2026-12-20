@@ -257,7 +257,7 @@ svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .consultando { text-align: center; padding: 40px 0; color: var(--primary); font-weight: 700; }
 .consultando small { display: block; color: var(--text2); font-weight: 400; margin-top: 6px; }
 .entrada { display: flex; align-items: center; gap: 8px; margin: 10px; padding: 6px 6px 6px 16px; background: var(--surface); border-radius: 30px; border: 1px solid var(--divider); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
-.entrada input { flex: 1; border: 0; outline: 0; background: transparent; min-width: 0; padding: 10px 0; }
+.entrada .campo-chat { flex: 1; border: 0; outline: 0; background: transparent; min-width: 0; padding: 10px 0; resize: none; overflow-y: auto; line-height: 1.4; max-height: 110px; font: inherit; color: inherit; display: block; }
 .redondo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--info); color: var(--primary); }
 .redondo.env { background: var(--primary); color: var(--onprimary); }
 .redondo.env[disabled] { background: var(--divider); color: var(--text2); }

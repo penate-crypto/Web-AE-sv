@@ -480,7 +480,7 @@
       ${S.chat.map(m => m.de === 'yo' ? `<div class="m-user">${ic('info')}<span>${esc(m.text)}</span></div>` :
         `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${m.preguntaRespuesta && PreguntasRespuestas.porId(m.preguntaRespuesta) ? htmlTarjetaPR(PreguntasRespuestas.porId(m.preguntaRespuesta), m.sug) : htmlRespuesta(m)}${htmlNoEra(m)}</div>`).join('')}
       ${S.consultando ? `<div class="consultando"><div class="spinner" style="margin:0 auto 14px"></div>Consultando información…<small>Consultando leyes y normativa electoral salvadoreña…</small></div>` : ''}</div>
-      <form class="entrada" data-form="chat"><input name="q" placeholder="Escribe tu consulta…" autocomplete="off" maxlength="500">
+      <form class="entrada" data-form="chat" autocomplete="off"><textarea class="campo-chat" name="q" rows="1" placeholder="Escribe tu consulta…" autocomplete="off" autocorrect="on" spellcheck="true" enterkeyhint="send" aria-label="Escribe tu consulta" maxlength="500"></textarea>
         ${('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) ? `<button type="button" class="redondo ${grabando ? 'grabando' : ''}" data-a="mic" aria-label="Dictar">${ic(grabando ? 'stop' : 'mic')}</button>` : ''}
         <button class="redondo env" aria-label="Enviar">${ic('enviar')}</button></form></div>`;
   }
@@ -535,14 +535,14 @@
     const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
     if (grabando && rec) { rec.stop(); return; }
     rec = new R(); rec.lang = 'es-SV'; rec.interimResults = false;
-    rec.onresult = (e) => { const t = e.results[0][0].transcript; document.querySelectorAll('[data-form="chat"] input').forEach(i => { i.value = t; }); };
+    rec.onresult = (e) => { const t = e.results[0][0].transcript; document.querySelectorAll('.campo-chat').forEach(i => { i.value = t; }); };
     rec.onend = () => { grabando = false; rerenderChat(); };
     rec.onerror = () => { grabando = false; toast('No se pudo usar el micrófono.'); };
     grabando = true; rec.start(); rerenderChat();
   }
   const esPC = () => matchMedia('(min-width: 1200px)').matches;
   function abrirChat(con) {
-    if (esPC()) { if (con) preguntar(con); const i = document.querySelector('#panelChat input'); if (i) i.focus(); return; }
+    if (esPC()) { if (con) preguntar(con); const i = document.querySelector('#panelChat .campo-chat'); if (i) i.focus(); return; }
     S.chatAbierto = true; render(); if (con) preguntar(con);
   }
 
@@ -596,11 +596,18 @@
   });
   document.addEventListener('submit', (e) => {
     const f = e.target;
-    if (f.dataset.form === 'chat') { e.preventDefault(); const i = f.querySelector('input'); const q = i.value; i.value = ''; preguntar(q); }
+    if (f.dataset.form === 'chat') { e.preventDefault(); const i = f.querySelector('.campo-chat'); const q = i.value; i.value = ''; i.style.height = ''; preguntar(q); }
   });
   document.addEventListener('input', (e) => {
     if (e.target.id === 'libQ') { S.libQ = e.target.value; const pos = e.target.selectionStart; rerenderContenido(); const n = document.getElementById('libQ'); n.focus(); n.setSelectionRange(pos, pos); }
     if (e.target.id === 'estQ') { ES.q = e.target.value; const pos = e.target.selectionStart; rerenderModal(); const n = document.getElementById('estQ'); n.focus(); n.setSelectionRange(pos, pos); }
+  });
+  // Cuadro del chat: es un textarea (no un campo de formulario) para que Chrome no muestre su barra de autocompletar.
+  document.addEventListener('keydown', (e) => {
+    if (e.target.classList && e.target.classList.contains('campo-chat') && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); }
+  });
+  document.addEventListener('input', (e) => {
+    if (e.target.classList && e.target.classList.contains('campo-chat')) { e.target.style.height = ''; e.target.style.height = Math.min(e.target.scrollHeight, 110) + 'px'; }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (S.modal) { S.modal = null; rerenderModal(); } else if (S.chatAbierto) { S.chatAbierto = false; render(); } else if (S.cajon) { S.cajon = false; render(); } } });
 
