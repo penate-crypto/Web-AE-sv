@@ -494,7 +494,7 @@
       ${S.chat.map(m => m.de === 'yo' ? `<div class="m-user">${ic('info')}<span>${esc(m.text)}</span></div>` :
         `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="${leyendo ? 'Detener lectura' : 'Escuchar'}">${ic(leyendo ? 'stop' : 'voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${m.preguntaRespuesta && PreguntasRespuestas.porId(m.preguntaRespuesta) ? htmlTarjetaPR(PreguntasRespuestas.porId(m.preguntaRespuesta), m.sug) : htmlRespuesta(m)}${htmlNoEra(m)}</div>`).join('')}
       ${S.consultando ? `<div class="consultando"><div class="spinner" style="margin:0 auto 14px"></div>Consultando información…<small>Consultando leyes y normativa electoral salvadoreña…</small></div>` : ''}</div>
-      <form class="entrada" data-form="chat" autocomplete="off"><textarea class="campo-chat" name="q" rows="1" placeholder="Escribe tu consulta…" autocomplete="off" autocorrect="on" spellcheck="true" enterkeyhint="send" aria-label="Escribe tu consulta" maxlength="500"></textarea>
+      <form class="entrada" data-form="chat" autocomplete="off"><textarea class="campo-chat" name="q" rows="1" placeholder="Escribe tu consulta…" autocomplete="off" autocorrect="on" spellcheck="true" enterkeyhint="send" aria-label="Escribe tu consulta" maxlength="500">${esc(borrador)}</textarea>
         ${('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) ? `<button type="button" class="redondo ${grabando ? 'grabando' : ''}" data-a="mic" aria-label="Dictar">${ic(grabando ? 'stop' : 'mic')}</button>` : ''}
         <button class="redondo env" aria-label="Enviar">${ic('enviar')}</button></form></div>`;
   }
@@ -545,15 +545,34 @@
     }
     return m;
   }
-  let grabando = false, rec = null;
-  function microfono() {
-    const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
+  // Dictado por voz: el texto aparece en el cuadro mientras la persona habla y se queda ahí para revisarlo y enviarlo.
+  let grabando = false, rec = null, borrador = '';
+  const ponerTexto = (t) => { borrador = t; document.querySelectorAll('.campo-chat').forEach(i => { i.value = t; i.style.height = ''; i.style.height = Math.min(i.scrollHeight, 110) + 'px'; }); };
+  const ERRORES_MIC = {
+    'not-allowed': 'Permita el uso del micrófono para este sitio en el navegador.',
+    'service-not-allowed': 'Permita el uso del micrófono para este sitio en el navegador.',
+    'audio-capture': 'No se encontró un micrófono en este equipo.',
+    'no-speech': 'No se escuchó nada. Toque el micrófono y hable cerca del teléfono.',
+    'network': 'El dictado por voz necesita internet.',
+  };
+  function microfono(idioma) {
+    const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!R) { toast('Este navegador no permite dictar. Use Chrome.'); return; }
     if (grabando && rec) { rec.stop(); return; }
-    rec = new R(); rec.lang = 'es-SV'; rec.interimResults = false;
-    rec.onresult = (e) => { const t = e.results[0][0].transcript; document.querySelectorAll('.campo-chat').forEach(i => { i.value = t; }); };
-    rec.onend = () => { grabando = false; rerenderChat(); };
-    rec.onerror = () => { grabando = false; toast('No se pudo usar el micrófono.'); };
-    grabando = true; rec.start(); rerenderChat();
+    const antes = borrador ? borrador.trim() + ' ' : '';
+    rec = new R(); rec.lang = idioma || 'es-SV'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    rec.onresult = (e) => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ponerTexto((antes + t).slice(0, 500)); };
+    rec.onerror = (e) => {
+      grabando = false;
+      if (e.error === 'language-not-supported' && rec.lang !== 'es-US') { rec.onend = null; microfono('es-US'); return; }
+      if (e.error !== 'aborted') toast(ERRORES_MIC[e.error] || 'No se pudo usar el micrófono.');
+    };
+    rec.onend = () => {
+      grabando = false; rerenderChat();
+      const i = document.querySelector(esPC() ? '#panelChat .campo-chat' : '#chatModal .campo-chat') || document.querySelector('.campo-chat');
+      if (i && borrador) { i.style.height = Math.min(i.scrollHeight, 110) + 'px'; i.focus(); i.setSelectionRange(borrador.length, borrador.length); }
+    };
+    try { rec.start(); grabando = true; rerenderChat(); } catch (err) { grabando = false; toast('No se pudo usar el micrófono.'); }
   }
   const esPC = () => matchMedia('(min-width: 1200px)').matches;
   function abrirChat(con) {
@@ -577,7 +596,7 @@
       case 'chat': if (leyendo) detenerLectura(); if (S.chatAbierto) { S.chatAbierto = false; render(); } else abrirChat(); break;
       case 'nuevaConsulta': if (leyendo) detenerLectura(); S.chat = []; LS.set('historial', []); rerenderChat(); break;
       case 'sug': preguntar(v); break;
-      case 'mic': microfono(); break;
+      case 'mic': microfono(); break; // sin idioma: usa es-SV
       case 'copiar': { const m = S.chat[+el.dataset.i]; if (m && navigator.clipboard) navigator.clipboard.writeText(m.text).then(() => toast('Respuesta copiada')); break; }
       case 'leer': { if (leyendo) detenerLectura(); else { const m = S.chat[+el.dataset.i]; if (m) leer(m.text); } break; }
       case 'libCat': S.libCat = v; rerenderContenido(); break;
@@ -611,7 +630,7 @@
   });
   document.addEventListener('submit', (e) => {
     const f = e.target;
-    if (f.dataset.form === 'chat') { e.preventDefault(); const i = f.querySelector('.campo-chat'); const q = i.value; i.value = ''; i.style.height = ''; preguntar(q); }
+    if (f.dataset.form === 'chat') { e.preventDefault(); if (grabando && rec) rec.abort(); const i = f.querySelector('.campo-chat'); const q = i.value; i.value = ''; i.style.height = ''; borrador = ''; preguntar(q); }
   });
   document.addEventListener('input', (e) => {
     if (e.target.id === 'libQ') { S.libQ = e.target.value; const pos = e.target.selectionStart; rerenderContenido(); const n = document.getElementById('libQ'); n.focus(); n.setSelectionRange(pos, pos); }
@@ -622,7 +641,7 @@
     if (e.target.classList && e.target.classList.contains('campo-chat') && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); }
   });
   document.addEventListener('input', (e) => {
-    if (e.target.classList && e.target.classList.contains('campo-chat')) { e.target.style.height = ''; e.target.style.height = Math.min(e.target.scrollHeight, 110) + 'px'; }
+    if (e.target.classList && e.target.classList.contains('campo-chat')) { borrador = e.target.value; e.target.style.height = ''; e.target.style.height = Math.min(e.target.scrollHeight, 110) + 'px'; }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (S.modal) { S.modal = null; rerenderModal(); } else if (S.chatAbierto) { S.chatAbierto = false; render(); } else if (S.cajon) { S.cajon = false; render(); } } });
 
