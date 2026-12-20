@@ -341,3 +341,6 @@ svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .tpr-ley small { display: block; color: var(--text2); font-size: .74em; font-weight: 700; margin-bottom: 4px; }
 .tpr-ley > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .tpr-art { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--primary); color: var(--primary); background: var(--surface); font-size: .8em; font-weight: 700; }
+.no-era { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--divider); background: var(--surface2); color: var(--text); text-decoration: none; }
+.no-era svg.ic { color: #25D366; }
+.no-era b { display: block; font-size: .9em; } .no-era small { color: var(--text2); font-size: .78em; }

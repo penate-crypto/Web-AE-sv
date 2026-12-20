@@ -460,6 +460,17 @@
       ${PreguntasRespuestas.agrupar(p).map(([ley, l]) => `<div class="tpr-ley"><small>${esc(ley)}</small><div>${l.map(a => `<button class="tpr-art" data-a="pdf" data-id="${esc(a.pdfDocId)}" data-p="${a.pagina}">${esc(a.mostrar)}</button>`).join('')}</div></div>`).join('')}
       ${sug && sug.length ? `<div class="chips-sug"><span class="mini">Preguntas relacionadas</span>${sug.map(s => `<button data-a="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}</div>`;
   }
+  // «¿No era lo que buscaba?»: abre WhatsApp con la consulta y lo que respondió el asistente, para mejorar el banco.
+  const WHATSAPP = '50374018574';
+  function htmlNoEra(m) {
+    if (!m.consulta || /Ámbito de Consulta/.test(m.text)) return '';
+    let tema = 'Sin coincidencia en el banco';
+    if (m.preguntaRespuesta) { const p = PreguntasRespuestas.porId(m.preguntaRespuesta); tema = 'Pregunta ' + (p ? p.numero + ': ' + p.pregunta : m.preguntaRespuesta); }
+    else if (m.ley) tema = 'Artículos ' + m.ley.map(a => a.n).join(', ');
+    else { const t = (m.text.match(/^Tema: (.*)$/m) || [])[1]; if (t) tema = t; else if (m.opciones) tema = 'Varias opciones: ' + m.opciones.join(' / '); }
+    const msg = 'Hola, el Asistente Electoral no respondió lo que buscaba.\n\nMi consulta: «' + m.consulta + '»\nRespuesta que recibí: ' + tema + '\n\nLo que yo quería saber: ';
+    return `<a class="no-era" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('whats')}<span><b>¿No era lo que buscaba?</b><small>Envíenos su consulta por WhatsApp y la agregamos al asistente.</small></span></a>`;
+  }
   function htmlChat() {
     const vacio = !S.chat.length && !S.consultando;
     return `<div class="chat"><div class="chat-cab"><span class="av">${URNITA}</span><div class="t"><b>Asistente Electoral</b><br><small>Consulta situaciones de la JRV</small></div>
@@ -467,7 +478,7 @@
       <div class="mensajes">${vacio ? `<div class="vacio">${URNITA.replace('<svg', '<svg style="width:72px;height:72px"')}<p>Escriba su consulta sobre la jornada electoral, un artículo del Código Electoral o de la Constitución.</p>
         <div class="sug">${['un votante llegó sin DUI', 'vigilante con un arma', 'art 113 del código electoral', 'constitución sobre el voto'].map(s => `<button data-a="sug" data-v="${s}">${s}</button>`).join('')}</div></div>` : ''}
       ${S.chat.map(m => m.de === 'yo' ? `<div class="m-user">${ic('info')}<span>${esc(m.text)}</span></div>` :
-        `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${m.preguntaRespuesta && PreguntasRespuestas.porId(m.preguntaRespuesta) ? htmlTarjetaPR(PreguntasRespuestas.porId(m.preguntaRespuesta), m.sug) : htmlRespuesta(m)}</div>`).join('')}
+        `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${m.preguntaRespuesta && PreguntasRespuestas.porId(m.preguntaRespuesta) ? htmlTarjetaPR(PreguntasRespuestas.porId(m.preguntaRespuesta), m.sug) : htmlRespuesta(m)}${htmlNoEra(m)}</div>`).join('')}
       ${S.consultando ? `<div class="consultando"><div class="spinner" style="margin:0 auto 14px"></div>Consultando información…<small>Consultando leyes y normativa electoral salvadoreña…</small></div>` : ''}</div>
       <form class="entrada" data-form="chat"><input name="q" placeholder="Escribe tu consulta…" autocomplete="off" maxlength="500">
         ${('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) ? `<button type="button" class="redondo ${grabando ? 'grabando' : ''}" data-a="mic" aria-label="Dictar">${ic(grabando ? 'stop' : 'mic')}</button>` : ''}
@@ -480,7 +491,7 @@
     S.chat = [{ de: 'yo', text: q }]; S.consultando = true; rerenderChat();
     setTimeout(() => {
       const m = responder(q);
-      S.chat = [S.chat[0], m]; S.consultando = false;
+      m.consulta = q; S.chat = [S.chat[0], m]; S.consultando = false;
       LS.set('historial', S.chat); rerenderChat();
     }, 350);
   }
