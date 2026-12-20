@@ -471,6 +471,20 @@
     const msg = 'Hola, el Asistente Electoral no respondió lo que buscaba.\n\nMi consulta: «' + m.consulta + '»\nRespuesta que recibí: ' + tema + '\n\nLo que yo quería saber: ';
     return `<a class="no-era" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('whats')}<span><b>¿No era lo que buscaba?</b><small>Envíenos su consulta por WhatsApp y la agregamos al asistente.</small></span></a>`;
   }
+  // Bocina: un toque lee la respuesta, otro toque la detiene (el ícono cambia a «detener» mientras lee).
+  let leyendo = false, turnoLectura = 0;
+  function marcarBocina() {
+    document.querySelectorAll('[data-a="leer"]').forEach(b => { b.innerHTML = ic(leyendo ? 'stop' : 'voz'); b.setAttribute('aria-label', leyendo ? 'Detener lectura' : 'Escuchar'); });
+  }
+  function leer(texto) {
+    if (!('speechSynthesis' in window)) return;
+    const turno = ++turnoLectura; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto.replace(/[*✅ℹ️⚠️📌💡]/g, '')); u.lang = 'es-ES';
+    // al cancelar, la lectura anterior también avisa que terminó: solo cuenta la lectura actual
+    u.onend = u.onerror = () => { if (turno === turnoLectura && leyendo) { leyendo = false; marcarBocina(); } };
+    leyendo = true; marcarBocina(); speechSynthesis.speak(u);
+  }
+  function detenerLectura() { leyendo = false; turnoLectura++; if ('speechSynthesis' in window) speechSynthesis.cancel(); marcarBocina(); }
   function htmlChat() {
     const vacio = !S.chat.length && !S.consultando;
     return `<div class="chat"><div class="chat-cab"><span class="av">${URNITA}</span><div class="t"><b>Asistente Electoral</b><br><small>Consulta situaciones de la JRV</small></div>
@@ -478,7 +492,7 @@
       <div class="mensajes">${vacio ? `<div class="vacio">${URNITA.replace('<svg', '<svg style="width:72px;height:72px"')}<p>Escriba su consulta sobre la jornada electoral, un artículo del Código Electoral o de la Constitución.</p>
         <div class="sug">${['un votante llegó sin DUI', 'vigilante con un arma', 'art 113 del código electoral', 'constitución sobre el voto'].map(s => `<button data-a="sug" data-v="${s}">${s}</button>`).join('')}</div></div>` : ''}
       ${S.chat.map(m => m.de === 'yo' ? `<div class="m-user">${ic('info')}<span>${esc(m.text)}</span></div>` :
-        `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${m.preguntaRespuesta && PreguntasRespuestas.porId(m.preguntaRespuesta) ? htmlTarjetaPR(PreguntasRespuestas.porId(m.preguntaRespuesta), m.sug) : htmlRespuesta(m)}${htmlNoEra(m)}</div>`).join('')}
+        `<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('mazo')}<span>ORIENTACIÓN LEGAL ELECTORAL</span><button class="ib" style="width:34px;height:34px" data-a="leer" data-i="${S.chat.indexOf(m)}" aria-label="${leyendo ? 'Detener lectura' : 'Escuchar'}">${ic(leyendo ? 'stop' : 'voz')}</button><button class="ib" style="width:34px;height:34px" data-a="copiar" data-i="${S.chat.indexOf(m)}" aria-label="Copiar">${ic('copiar')}</button></div>${m.preguntaRespuesta && PreguntasRespuestas.porId(m.preguntaRespuesta) ? htmlTarjetaPR(PreguntasRespuestas.porId(m.preguntaRespuesta), m.sug) : htmlRespuesta(m)}${htmlNoEra(m)}</div>`).join('')}
       ${S.consultando ? `<div class="consultando"><div class="spinner" style="margin:0 auto 14px"></div>Consultando información…<small>Consultando leyes y normativa electoral salvadoreña…</small></div>` : ''}</div>
       <form class="entrada" data-form="chat" autocomplete="off"><textarea class="campo-chat" name="q" rows="1" placeholder="Escribe tu consulta…" autocomplete="off" autocorrect="on" spellcheck="true" enterkeyhint="send" aria-label="Escribe tu consulta" maxlength="500"></textarea>
         ${('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) ? `<button type="button" class="redondo ${grabando ? 'grabando' : ''}" data-a="mic" aria-label="Dictar">${ic(grabando ? 'stop' : 'mic')}</button>` : ''}
@@ -488,6 +502,7 @@
     q = q.trim(); if (!q || S.consultando) return;
     if (/^[1-3]$/.test(q)) { const ult = [...S.chat].reverse().find(m => m.de === 'bot' && m.opciones); if (ult && ult.opciones[+q - 1]) q = ult.opciones[+q - 1]; }
     // Cada consulta empieza con el chat limpio: solo se muestra la pregunta nueva y su respuesta.
+    if (leyendo) detenerLectura();
     S.chat = [{ de: 'yo', text: q }]; S.consultando = true; rerenderChat();
     setTimeout(() => {
       const m = responder(q);
@@ -559,12 +574,12 @@
       case 'volverAviso': pantallaAviso(); break;
       case 'cajon': S.cajon = !S.cajon; render(); break;
       case 'recargar': S.tab = 'biblioteca'; render(); break;
-      case 'chat': if (S.chatAbierto) { S.chatAbierto = false; render(); } else abrirChat(); break;
-      case 'nuevaConsulta': S.chat = []; LS.set('historial', []); rerenderChat(); break;
+      case 'chat': if (leyendo) detenerLectura(); if (S.chatAbierto) { S.chatAbierto = false; render(); } else abrirChat(); break;
+      case 'nuevaConsulta': if (leyendo) detenerLectura(); S.chat = []; LS.set('historial', []); rerenderChat(); break;
       case 'sug': preguntar(v); break;
       case 'mic': microfono(); break;
       case 'copiar': { const m = S.chat[+el.dataset.i]; if (m && navigator.clipboard) navigator.clipboard.writeText(m.text).then(() => toast('Respuesta copiada')); break; }
-      case 'leer': { const m = S.chat[+el.dataset.i]; if (m && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(m.text.replace(/[*✅ℹ️⚠️📌💡]/g, '')); u.lang = 'es-ES'; speechSynthesis.speak(u); } break; }
+      case 'leer': { if (leyendo) detenerLectura(); else { const m = S.chat[+el.dataset.i]; if (m) leer(m.text); } break; }
       case 'libCat': S.libCat = v; rerenderContenido(); break;
       case 'buscarLibro': { const l = D.libros.find(x => x.id === el.dataset.id); VisorPDF.abrir(l.id, l.titulo, 1, '', true); break; }
       case 'pdf': { const l = D.libros.find(x => x.id === el.dataset.id) || { titulo: (PORTADAS[el.dataset.id] || ['', 'Documento'])[1] }; VisorPDF.abrir(el.dataset.id, l.titulo, +(el.dataset.p || 1)); break; }
