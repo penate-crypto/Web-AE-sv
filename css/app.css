@@ -341,14 +341,3 @@ svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .tpr-ley small { display: block; color: var(--text2); font-size: .74em; font-weight: 700; margin-bottom: 4px; }
 .tpr-ley > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .tpr-art { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--primary); color: var(--primary); background: var(--surface); font-size: .8em; font-weight: 700; }
-.pr-cab { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; }
-.pr-cab b { display: block; font-size: 1.02em; } .pr-cab small { color: var(--text2); font-size: .8em; }
-.pr-buscar { margin-top: 4px; }
-.pr-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; margin-bottom: 10px; }
-.pr-item > span:nth-child(2) { flex: 1; }
-.pr-num { flex: none; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 16px; display: grid; place-items: center; background: var(--pcont); color: var(--secondary); font-weight: 700; font-size: .82em; }
-:root[data-theme="dark"] .pr-num { color: var(--primary); }
-.pr-cuenta { flex: none; font-size: .8em; font-weight: 700; color: var(--primary); }
-.pr-item svg.ic { color: var(--outline); }
-.bottomnav button { white-space: nowrap; font-size: .7em; min-width: 0; }
-.bottomnav .pill { width: 52px; }

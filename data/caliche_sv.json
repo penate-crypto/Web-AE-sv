@@ -1,0 +1,1189 @@
+{
+ "version": "1.0",
+ "descripcion": "Lenguaje cotidiano salvadoreño para el asistente. 'reemplazos' traduce el caliche de la consulta a palabras que conocen los bancos. 'frases_de_apoyo' agrega a cada situación frases como las dice la gente sin conocimiento electoral. No modifica banco_conocimientos.json ni sinonimos_globales.json. 'combinaciones' agrega una frase de apoyo cuando la consulta tiene una palabra de cada grupo.",
+ "reemplazos": [
+  {
+   "significa": "borracho",
+   "dice": [
+    "hasta el queque",
+    "hasta el culo",
+    "bien a verga",
+    "a verga",
+    "bien pedo",
+    "pedo",
+    "hecho mierda de bolo",
+    "bolo",
+    "bola",
+    "bolito",
+    "bolita",
+    "jalado",
+    "jalada",
+    "guaroso",
+    "guarosa",
+    "tomado",
+    "tomada",
+    "picado",
+    "picada",
+    "chupado",
+    "zumbado",
+    "bien hule"
+   ]
+  },
+  {
+   "significa": "alcohol",
+   "dice": [
+    "guaro",
+    "guarito",
+    "birria",
+    "birrias",
+    "chela",
+    "chelas",
+    "cheve",
+    "cuxcatleca",
+    "pilsener",
+    "golden",
+    "trago",
+    "tragos",
+    "licor"
+   ]
+  },
+  {
+   "significa": "dinero",
+   "dice": [
+    "pisto",
+    "pistio",
+    "billete",
+    "billuyo",
+    "varo",
+    "varos",
+    "lempiras",
+    "bichicoma",
+    "feria"
+   ]
+  },
+  {
+   "significa": "nino",
+   "dice": [
+    "cipote",
+    "cipota",
+    "cipotes",
+    "cipotio",
+    "cipotillo",
+    "bichito",
+    "bichita",
+    "bichitos",
+    "chigüin",
+    "chiguin",
+    "chilindrin",
+    "mi hijo",
+    "mi hija",
+    "el nene",
+    "la nena",
+    "un bebe",
+    "el bebe",
+    "tierno",
+    "tiernito"
+   ]
+  },
+  {
+   "significa": "policia",
+   "dice": [
+    "chota",
+    "chotas",
+    "la chota",
+    "tombo",
+    "tombos",
+    "cuilio",
+    "cuilios",
+    "jura",
+    "la jura",
+    "la tira",
+    "los azules",
+    "pnc"
+   ]
+  },
+  {
+   "significa": "soldado de la fuerza armada",
+   "dice": [
+    "soldado",
+    "soldados",
+    "militar",
+    "militares",
+    "los del ejercito",
+    "ejercito",
+    "chafa",
+    "chafas"
+   ]
+  },
+  {
+   "significa": "arma",
+   "dice": [
+    "fierro",
+    "cuete",
+    "chimba",
+    "chimbo",
+    "pistola",
+    "pistolon",
+    "escuadra",
+    "nueve milimetros",
+    "corvo",
+    "cutacha",
+    "navaja",
+    "puñal",
+    "punal"
+   ]
+  },
+  {
+   "significa": "pandillero",
+   "dice": [
+    "marero",
+    "mareros",
+    "la mara",
+    "los de la mara",
+    "homeboy",
+    "homies",
+    "los muchachos del barrio"
+   ]
+  },
+  {
+   "significa": "trabajo",
+   "dice": [
+    "chamba",
+    "chambita",
+    "la chamba",
+    "el camello",
+    "camello"
+   ]
+  },
+  {
+   "significa": "patrono",
+   "dice": [
+    "patron",
+    "patrona",
+    "mi jefe",
+    "mi jefa",
+    "el jefe del trabajo",
+    "el dueño de la empresa",
+    "la empresa donde trabajo"
+   ]
+  },
+  {
+   "significa": "pelea",
+   "dice": [
+    "bochinche",
+    "vergueo",
+    "vergueada",
+    "pleito",
+    "pleitos",
+    "riña",
+    "rina",
+    "se agarraron",
+    "se estan agarrando",
+    "se dieron",
+    "se pegaron",
+    "a golpes",
+    "a trompadas",
+    "trompadas",
+    "pencazos",
+    "se armo la bronca",
+    "bronca",
+    "relajo"
+   ]
+  },
+  {
+   "significa": "embarazada",
+   "dice": [
+    "panzona",
+    "embarazadita",
+    "esperando bebe",
+    "esta esperando",
+    "en estado",
+    "con panza"
+   ]
+  },
+  {
+   "significa": "adulto mayor",
+   "dice": [
+    "abuelita",
+    "abuelito",
+    "abuela",
+    "abuelo",
+    "viejita",
+    "viejito",
+    "ancianita",
+    "ancianito",
+    "rucita",
+    "rucito",
+    "de la tercera edad"
+   ]
+  },
+  {
+   "significa": "ciego",
+   "dice": [
+    "no mira",
+    "no ve",
+    "no puede ver",
+    "no ve nada",
+    "cieguito",
+    "cieguita",
+    "invidente",
+    "no vidente"
+   ]
+  },
+  {
+   "significa": "sordo",
+   "dice": [
+    "sordomudo",
+    "sordomuda",
+    "no oye",
+    "no escucha",
+    "sordito",
+    "no puede oir",
+    "no puede hablar ni oir",
+    "no habla ni oye",
+    "mudo",
+    "muda"
+   ]
+  },
+  {
+   "significa": "celular",
+   "dice": [
+    "cel",
+    "celu",
+    "el telefono",
+    "el fon",
+    "smartphone",
+    "whatsapp",
+    "selfie",
+    "selfi",
+    "tomo foto",
+    "tomar foto",
+    "tomarle foto",
+    "le tomo foto",
+    "fotito",
+    "saco foto",
+    "sacó foto",
+    "le saco foto",
+    "sacarle foto",
+    "tomo una foto",
+    "grabo un video",
+    "grabando con el"
+   ]
+  },
+  {
+   "significa": "papeleta",
+   "dice": [
+    "boleta",
+    "boletas",
+    "papelito",
+    "papelitos",
+    "la hoja para votar",
+    "la hoja de votar",
+    "el voto en papel"
+   ]
+  },
+  {
+   "significa": "urna",
+   "dice": [
+    "la caja de los votos",
+    "la cajita",
+    "la caja",
+    "el cajon de los votos",
+    "el deposito"
+   ]
+  },
+  {
+   "significa": "el padron",
+   "dice": [
+    "la lista",
+    "el listado",
+    "la lista de nombres",
+    "el libro de firmas",
+    "la lista de la mesa"
+   ]
+  },
+  {
+   "significa": "jrv",
+   "dice": [
+    "los de la mesa",
+    "la gente de la mesa",
+    "la mesa de votacion",
+    "junta receptora"
+   ]
+  },
+  {
+   "significa": "votante",
+   "dice": [
+    "la gente",
+    "el que vota",
+    "el que va a votar",
+    "un elector"
+   ]
+  },
+  {
+   "significa": "marco",
+   "dice": [
+    "rayo",
+    "rayaron",
+    "tacho",
+    "tacharon",
+    "pinto",
+    "pintaron",
+    "le hizo una x",
+    "puso una x"
+   ]
+  },
+  {
+   "significa": "dui",
+   "dice": [
+    "cedula",
+    "carnet",
+    "el documento",
+    "mi documento",
+    "la identificacion",
+    "el plastico"
+   ]
+  },
+  {
+   "significa": "vencido",
+   "dice": [
+    "caducado",
+    "caducada",
+    "ya no sirve",
+    "ya expiro",
+    "expirado"
+   ]
+  },
+  {
+   "significa": "fotocopia del dui",
+   "dice": [
+    "copia del dui",
+    "fotocopia",
+    "copia del documento",
+    "fotocopia del documento"
+   ]
+  },
+  {
+   "significa": "trampa fraude",
+   "dice": [
+    "chanchullo",
+    "chanchullos",
+    "trampa",
+    "tramposos",
+    "movida",
+    "maña",
+    "mañosos"
+   ]
+  },
+  {
+   "significa": "se enfermo",
+   "dice": [
+    "patatus",
+    "le dio un ataque",
+    "se desmayo",
+    "se desmaya",
+    "se puso malo",
+    "se puso mala",
+    "le bajo la presion",
+    "se sintio mal",
+    "se enfermo"
+   ]
+  },
+  {
+   "significa": "a que hora",
+   "dice": [
+    "a que horas",
+    "que horas",
+    "a q hora"
+   ]
+  },
+  {
+   "significa": "multa",
+   "dice": [
+    "me multan",
+    "me van a multar",
+    "me cobran",
+    "me sancionan"
+   ]
+  },
+  {
+   "significa": "luz energia",
+   "dice": [
+    "se fue la luz",
+    "no hay luz",
+    "se corto la luz",
+    "apagon",
+    "se fue la energia"
+   ]
+  },
+  {
+   "significa": "fila",
+   "dice": [
+    "cola",
+    "la cola",
+    "haciendo cola",
+    "haciendo fila",
+    "formados"
+   ]
+  },
+  {
+   "significa": "estados unidos extranjero",
+   "dice": [
+    "el norte",
+    "los estados",
+    "gringolandia",
+    "usa",
+    "eeuu",
+    "e e u u"
+   ]
+  },
+  {
+   "significa": "extranjero",
+   "dice": [
+    "gringo",
+    "gringos",
+    "chele de afuera"
+   ]
+  },
+  {
+   "significa": "renunciar excusa",
+   "dice": [
+    "me puedo zafar",
+    "zafarme",
+    "zafar",
+    "librarme",
+    "no quiero ir a la mesa",
+    "no quiero ser de la mesa"
+   ]
+  }
+ ],
+ "frases_de_apoyo": {
+  "VOT-005": [
+   "persona borracho quiere votar",
+   "votante borracho",
+   "persona borracho",
+   "llego borracho a votar",
+   "apesta a alcohol",
+   "huele a alcohol",
+   "persona drogado"
+  ],
+  "DUI-001": [
+   "se me perdio el dui",
+   "perdi el dui",
+   "olvide el dui",
+   "deje el dui en la casa",
+   "me robaron el dui",
+   "no traigo dui",
+   "no trae dui",
+   "vino sin dui",
+   "sin dui"
+  ],
+  "DUI-007": [
+   "dui vencido",
+   "el dui esta vencido",
+   "dui viejo"
+  ],
+  "DUI-003": [
+   "fotocopia del dui",
+   "dui en el celular",
+   "dui en el telefono",
+   "dui digital",
+   "foto del dui en el celular",
+   "foto del dui en el telefono"
+  ],
+  "DUI-004": [
+   "dui quebrado",
+   "dui roto",
+   "dui partido",
+   "dui despegado",
+   "no se lee el dui",
+   "dui falso",
+   "dui pirata",
+   "dui chafa"
+  ],
+  "DUI-002": [
+   "no se parece a la foto",
+   "no es la misma persona de la foto"
+  ],
+  "DUI-006": [
+   "apellido de casada",
+   "cambio de apellido",
+   "se caso y cambio el apellido"
+  ],
+  "DUI-008": [
+   "quitar el dui",
+   "retener el dui",
+   "quedarse con el dui"
+  ],
+  "VOT-002": [
+   "no salgo en el padron",
+   "no aparezco en el padron",
+   "no estoy en el padron",
+   "no me encuentran en el padron",
+   "no sale en el padron",
+   "no aparece en el padron"
+  ],
+  "VOT-003": [
+   "mi nombre esta malo",
+   "nombre mal escrito",
+   "mi nombre esta mal en el padron",
+   "datos malos en el padron"
+  ],
+  "VOT-036": [
+   "ya firmaron por mi",
+   "alguien firmo por mi",
+   "ya votaron por mi",
+   "ya aparece firmado"
+  ],
+  "VOT-029": [
+   "con el dui de otra persona",
+   "dui ajeno",
+   "dui de su hermano",
+   "dui de otro",
+   "votar por otra persona"
+  ],
+  "VOT-008": [
+   "votar en otra jrv",
+   "votar en otra mesa",
+   "otra mesa le queda mas cerca",
+   "votar en otro centro"
+  ],
+  "VOT-007": [
+   "foto a la papeleta",
+   "celular papeleta",
+   "foto al voto",
+   "celular voto"
+  ],
+  "VOT-032": [
+   "ensenando la papeleta",
+   "enseña el voto",
+   "mostrando el voto",
+   "mostro su voto",
+   "enseñando su voto"
+  ],
+  "VOT-010": [
+   "silla de ruedas",
+   "no puede caminar",
+   "muletas",
+   "andadera",
+   "discapacidad fisica"
+  ],
+  "VOT-011": [
+   "persona ciego",
+   "votante ciego",
+   "ciego quiere votar"
+  ],
+  "VOT-012": [
+   "persona sordo",
+   "votante sordo"
+  ],
+  "VOT-016": [
+   "no sabe leer",
+   "no sabe escribir",
+   "no sabe firmar",
+   "analfabeto",
+   "pone la huella"
+  ],
+  "VOT-017": [
+   "no quiere la tinta",
+   "no quiere que le pinten el dedo",
+   "no se deja pintar el dedo",
+   "no quiere que le marquen el dedo"
+  ],
+  "VOT-004": [
+   "dedo manchado",
+   "dedo pintado",
+   "ya trae tinta",
+   "ya viene con tinta"
+  ],
+  "VOT-014": [
+   "persona embarazada",
+   "votante embarazada",
+   "adulto mayor",
+   "persona adulto mayor",
+   "prioridad en la fila"
+  ],
+  "VOT-037": [
+   "con nino",
+   "entrar con el nino",
+   "nino en brazos",
+   "votar con el nino",
+   "nino al anaquel"
+  ],
+  "VOT-031": [
+   "entrar acompañado",
+   "entrar con la esposa",
+   "entrar con el esposo",
+   "entrar con alguien a votar",
+   "quiere entrar con otra persona"
+  ],
+  "VOT-018": [
+   "se tardo en el anaquel",
+   "se tarda mucho",
+   "se tardo un monton",
+   "mucho rato en el anaquel",
+   "no sale del anaquel"
+  ],
+  "VOT-006": [
+   "se rompio la papeleta",
+   "papeleta rota",
+   "rompio la papeleta",
+   "se equivoco al marcar",
+   "marco mal",
+   "quiere otra papeleta",
+   "otra papeleta"
+  ],
+  "VOT-034": [
+   "se acabo la tinta",
+   "se acabaron las papeletas",
+   "no hay papeletas",
+   "faltan papeletas",
+   "no hay tinta",
+   "ya no hay papeletas"
+  ],
+  "VOT-035": [
+   "se llevo la papeleta",
+   "se fue con la papeleta",
+   "no deposito la papeleta",
+   "se llevo el voto"
+  ],
+  "VOT-023": [
+   "urna equivocada",
+   "urna que no era",
+   "otra urna"
+  ],
+  "VOT-022": [
+   "se cayo la urna",
+   "se quebro la urna",
+   "urna quebrada",
+   "urna rota",
+   "se rompio la urna"
+  ],
+  "VOT-021": [
+   "papeleta sin firma",
+   "no firmo la papeleta",
+   "papeleta sin sello"
+  ],
+  "VOT-019": [
+   "gente en la fila a las cinco",
+   "fila a la hora de cerrar",
+   "todavia hay fila",
+   "quedo gente en la fila",
+   "votante en fila",
+   "fila a las cinco",
+   "todavia habia votante",
+   "fila a las 5"
+  ],
+  "VOT-027": [
+   "que necesito para votar",
+   "requisitos para votar",
+   "edad para votar",
+   "cuantos años para votar",
+   "17 años",
+   "menor de edad votar"
+  ],
+  "VOT-028": [
+   "estuve preso",
+   "antecedentes penales",
+   "estuvo preso",
+   "salio del penal",
+   "esta preso"
+  ],
+  "VOT-030": [
+   "votan los que estan en estados unidos",
+   "votar desde estados unidos",
+   "voto en el extranjero",
+   "votar desde afuera"
+  ],
+  "VOT-024": [
+   "como voto para presidente",
+   "votar por presidente",
+   "como votar presidente"
+  ],
+  "VOT-025": [
+   "como voto para diputados",
+   "votar por diputados"
+  ],
+  "VOT-026": [
+   "como voto por el alcalde",
+   "votar por alcalde",
+   "votar para alcalde"
+  ],
+  "ARM-001": [
+   "persona anda arma",
+   "anda armado",
+   "persona armado",
+   "trae arma",
+   "persona con arma",
+   "arma en la cintura"
+  ],
+  "ARM-002": [
+   "pandillero amenazando",
+   "amenazando a la gente",
+   "amenazando a los votantes",
+   "intimidando"
+  ],
+  "ARM-010": [
+   "quien puede andar armas",
+   "quienes pueden portar armas",
+   "quien puede andar arma"
+  ],
+  "DEL-004": [
+   "me obliga a votar",
+   "me obligan a votar",
+   "patrono obliga votar",
+   "obligar a votar por un partido"
+  ],
+  "SEG-006": [
+   "dinero para que voten",
+   "regalando dinero",
+   "regalan dinero",
+   "comprando votos",
+   "dinero por mi voto",
+   "dolares por mi voto",
+   "viveres a cambio del voto",
+   "laminas a cambio del voto",
+   "regalando viveres"
+  ],
+  "SEG-009": [
+   "pelea en la fila",
+   "pelea en el centro",
+   "se pelearon",
+   "persona pelea"
+  ],
+  "SEG-010": [
+   "pastor diciendo por quien votar",
+   "pastor campaña",
+   "policia haciendo campaña",
+   "soldado haciendo campaña",
+   "alcalde haciendo campaña"
+  ],
+  "SEG-001": [
+   "propaganda dentro de la escuela",
+   "propaganda pegada",
+   "afiches del partido",
+   "volantes del partido"
+  ],
+  "SEG-002": [
+   "miembro de la jrv con camisa del partido",
+   "jrv con camisa del partido",
+   "camisa de su partido"
+  ],
+  "SEG-003": [
+   "vigilante con camisa del partido",
+   "vigilante con gorra del partido"
+  ],
+  "VOT-033": [
+   "votante con camiseta de partido",
+   "llego con camiseta de un partido",
+   "gorra de un partido"
+  ],
+  "SEG-004": [
+   "venden alcohol",
+   "vendiendo alcohol",
+   "venta de alcohol",
+   "venden cerveza",
+   "alcohol el dia de la votacion"
+  ],
+  "SEG-011": [
+   "observador extranjero",
+   "dicen que son observadores",
+   "observadores internacionales"
+  ],
+  "SEG-012": [
+   "periodistas tomar fotos",
+   "periodistas",
+   "reporteros",
+   "camarografo",
+   "prensa en el centro"
+  ],
+  "SEG-014": [
+   "preguntando por quien voto",
+   "preguntan por quien votaron",
+   "encuesta a la salida"
+  ],
+  "SEG-007": [
+   "veo que estan haciendo trampa",
+   "a quien denuncio",
+   "donde denuncio",
+   "vi un delito"
+  ],
+  "SEG-013": [
+   "campaña el dia antes",
+   "campaña el dia de la eleccion",
+   "silencio electoral"
+  ],
+  "INST-002": [
+   "no vino el presidente",
+   "no llego el presidente",
+   "no vino el secretario",
+   "falta el vocal",
+   "no llego un miembro de la jrv"
+  ],
+  "INST-003": [
+   "no llego nadie de la jrv",
+   "no vino nadie de la jrv",
+   "jrv incompleta",
+   "no hay quorum"
+  ],
+  "INST-004": [
+   "no es de la jrv y se sento",
+   "persona que no es de la jrv",
+   "sin credencial se sento"
+  ],
+  "INST-012": [
+   "llego tarde el secretario",
+   "llego tarde el presidente",
+   "miembro llego tarde"
+  ],
+  "INST-013": [
+   "miembro de la jrv enfermo"
+  ],
+  "INST-014": [
+   "a que hora comemos",
+   "comida de la jrv",
+   "almuerzo de la jrv",
+   "turnos para comer"
+  ],
+  "INST-015": [
+   "se me perdio la credencial",
+   "perdi la credencial",
+   "olvide la credencial"
+  ],
+  "INST-010": [
+   "a que hora abren",
+   "a que hora cierran",
+   "a que hora empieza la votacion",
+   "hora de abrir"
+  ],
+  "INST-009": [
+   "donde votan los soldados",
+   "soldado donde vota",
+   "policia donde vota"
+  ],
+  "VIG-007": [
+   "vigilante quiere ver el dui"
+  ],
+  "VIG-016": [
+   "vigilante se quiere ir",
+   "vigilante se fue antes de contar"
+  ],
+  "SEG-005": [
+   "vigilante gritando",
+   "vigilante no deja trabajar",
+   "vigilante esta molestando"
+  ],
+  "VIG-001": [
+   "que hace el vigilante",
+   "funciones del vigilante"
+  ],
+  "ESC-002": [
+   "como cuentan los votos",
+   "que voto se cuenta primero",
+   "orden del conteo"
+  ],
+  "ESC-005": [
+   "marco dos banderas",
+   "marco dos partidos",
+   "voto nulo",
+   "cuando se anula un voto"
+  ],
+  "ESC-012": [
+   "malas palabras en la papeleta",
+   "groserias en la papeleta",
+   "papeleta toda rayada"
+  ],
+  "ESC-006": [
+   "papeleta en blanco",
+   "voto en blanco",
+   "no marco nada"
+  ],
+  "ESC-004": [
+   "cuando vale un voto",
+   "voto valido",
+   "cuando es valido el voto"
+  ],
+  "ESC-013": [
+   "no cuadran los votos",
+   "no cuadra el conteo",
+   "falta una papeleta"
+  ],
+  "ESC-019": [
+   "mas votos que gente",
+   "mas votos que votantes"
+  ],
+  "ESC-003": [
+   "papeletas que sobran",
+   "papeletas sobrantes"
+  ],
+  "ESC-027": [
+   "nos equivocamos en el acta",
+   "error en el acta",
+   "equivocacion en el acta",
+   "acta mal llenada"
+  ],
+  "ESC-018": [
+   "donde entregamos el paquete",
+   "entregar el paquete",
+   "devolver el paquete"
+  ],
+  "ESC-028": [
+   "luz energia",
+   "se cayo el internet",
+   "no hay internet",
+   "no se puede transmitir"
+  ],
+  "OET-006": [
+   "cuanto pagan",
+   "cuanto dinero dan",
+   "dinero a la jrv",
+   "pago a la jrv",
+   "cuanto ganan los de la jrv",
+   "dan dinero por estar en la jrv"
+  ],
+  "OET-005": [
+   "permiso en el trabajo",
+   "patrono no me da permiso",
+   "descontar el dia",
+   "me descuentan el dia",
+   "me pagan el dia"
+  ],
+  "OET-004": [
+   "si no voy a la jrv",
+   "no me presente a la jrv",
+   "falte a la jrv",
+   "abandone la jrv"
+  ],
+  "OET-003": [
+   "renunciar excusa",
+   "no quiero estar en la jrv",
+   "me puedo excusar"
+  ],
+  "OET-002": [
+   "soy primo del candidato",
+   "pariente del candidato",
+   "familiar del candidato",
+   "hermano del candidato"
+  ],
+  "OET-001": [
+   "que necesito para ser de la jrv",
+   "requisitos para ser de la jrv"
+  ],
+  "ROL-001": [
+   "que hace el presidente de la jrv",
+   "funciones del presidente"
+  ],
+  "ROL-002": [
+   "que hace el secretario",
+   "funciones del secretario"
+  ],
+  "ROL-003": [
+   "que hace el vocal",
+   "funciones del vocal",
+   "que hace el primer vocal"
+  ],
+  "ROL-012": [
+   "que hace la policia",
+   "funcion de la policia"
+  ],
+  "ELE-001": [
+   "cuantos diputados hay"
+  ],
+  "ELE-003": [
+   "cuantos municipios hay",
+   "cuantos distritos hay"
+  ],
+  "ELE-005": [
+   "candidato independiente",
+   "que es un independiente"
+  ],
+  "DEL-001": [
+   "vota dos veces",
+   "votar dos veces",
+   "votar doble",
+   "castigo por fraude"
+  ],
+  "PRO-002": [
+   "publicando encuestas",
+   "encuestas prohibidas"
+  ],
+  "PRO-004": [
+   "propaganda en los postes",
+   "propaganda en los arboles",
+   "propaganda en mi casa sin permiso"
+  ],
+  "REG-002": [
+   "como reclamo si no estoy en el padron",
+   "reclamar al tse",
+   "corregir mis datos"
+  ],
+  "REG-003": [
+   "me cambie de casa",
+   "me mude",
+   "cambio de casa",
+   "cambio de direccion"
+  ],
+  "REG-001": [
+   "hasta cuando puedo sacar el dui",
+   "ultimo dia para sacar el dui"
+  ]
+ },
+ "combinaciones": [
+  {
+   "si": [
+    "presidente|secretari|vocal|miembro|jrv|mesa|integrante",
+    "se enferm|enferm|desmay|patatus"
+   ],
+   "agrega": "miembro de la jrv enfermo"
+  },
+  {
+   "si": [
+    "pregunt|encuest",
+    "por quien vot"
+   ],
+   "agrega": "encuesta a boca de urna preguntando por quien voto"
+  },
+  {
+   "si": [
+    "cuent|cont",
+    "voto"
+   ],
+   "agrega": "orden del conteo"
+  },
+  {
+   "si": [
+    "equivoc|error|mal llen|se nos fue",
+    "acta"
+   ],
+   "agrega": "error en el acta"
+  },
+  {
+   "si": [
+    "dinero|pag|gan",
+    "jrv|mesa"
+   ],
+   "agrega": "pago a la jrv"
+  },
+  {
+   "si": [
+    "si no voy|si no llego|si no me presento|si falto|si no asisto|si me voy de la"
+   ],
+   "agrega": "no me presente a la jrv"
+  },
+  {
+   "si": [
+    "miembro|presidente|secretari|vocal|integrante|de la jrv|de la mesa",
+    "borracho|alcohol"
+   ],
+   "agrega": "miembro de la jrv llega con aliento a alcohol"
+  },
+  {
+   "si": [
+    "apellido"
+   ],
+   "agrega": "cambio de apellido"
+  },
+  {
+   "si": [
+    "foto",
+    "parece|distinto|diferente|otra cara|no es el"
+   ],
+   "agrega": "no se parece a la foto"
+  },
+  {
+   "si": [
+    "ya vot|votaron por|firmaron por|ya firm|ya aparece",
+    "por mi|por el|por ella|por usted|su nombre|mi nombre"
+   ],
+   "agrega": "ya firmaron por mi en el padron"
+  },
+  {
+   "si": [
+    "dui|documento",
+    "de la mama|del papa|de su mama|de su papa|del hermano|de la hermana|de su hermano|de su hermana|del esposo|de la esposa|de otra persona|de otro|ajeno|prestado|de un muerto|del difunto"
+   ],
+   "agrega": "votar con el dui de otra persona"
+  },
+  {
+   "si": [
+    "me pase a vivir|me fui a vivir|me mude|cambie de casa|cambie de casa|vivo en otro|ahora vivo"
+   ],
+   "agrega": "cambio de residencia"
+  },
+  {
+   "si": [
+    "hora",
+    "cierra|cierran|cerrar|abre|abren|abrir|empieza|termina"
+   ],
+   "agrega": "horarios oficiales del dia de la eleccion"
+  },
+  {
+   "si": [
+    "no marc|nadie marc|sin marca|en blanco|vacia"
+   ],
+   "agrega": "papeleta en blanco"
+  },
+  {
+   "si": [
+    "credencial|gafete|carnet de la mesa|carnet de la jrv",
+    "perd|olvid|no traje|no trae|se me|deje"
+   ],
+   "agrega": "miembro de la jrv perdio la credencial"
+  },
+  {
+   "si": [
+    "solo llegamos|solo vinimos|solo estamos|somos solo|faltan dos|faltan tres|incomplet"
+   ],
+   "agrega": "jrv incompleta sin quorum"
+  },
+  {
+   "si": [
+    "regal|reparten|repartiendo|ofrec|andan dando|estan dando",
+    "canasta|viveres|comida|lamina|bolsa|despensa|cemento|regalo"
+   ],
+   "agrega": "compra de votos con dadivas"
+  },
+  {
+   "si": [
+    "si no voto por|me corre|me despide|me quitan el trabajo|me botan|me obliga|obligan"
+   ],
+   "agrega": "me obligan a votar coaccion al elector"
+  },
+  {
+   "si": [
+    "no quiero|no puedo|como hago para no|librar|zafar|excus",
+    "mesa|jrv"
+   ],
+   "agrega": "excusa para no ser miembro de la jrv"
+  },
+  {
+   "si": [
+    "mas papeletas|mas votos|sobran votos|hay mas",
+    "que gente|que votantes|que personas|que los que votaron"
+   ],
+   "agrega": "mas votos que votantes"
+  },
+  {
+   "si": [
+    "sin firm|no firm|sin sello|no sell",
+    "papeleta",
+    "antes|le dimos|entreg|dio"
+   ],
+   "agrega": "secretario no firmo la papeleta antes de entregarla"
+  },
+  {
+   "si": [
+    "fila|cola|formad|esperando",
+    "cerr|cierre|cinco|5 de la tarde|las 5"
+   ],
+   "agrega": "personas en la fila al momento del cierre"
+  },
+  {
+   "si": [
+    "17|16|15|18|edad|anos|menor",
+    "vot"
+   ],
+   "agrega": "requisitos para votar edad"
+  }
+ ]
+}

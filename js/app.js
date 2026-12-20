@@ -85,7 +85,7 @@
     ['Delitos Electorales', 'Conductas delictivas', 'escudo', 'El Código Penal tipifica delitos contra el sufragio del Art. 291-A al 291-I: la inducción al fraude de voto, compra de votos, alteración de urnas, usurpación de funciones electorales e intimidación armada. Conllevan severas penas de prisión de hasta 15 años.', '¿Cuáles son los delitos electorales estipulados en el Código Penal y cuáles son sus respectivas sanciones?'],
     ['Casos Prácticos', 'Simulación Dinámica', 'bombilla', 'La capacitación didáctica requiere el análisis de situaciones imprevistas: rotura accidental de papeletas, fallas mecánicas en cerraduras de urnas o cortes de fluido eléctrico. Aprender los mecanismos de justificación en actas y reportes al Fiscal Electoral.', 'Dame 3 ejemplos prácticos comunes de incidentes en una JRV y su resolución correcta.'],
   ];
-  const TABS = [['biblioteca', 'Biblioteca', 'libro'], ['test', 'Test', 'test'], ['paso', 'Paso a paso', 'paso'], ['videoteca', 'Videoteca', 'video'], ['preguntas', 'Preguntas', 'pregunta']];
+  const TABS = [['biblioteca', 'Biblioteca', 'libro'], ['test', 'Test', 'test'], ['paso', 'Paso a paso', 'paso'], ['videoteca', 'Videoteca', 'video']];
   const EXTRAS = [['capacitacion', 'Capacitación', 'escuela'], ['ajustes', 'Ajustes', 'ajustes']];
 
   // ---------- Estado ----------
@@ -93,7 +93,7 @@
     tema: LS.get('tema', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     fs: LS.get('fs', 1), vistaLib: LS.get('vistaLib', 'carrusel'),
     tab: 'biblioteca', cajon: false, chatAbierto: false,
-    chat: LS.get('historial', []), consultando: false,
+    chat: LS.get('historial', []).slice(-2), consultando: false,
     libQ: '', libCat: 'Todos',
     cargo: LS.get('cargo', 'PRESIDENTE'), pasoModo: 'mio', hechas: LS.get('hechas', {}), abiertas: {}, elegirCargo: false,
     capAbierto: -1, modal: null,
@@ -138,9 +138,14 @@
     const nombres = ['banco_conocimientos', 'banco_codigo_electoral', 'banco_constitucion', 'sinonimos_globales', 'preguntas', 'pasos', 'libros', 'casos', 'aviso'];
     const r = await Promise.all(nombres.map(n => fetch('data/' + n + '.json').then(x => x.json())));
     nombres.forEach((n, i) => { D[n] = r[i]; });
-    MotorElectoral.cargar({ situaciones: D.banco_conocimientos, codigo: D.banco_codigo_electoral, constitucion: D.banco_constitucion, sinonimos: D.sinonimos_globales });
-    // Preguntas y respuestas: después de los 5 bancos, comparando con las situaciones ya cargadas.
-    const [bpr, spr] = await Promise.all([PreguntasRespuestas.ARCHIVO_BANCO, PreguntasRespuestas.ARCHIVO_SINONIMOS].map(u => fetch(u).then(x => x.json())));
+    const [bpr, spr, cal] = await Promise.all([PreguntasRespuestas.ARCHIVO_BANCO, PreguntasRespuestas.ARCHIVO_SINONIMOS, 'data/caliche_sv.json'].map(u => fetch(u).then(x => x.json())));
+    // Lenguaje cotidiano: frases de apoyo sobre copias en memoria (los archivos oficiales no cambian).
+    Caliche.cargar(cal);
+    const ref = Caliche.reforzar(D.banco_conocimientos, D.sinonimos_globales);
+    MotorElectoral.cargar({ situaciones: ref.banco, codigo: D.banco_codigo_electoral, constitucion: D.banco_constitucion, sinonimos: ref.sinonimos });
+    // Segunda opinión por similitud de palabras, sumada a los puntos de coincidencia del motor.
+    MotorElectoral.usarSimilitud(Similitud.crear(MotorElectoral.situaciones(), [...ref.sinonimos.conceptos, ...spr.conceptos]));
+    // Preguntas y respuestas: después de los bancos, comparando con las situaciones ya cargadas.
     PreguntasRespuestas.cargar(bpr, spr, MotorElectoral.situaciones().map(s => ({ titulo: s.titulo, descripcion: s.descripcion, claves: [...s.keywords, ...s.sinonimos] })));
   }
 
@@ -225,10 +230,10 @@
     const h = htmlChat();
     const pc = document.getElementById('panelChat'); if (pc) pc.innerHTML = h;
     const cm = document.getElementById('chatModal'); if (cm) cm.innerHTML = h;
-    document.querySelectorAll('.mensajes').forEach(m => { m.scrollTop = m.scrollHeight; });
+    document.querySelectorAll('.mensajes').forEach(m => { m.scrollTop = 0; });
   }
   function despuesDeRender() {
-    document.querySelectorAll('.mensajes').forEach(m => { m.scrollTop = m.scrollHeight; });
+    document.querySelectorAll('.mensajes').forEach(m => { m.scrollTop = 0; });
     const car = document.getElementById('carrusel');
     if (car) car.addEventListener('scroll', () => {
       const w = car.firstElementChild ? car.firstElementChild.getBoundingClientRect().width + 14 : 1;
@@ -247,7 +252,6 @@
       case 'videoteca': return htmlVideoteca();
       case 'capacitacion': return htmlCapacitacion();
       case 'ajustes': return htmlAjustes();
-      case 'preguntas': return htmlPreguntas();
     }
     return '';
   }
@@ -456,28 +460,6 @@
       ${PreguntasRespuestas.agrupar(p).map(([ley, l]) => `<div class="tpr-ley"><small>${esc(ley)}</small><div>${l.map(a => `<button class="tpr-art" data-a="pdf" data-id="${esc(a.pdfDocId)}" data-p="${a.pagina}">${esc(a.mostrar)}</button>`).join('')}</div></div>`).join('')}
       ${sug && sug.length ? `<div class="chips-sug"><span class="mini">Preguntas relacionadas</span>${sug.map(s => `<button data-a="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}</div>`;
   }
-  function htmlPreguntas() {
-    const PRR = PreguntasRespuestas, cab = (t, sub) => `<div class="pr-cab"><button class="ib" data-a="prAtras" aria-label="Atrás">${ic('atras')}</button><div><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
-    const item = (p) => `<button class="tarjeta pr-item" data-a="prVer" data-v="${p.id}"><span class="pr-num">${p.numero}</span><span>${esc(p.pregunta)}</span>${ic('flecha')}</button>`;
-    if (S.prSel) {
-      const p = PRR.porId(S.prSel), c = PRR.categorias.find(x => x.id === p.categoriaId);
-      return `<div class="pr">${cab('Pregunta ' + p.numero, c ? c.nombre : '')}<div class="tarjeta m-bot"><div class="m-bot-cab">${ic('pregunta')}<span>PREGUNTAS Y RESPUESTAS</span><button class="ib" style="width:34px;height:34px" data-a="prLeer" aria-label="Escuchar">${ic('voz')}</button><button class="ib" style="width:34px;height:34px" data-a="prConsultar" aria-label="Consultar en el asistente">${URNITA.replace('<svg', '<svg style="width:22px;height:22px"')}</button></div>${htmlTarjetaPR(p)}</div></div>`;
-    }
-    if (S.prCat) {
-      const c = PRR.categorias.find(x => x.id === S.prCat), l = PRR.porCategoria(S.prCat);
-      return `<div class="pr">${cab(c.nombre, l.length + ' preguntas')}${l.map(item).join('')}</div>`;
-    }
-    const q = PRR.limpia(S.prQ || '');
-    const hits = q ? PRR.preguntas.filter(p => [p.pregunta, ...p.variantes, ...p.palabrasClave].some(t => PRR.limpia(t).includes(q))) : null;
-    return `<div class="pr"><div class="sec-tit"><h2 style="margin:4px 0 2px">Preguntas y respuestas</h2><p class="mini" style="margin:0 0 12px">${PRR.preguntas.length} preguntas frecuentes de la jornada, con sus artículos.</p></div>
-      <label class="campo pr-buscar">${ic('buscar')}<input id="prQ" value="${esc(S.prQ || '')}" placeholder="Buscar una pregunta…" autocomplete="off"></label>
-      ${hits ? (hits.length ? `<p class="mini">${hits.length} resultado${hits.length === 1 ? '' : 's'}</p>` + hits.map(item).join('') : '<p class="mini" style="text-align:center;padding:24px 0">No hay preguntas que coincidan.</p>')
-        : PRR.categorias.map(c => `<button class="tarjeta pr-item" data-a="prCat" data-v="${c.id}"><span class="pr-num">${c.id}</span><span>${esc(c.nombre)}</span><span class="pr-cuenta">${PRR.porCategoria(c.id).length}</span></button>`).join('')}</div>`;
-  }
-  function prIr(cat, sel) { S.prCat = cat; S.prSel = sel; history.pushState({ pr: true }, ''); rerenderContenido(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); }
-  function prSubir() { if (S.prSel) S.prSel = null; else S.prCat = null; rerenderContenido(); }
-  window.addEventListener('popstate', () => { if (S.tab === 'preguntas' && (S.prSel || S.prCat)) prSubir(); });
-
   function htmlChat() {
     const vacio = !S.chat.length && !S.consultando;
     return `<div class="chat"><div class="chat-cab"><span class="av">${URNITA}</span><div class="t"><b>Asistente Electoral</b><br><small>Consulta situaciones de la JRV</small></div>
@@ -494,29 +476,42 @@
   function preguntar(q) {
     q = q.trim(); if (!q || S.consultando) return;
     if (/^[1-3]$/.test(q)) { const ult = [...S.chat].reverse().find(m => m.de === 'bot' && m.opciones); if (ult && ult.opciones[+q - 1]) q = ult.opciones[+q - 1]; }
-    S.chat.push({ de: 'yo', text: q }); S.consultando = true; rerenderChat();
+    // Cada consulta empieza con el chat limpio: solo se muestra la pregunta nueva y su respuesta.
+    S.chat = [{ de: 'yo', text: q }]; S.consultando = true; rerenderChat();
     setTimeout(() => {
-      // Orden: a) pregunta exacta  b) Código Electoral / Constitución  c) Preguntas y respuestas  d) motor de situaciones
-      let pr = PreguntasRespuestas.exacta(q), r = null;
-      if (!pr) { r = MotorElectoral.preguntar(q); if (!r.ley) { const b = PreguntasRespuestas.buscar(q); if (b) { pr = b.pregunta; pr._rel = b.relacionadas; } } }
-      if (pr) {
-        const rel = pr._rel || ((PreguntasRespuestas.buscar(q) || {}).relacionadas || []); delete pr._rel;
-        const a0 = pr.articulos[0];
-        S.chat.push({ de: 'bot', text: PreguntasRespuestas.textoPlano(pr), sug: rel.slice(0, 3).map(x => x.pregunta), pdf: a0 ? a0.pdfDocId : null, pag: a0 ? a0.pagina : 1, preguntaRespuesta: pr.id });
-        S.consultando = false; LS.set('historial', S.chat.slice(-40)); rerenderChat(); return;
-      }
-      const m = { de: 'bot', text: r.text, sug: r.suggestions, pdf: r.pdfDocId, pag: r.pdfPage };
-      if (r.ley) { m.ley = r.ley.articles.map(a => ({ n: a.numero, titulo: a.titulo, cap: a.capitulo, texto: a.textoLegible, doc: a.pdfDocId, pag: a.paginaPdf })); m.pdf = null; }
-      if (r.resultado && r.resultado.ambiguous) m.opciones = r.resultado.options.map(o => o.titulo);
-      if (r.resultado && !r.resultado.top) m.pdf = null;
-      // Apoyo al banco actual: preguntas parecidas que citan la misma página de ley que la situación.
-      if (r.resultado && r.resultado.top) {
-        const top = r.resultado.top, pags = new Set(top.r.fuentesDoc.map(f => f.pdfDocId + '@' + f.pagina));
-        m.prRel = PreguntasRespuestas.relacionadas([top.titulo, q], 50, 0.3).filter(x => x.articulos.some(a => pags.has(a.pdfDocId + '@' + a.pagina))).slice(0, 3).map(x => x.pregunta);
-      }
-      S.chat.push(m); S.consultando = false;
-      LS.set('historial', S.chat.slice(-40)); rerenderChat();
+      const m = responder(q);
+      S.chat = [S.chat[0], m]; S.consultando = false;
+      LS.set('historial', S.chat); rerenderChat();
     }, 350);
+  }
+  /** Orden: a) pregunta exacta  b) Código Electoral / Constitución  c) Preguntas y respuestas  d) motor de situaciones.
+      La consulta se traduce del caliche (q2) para buscar; los artículos se buscan con el texto original. */
+  function responder(q) {
+    const PRR = PreguntasRespuestas, q2 = Caliche.traducir(q);
+    let pr = PRR.exacta(q) || PRR.exacta(q2), rel = null, r = null;
+    if (!pr) {
+      const ley = MotorElectoral.preguntar(q);
+      if (ley.ley) r = ley;
+      else { const b = PRR.buscar(q2); if (b) { pr = b.pregunta; rel = b.relacionadas; } else r = MotorElectoral.preguntar(q2); }
+    }
+    if (pr) {
+      if (!rel) rel = (PRR.buscar(q2) || {}).relacionadas || [];
+      const a0 = pr.articulos[0];
+      return { de: 'bot', text: PRR.textoPlano(pr), sug: rel.slice(0, 3).map(x => x.pregunta), pdf: a0 ? a0.pdfDocId : null, pag: a0 ? a0.pagina : 1, preguntaRespuesta: pr.id };
+    }
+    const m = { de: 'bot', text: r.ley ? r.text : r.text.split('"' + q2 + '"').join('"' + q + '"'), sug: r.suggestions, pdf: r.pdfDocId, pag: r.pdfPage };
+    if (r.ley) { m.ley = r.ley.articles.map(a => ({ n: a.numero, titulo: a.titulo, cap: a.capitulo, texto: a.textoLegible, doc: a.pdfDocId, pag: a.paginaPdf })); m.pdf = null; return m; }
+    if (r.resultado.ambiguous) m.opciones = r.resultado.options.map(o => o.titulo);
+    if (!r.resultado.top) m.pdf = null;
+    if (r.resultado.top) {
+      // Apoyo al banco actual: preguntas parecidas que citan la misma página de ley que la situación.
+      const top = r.resultado.top, pags = new Set(top.r.fuentesDoc.map(f => f.pdfDocId + '@' + f.pagina));
+      m.prRel = PRR.relacionadas([top.titulo, q2], 50, 0.3).filter(x => x.articulos.some(a => pags.has(a.pdfDocId + '@' + a.pagina))).slice(0, 3).map(x => x.pregunta);
+    } else if (!r.resultado.offTopic) {
+      // Sin coincidencia: se ofrecen las preguntas del banco que más se parecen, para que la persona elija.
+      m.prRel = PRR.relacionadas([q2], 3, 0.3).map(x => x.pregunta);
+    }
+    return m;
   }
   let grabando = false, rec = null;
   function microfono() {
@@ -537,7 +532,7 @@
   // ---------- Eventos ----------
   document.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tab]');
-    if (tab) { if (tab.dataset.tab === 'preguntas') { S.prCat = null; S.prSel = null; } S.tab = tab.dataset.tab; S.cajon = false; render(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); return; }
+    if (tab) { S.tab = tab.dataset.tab; S.cajon = false; render(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); return; }
     const el = e.target.closest('[data-a]'); if (!el) return;
     const a = el.dataset.a, v = el.dataset.v;
     switch (a) {
@@ -553,11 +548,6 @@
       case 'mic': microfono(); break;
       case 'copiar': { const m = S.chat[+el.dataset.i]; if (m && navigator.clipboard) navigator.clipboard.writeText(m.text).then(() => toast('Respuesta copiada')); break; }
       case 'leer': { const m = S.chat[+el.dataset.i]; if (m && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(m.text.replace(/[*✅ℹ️⚠️📌💡]/g, '')); u.lang = 'es-ES'; speechSynthesis.speak(u); } break; }
-      case 'prCat': prIr(+v, null); break;
-      case 'prVer': prIr(S.prCat, v); break;
-      case 'prAtras': history.back(); break;
-      case 'prLeer': { const p = PreguntasRespuestas.porId(S.prSel); if (p && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(p.pregunta + '. ' + PreguntasRespuestas.textoPlano(p)); u.lang = 'es-ES'; speechSynthesis.speak(u); } break; }
-      case 'prConsultar': { const p = PreguntasRespuestas.porId(S.prSel); if (p) abrirChat(p.pregunta); break; }
       case 'libCat': S.libCat = v; rerenderContenido(); break;
       case 'buscarLibro': { const l = D.libros.find(x => x.id === el.dataset.id); VisorPDF.abrir(l.id, l.titulo, 1, '', true); break; }
       case 'pdf': { const l = D.libros.find(x => x.id === el.dataset.id) || { titulo: (PORTADAS[el.dataset.id] || ['', 'Documento'])[1] }; VisorPDF.abrir(el.dataset.id, l.titulo, +(el.dataset.p || 1)); break; }
@@ -592,7 +582,6 @@
     if (f.dataset.form === 'chat') { e.preventDefault(); const i = f.querySelector('input'); const q = i.value; i.value = ''; preguntar(q); }
   });
   document.addEventListener('input', (e) => {
-    if (e.target.id === 'prQ') { S.prQ = e.target.value; const pos = e.target.selectionStart; rerenderContenido(); const n = document.getElementById('prQ'); n.focus(); n.setSelectionRange(pos, pos); }
     if (e.target.id === 'libQ') { S.libQ = e.target.value; const pos = e.target.selectionStart; rerenderContenido(); const n = document.getElementById('libQ'); n.focus(); n.setSelectionRange(pos, pos); }
     if (e.target.id === 'estQ') { ES.q = e.target.value; const pos = e.target.selectionStart; rerenderModal(); const n = document.getElementById('estQ'); n.focus(); n.setSelectionRange(pos, pos); }
   });

@@ -327,8 +327,9 @@
     const nq = normalize(t);
     if (!senal(cr, nq.tokens.join(' '), sports)) return fuera;
     const en = extract(nq.cleanedText, t);
-    const list = SITUACIONES.filter(s => !s.obsoleto).map(s => scoreSituation(s, nq, en))
-      .sort((x, y) => (y.score - x.score) || (x.s.prioridad - y.s.prioridad));
+    const list = SITUACIONES.filter(s => !s.obsoleto).map(s => scoreSituation(s, nq, en));
+    if (SIMILITUD) { const m = SIMILITUD(t); list.forEach(x => { x.score += PESO_SIMILITUD * (m.get(x.s.id) || 0); }); }
+    list.sort((x, y) => (y.score - x.score) || (x.s.prioridad - y.s.prioridad));
     const top = list[0], sec = list[1], ts = top ? top.score : 0, ss = sec ? sec.score : 0;
     if (top && sec && ts >= 18 && ss >= 18 && ts - ss < 5 && top.s.id !== sec.s.id) {
       const opts = list.slice(0, 3).map(x => x.s);
@@ -477,6 +478,14 @@
     codeBank.init(datos.codigo); constBank.init(datos.constitucion); initConcepts(datos.sinonimos);
     SITUACIONES = parseSituaciones(datos.situaciones);
   }
-  const api = { cargar, preguntar, search, normalize, situaciones: () => SITUACIONES, findById };
+  // Segunda opinión opcional (js/similitud.js): se suma PESO × similitud (0 a 1) a los puntos de cada situación.
+  let SIMILITUD = null; const PESO_SIMILITUD = 60;
+  const usarSimilitud = (fn) => { SIMILITUD = fn; };
+  /** Puntaje del motor para todas las situaciones (sin decidir nada): lo usa el buscador combinado. */
+  function puntuar(rawQuery) {
+    const nq = normalize(rawQuery.trim()), en = extract(nq.cleanedText, rawQuery.trim());
+    return SITUACIONES.filter(s => !s.obsoleto).map(s => scoreSituation(s, nq, en));
+  }
+  const api = { cargar, preguntar, search, puntuar, usarSimilitud, normalize, situaciones: () => SITUACIONES, findById };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MotorElectoral = api;
 })(typeof window !== 'undefined' ? window : globalThis);
