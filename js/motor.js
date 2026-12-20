@@ -279,8 +279,9 @@
   }
 
   // ---------------- Motor principal ----------------
-  const OFF_TOPIC = ["receta","cocina","pastel","futbol","messi","ronaldo","pelicula","cancion","musica","chiste","poema","cuento","bitcoin","cripto","videojuego","clima manana","horoscopo","astrologia"];
-  const SPORTS = ["futbol","messi","ronaldo","beisbol","baloncesto","gol","mundial","liga"];
+  const EQUIPOS = ["barcelona","real madrid","madrid","juventus","manchester","liverpool","psg","champions","alianza","fas","aguila","firpo","isidro metapan","selecta","seleccion de futbol","partido de futbol","futbolista","cancha","estadio"];
+  const OFF_TOPIC = ["receta","cocina","pastel","futbol","messi","ronaldo","pelicula","cancion","musica","chiste","poema","cuento","bitcoin","cripto","videojuego","clima manana","horoscopo","astrologia", ...EQUIPOS];
+  const SPORTS = ["futbol","messi","ronaldo","beisbol","baloncesto","gol","mundial","liga", ...EQUIPOS];
   const EXTRA = ["votos","vote","voto","vota","votan","votaron","votamos","votas","votaste","votado","votando","sufragar","papeletas","boletas","urnas","deposito de votos","padrones","vigilantes","fiscales","actas","credenciales","junta","juntas","receptora","tribunal","magistrado","magistrados","concejo","concejal","concejales","alcaldia","municipal","departamental","asamblea","diputados","diputada","presidencial","vicepresidente","escrutar","impugnar","impugnacion","anular","anulado","nula","abstencion","abstenciones","preferente","banderas","candidatos","independiente","no partidario","militante","observadores","electores","votantes","miembro de la mesa","miembros de la mesa","miembros de la jrv","jornada electoral","dia de la eleccion","inscripcion","residencia","domicilio","jefes de centro","supervisores","presidenta","secretaria","primer vocal","segundo vocal","tercer vocal","suplente","suplentes","quorum","instalar","instalada","voten","volantes","listado","no trajo el documento","trajo el documento","su documento","el documento esta","apellido de casada","cambio de apellido","cambio el apellido","cambio su apellido","apellido distinto","viuda","viudo","enviudo","divorcio","divorciada","divorciado","resolucion","resoluciones","apelar","apelo","apelacion","impugno","dia libre","nos pagan","pagan a los miembros","embarazadas","ancianos","prioridad","dedo pintado","marcar el dedo","el dedo","escaner","kit de transmision","kit","transmitir","transmite","mandar los resultados","resultados","las cinco","a las 5","5 de la tarde","gente formada","cola sigue","reforma constitucional","segunda vuelta","sellado","bebe en brazos","encuestadores","turnar","para contar","se entrega todo","justifico","justificar","pido una revision","pedir revision","recurso de revision"];
   const ELECTORAL = ["jrv","voto","votacion","votar","dui","urna","papeleta","electoral","padron","escrutinio","mesa","vigilante","fiscal","pnc","fgr","tse","acta","tinta","centro de votacion","impugnado","nulo","partido","partidos","escuela","recinto","propaganda","campana","candidato","candidata","eleccion","elecciones","sufragio","jem","jed","jve","jelvex","observador","credencial","ley seca","conteo","recuento","instalacion","apertura","cierre","boleta","municipio","distrito","alcalde","diputado","constitucion","codigo","reglamento","multa","excusa","permiso","patrono","exterior","extranjero","consulado","pasaporte","bandera","coalicion","cruzado","asistido","discapacidad","braille","sello","crayon","anaquel","cabina","sobre","paquete","transmision","nulidad","recurso","delito","fraude","coaccion","soborno","violencia","politica","leiv","ciudadano","elector","votante","vocal","secretario","presidente","jefe de centro","supervisor","gestor","delegado","silencio electoral","encuesta","encuestas","rnpn","registro"];
   const isElectoral = (t, ig) => ELECTORAL.some(x => !(ig && (x === 'partido' || x === 'partidos')) && W(t, x));
@@ -458,9 +459,9 @@
   }
 
   // ---------------- Entrada pública ----------------
-  function preguntar(pregunta) {
+  function preguntar(pregunta, opciones) {
     const t = pregunta.trim();
-    const ley = codeSearch.search(t) || constSearch.search(t);
+    const ley = (opciones && opciones.sinLey) ? null : (codeSearch.search(t) || constSearch.search(t));
     if (ley) {
       const first = ley.articles[0], esC = first && first.pdfDocId === 'constitucion_republica_1983';
       const corto = esC ? 'Constitución' : 'Código Electoral', gen = esC ? 'de la Constitución' : 'del Código Electoral', defId = esC ? 'constitucion_republica_1983' : 'codigo_electoral_decreto_413';

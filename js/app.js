@@ -491,8 +491,14 @@
     let pr = PRR.exacta(q) || PRR.exacta(q2), rel = null, r = null;
     if (!pr) {
       const ley = MotorElectoral.preguntar(q);
-      if (ley.ley) r = ley;
-      else { const b = PRR.buscar(q2); if (b) { pr = b.pregunta; rel = b.relacionadas; } else r = MotorElectoral.preguntar(q2); }
+      // Si la consulta es el título exacto de una situación, manda la situación y no la búsqueda por tema de la ley.
+      const esTitulo = ley.ley && ley.ley.kind !== 'NUM' && MotorElectoral.situaciones().some(s => Similitud.limpia(s.titulo) === Similitud.limpia(q));
+      if (ley.ley && !esTitulo) r = ley;
+      else {
+        r = MotorElectoral.preguntar(q2, { sinLey: true });
+        // Temas que no son electorales no pasan al banco de preguntas.
+        if (!(r.resultado && r.resultado.offTopic)) { const b = PRR.buscar(q2); if (b) { pr = b.pregunta; rel = b.relacionadas; r = null; } }
+      }
     }
     if (pr) {
       if (!rel) rel = (PRR.buscar(q2) || {}).relacionadas || [];

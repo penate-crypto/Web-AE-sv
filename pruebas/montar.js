@@ -9,5 +9,5 @@ const fs=require('fs');module.exports=function(R,opc={}){R=R||require('path').jo
  if(!opc.base&&!opc.sinSim)M.usarSimilitud(SIM.crear(M.situaciones(),[...SG.conceptos,...sPR.conceptos]));else M.usarSimilitud(null);
  PR.cargar(j('preguntas_respuestas/banco_preguntas_respuestas.json'),sPR,M.situaciones().map(s=>({titulo:s.titulo,descripcion:s.descripcion,claves:[...s.keywords,...s.sinonimos]})));
  function asistente(q0){const q=opc.base?q0:CAL.traducir(q0);let pr=PR.exacta(q0)||(opc.base?null:PR.exacta(q));if(pr)return{pr,q};
-  const ley=M.preguntar(q0);if(ley.ley)return{ley:1,q};const b=PR.buscar(q);if(b)return{pr:b.pregunta,q};const r=M.preguntar(q);return{r,q,sit:r.resultado.top,lvl:r.resultado.level,amb:r.resultado.ambiguous,ops:(r.resultado.options||[]).map(o=>o.id),off:r.resultado.offTopic}}
+  const ley=M.preguntar(q0);const esT=ley.ley&&ley.ley.kind!=='NUM'&&M.situaciones().some(s=>globalThis.Similitud.limpia(s.titulo)===globalThis.Similitud.limpia(q0));if(ley.ley&&!esT)return{ley:1,q};const r=M.preguntar(q,{sinLey:true});if(!r.resultado.offTopic){const b=PR.buscar(q);if(b)return{pr:b.pregunta,q}}return{r,q,sit:r.resultado.top,lvl:r.resultado.level,amb:r.resultado.ambiguous,ops:(r.resultado.options||[]).map(o=>o.id),off:r.resultado.offTopic}}
  return {M,PR,CAL,asistente,j}};
