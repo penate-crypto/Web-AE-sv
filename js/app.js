@@ -91,12 +91,12 @@
   // ---------- Acerca de: créditos (edite aquí nombres y cargos) ----------
   const CREDITOS = {
     version: '1.0',
-    encargado: { nombre: 'Oscar [Apellido]', cargo: 'Encargado del proyecto' },
     equipo: [
-      { nombre: '[Nombre del creador]', cargo: 'Creador y desarrollo de la aplicación' },
-      { nombre: '[Ingeniero 1]', cargo: 'Ingeniero' },
-      { nombre: '[Ingeniero 2]', cargo: 'Ingeniero' },
-      { nombre: '[Ingeniero 3]', cargo: 'Ingeniero' },
+      { nombre: 'Rodrigo Peñate', cargo: 'Creador y fundador de la aplicación', destacado: true },
+      { nombre: 'Oscar Paredes', cargo: 'Coordinador del proyecto', destacado: true },
+      { nombre: 'Carlos Mojaras', cargo: 'Ingeniero en sistemas' },
+      { nombre: 'Eduardo Abrego', cargo: 'Ingeniero en sistemas' },
+      { nombre: 'Ramón Recinos', cargo: 'Ingeniero en sistemas' },
     ],
     herramientas: ['Claude Code', 'ChatGPT', 'Gemini'],
     notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
@@ -430,7 +430,7 @@
         <div class="tarjeta cred-cab"><img src="img/isotipo_02.png" alt=""><b>Asistente Electoral SV</b><small>Versión ${esc(CREDITOS.version)} · El Salvador</small>
           <p>Herramienta de apoyo para la jornada electoral: consulta de leyes, procedimientos de la JRV, test y material de capacitación.</p></div>
         <div class="etq-sup">EQUIPO CREADOR</div>
-        <div class="tarjeta cred-lista">${persona(CREDITOS.encargado, 'jefe')}${CREDITOS.equipo.map((p) => persona(p)).join('')}</div>
+        <div class="tarjeta cred-lista">${CREDITOS.equipo.map((p) => persona(p, p.destacado ? 'jefe' : '')).join('')}</div>
         <div class="etq-sup">HERRAMIENTAS UTILIZADAS</div>
         <div class="tarjeta cred-her"><div class="cred-chips">${CREDITOS.herramientas.map((h) => `<span class="chip">${esc(h)}</span>`).join('')}</div><p class="mini">${esc(CREDITOS.notaHerramientas)}</p></div>
         <p class="mini cred-pie">© ${new Date().getFullYear()} Asistente Electoral SV. Información de apoyo; no sustituye a las leyes ni a las instrucciones oficiales del TSE.</p>
