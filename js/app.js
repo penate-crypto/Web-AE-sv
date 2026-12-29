@@ -88,6 +88,21 @@
   const TABS = [['biblioteca', 'Biblioteca', 'libro'], ['test', 'Test', 'test'], ['paso', 'Paso a paso', 'paso'], ['videoteca', 'Videoteca', 'video']];
   const EXTRAS = [['capacitacion', 'Capacitación', 'escuela'], ['ajustes', 'Ajustes', 'ajustes']];
 
+  // ---------- Acerca de: créditos (edite aquí nombres y cargos) ----------
+  const CREDITOS = {
+    version: '1.0',
+    encargado: { nombre: 'Oscar [Apellido]', cargo: 'Encargado del proyecto' },
+    equipo: [
+      { nombre: '[Nombre del creador]', cargo: 'Creador y desarrollo de la aplicación' },
+      { nombre: '[Ingeniero 1]', cargo: 'Ingeniero' },
+      { nombre: '[Ingeniero 2]', cargo: 'Ingeniero' },
+      { nombre: '[Ingeniero 3]', cargo: 'Ingeniero' },
+    ],
+    herramientas: ['Claude Code', 'ChatGPT', 'Gemini'],
+    notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
+  };
+  const iniciales = (n) => n.replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
+
   // ---------- Estado ----------
   const S = {
     tema: LS.get('tema', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
@@ -219,7 +234,7 @@
       <button class="fab" data-a="chat" aria-label="Abrir asistente">${URNITA}</button>
     </div>
     ${S.cajon ? `<div class="velo" data-a="cajon"></div>` : ''}
-    <div class="cajon ${S.cajon ? 'abierto' : ''}"><div class="cajon-cab"><img src="img/isotipo_02.png" alt=""><div><b>Asistente Electoral SV</b><div class="mini">Apoyo para la jornada electoral</div></div></div>${navItems()}${itemInstalar}</div>
+    <div class="cajon ${S.cajon ? 'abierto' : ''}"><div class="cajon-cab"><img src="img/isotipo_02.png" alt=""><div><b>Asistente Electoral SV</b><div class="mini">Apoyo para la jornada electoral</div></div></div>${navItems()}${itemInstalar}<button class="item-nav cajon-acerca" data-a="acercaDe">${ic('info')}<span>Acerca de</span></button></div>
     ${S.chatAbierto ? `<div class="chat-modal" id="chatModal">${chatHTML}</div>` : ''}
     <div id="modal">${S.modal ? S.modal() : ''}</div>`;
     despuesDeRender();
@@ -400,11 +415,26 @@
         <p class="mini" style="margin:0">En la web, el dictado usa el reconocimiento de voz del navegador (Chrome o Edge). Si su navegador no lo ofrece, el botón del micrófono no aparece.</p></div>
       <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('mazo')}</span><div><b>Información legal y privacidad</b><small>Aviso que aceptó al entrar</small></div></div>
         <button class="btn btn-o btn-full" data-a="verAviso">Ver aviso legal</button></div>
+      <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('info')}</span><div><b>Acerca de</b><small>Versión ${CREDITOS.version} · Equipo creador y herramientas</small></div></div>
+        <button class="btn btn-o btn-full" data-a="acercaDe">${ic('gente')} Ver créditos</button></div>
       <div class="tarjeta ajuste"><div class="ajuste-cab"><div><b>Contacto</b><small>Escríbanos si tiene dudas o sugerencias</small></div></div>
         <a class="fila" href="https://wa.me/50374018574" target="_blank" rel="noopener"><span style="color:#25D366">${ic('whats')}</span><span class="t">WhatsApp<small>+503 7401 8574</small></span>${ic('flecha')}</a>
         <a class="fila" href="mailto:ai.proyectoelectorial@gmail.com"><span style="color:#EA4335">${ic('mail')}</span><span class="t">Correo electrónico<small>ai.proyectoelectorial@gmail.com</small></span>${ic('flecha')}</a></div>
       <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--errbg);color:var(--err)">${ic('borrar')}</span><div><b>Gestión de datos</b><small>Todo se guarda solo en este navegador</small></div></div>
         <button class="btn btn-r btn-full" data-a="borrarHistorial">Borrar historial de consultas</button></div></div>`;
+  }
+  function modalAcercaDe() {
+    const persona = (p, cls) => `<div class="cred-p ${cls || ''}"><span class="cred-av">${esc(iniciales(p.nombre))}</span><span><b>${esc(p.nombre)}</b><small>${esc(p.cargo)}</small></span></div>`;
+    return `<div class="completa"><div class="completa-cab"><button class="ib" data-a="cerrarModal" aria-label="Volver">${ic('atras')}</button><div class="titulo"><b>Acerca de</b></div><span style="width:42px"></span></div>
+      <div class="completa-cuerpo"><div class="ancho cred">
+        <div class="tarjeta cred-cab"><img src="img/isotipo_02.png" alt=""><b>Asistente Electoral SV</b><small>Versión ${esc(CREDITOS.version)} · El Salvador</small>
+          <p>Herramienta de apoyo para la jornada electoral: consulta de leyes, procedimientos de la JRV, test y material de capacitación.</p></div>
+        <div class="etq-sup">EQUIPO CREADOR</div>
+        <div class="tarjeta cred-lista">${persona(CREDITOS.encargado, 'jefe')}${CREDITOS.equipo.map((p) => persona(p)).join('')}</div>
+        <div class="etq-sup">HERRAMIENTAS UTILIZADAS</div>
+        <div class="tarjeta cred-her"><div class="cred-chips">${CREDITOS.herramientas.map((h) => `<span class="chip">${esc(h)}</span>`).join('')}</div><p class="mini">${esc(CREDITOS.notaHerramientas)}</p></div>
+        <p class="mini cred-pie">© ${new Date().getFullYear()} Asistente Electoral SV. Información de apoyo; no sustituye a las leyes ni a las instrucciones oficiales del TSE.</p>
+      </div></div></div>`;
   }
   function modalAviso() {
     return `<div class="completa"><div class="completa-cab"><button class="ib" data-a="cerrarModal">${ic('atras')}</button><div class="titulo"><b>Aviso legal</b></div><span style="width:42px"></span></div>
@@ -625,6 +655,7 @@
       case 'fs': S.fs = +v; LS.set('fs', S.fs); aplicarTema(); rerenderContenido(); break;
       case 'vistaLib': S.vistaLib = v; LS.set('vistaLib', v); rerenderContenido(); break;
       case 'verAviso': S.modal = modalAviso; rerenderModal(); break;
+      case 'acercaDe': S.cajon = false; S.modal = modalAcercaDe; render(); break;
       case 'borrarHistorial': if (confirm('¿Borrar el historial de consultas de este navegador?')) { S.chat = []; LS.set('historial', []); rerenderChat(); toast('Historial borrado'); } break;
     }
   });
