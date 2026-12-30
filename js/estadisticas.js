@@ -189,8 +189,18 @@
   // El código se convierte en una cuenta de Firebase: correo interno derivado del código y el código como contraseña.
   // El rol (admin o coordinador) lo pone el script de herramientas/accesos y no se puede cambiar desde la app.
   const correoPanel = async (codigo) => 'p' + (await sha256('aesv-panel:' + codigo)).slice(0, 24) + '@' + DOMINIO_PANEL;
+  // Modo demostración: sin Firebase conectado, los códigos de data/roles_demo.json abren el panel con datos de ejemplo.
+  async function accesoDemo(codigo) {
+    try {
+      const r = (await fetch('data/roles_demo.json').then(x => x.json())).roles || {};
+      const rol = r[await sha256('aesv-rol:' + codigo)];
+      if (rol === 'admin' || rol === 'coordinador') { ls.set('panelRol', rol); ls.set('panelDemo', true); return rol; }
+    } catch (e) {}
+    return null;
+  }
+  const esDemo = () => !activo() && ls.get('panelDemo', false) === true;
   async function accesoPanel(codigo) {
-    if (!activo()) return null;
+    if (!activo()) return accesoDemo(codigo);
     if (!navigator.onLine) { const e = new Error('sin-internet'); e.sinInternet = true; throw e; }
     let s;
     try {
@@ -201,16 +211,18 @@
     salirPanel(); return null;
   }
   async function sesionPanel() {
+    if (esDemo()) return { demo: true, rol: ls.get('panelRol', '') };
+    if (ls.get('panelDemo', false)) { salirPanel(); return null; }
     const s = await sesion('fbPanel');
     if (!s) return null;
     const rol = datosToken(s.idToken).rol;
     return rol === 'admin' || rol === 'coordinador' ? { ...s, rol } : null;
   }
-  function salirPanel() { ls.del('fbPanel'); ls.del('panelRol'); }
+  function salirPanel() { ls.del('fbPanel'); ls.del('panelRol'); ls.del('panelDemo'); }
 
   window.Estadisticas = {
     activo, sumar, enviar, registrarClave, pedirUbicacion, refrescarUbicacion, departamentoDe,
-    accesoPanel, sesionPanel, salirPanel, rolPanel: () => ls.get('panelRol', ''),
+    accesoPanel, sesionPanel, salirPanel, rolPanel: () => (activo() && ls.get('panelDemo', false)) ? '' : ls.get('panelRol', ''), esDemo,
     consultar, cargarDeptos, correoPanel, CONTADORES,
   };
 })();

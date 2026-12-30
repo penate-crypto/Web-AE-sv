@@ -1,0 +1,15 @@
+{
+ "nota": "SOLO PARA PRUEBAS mientras Firebase no está conectado: estos códigos abren el panel con DATOS DE EJEMPLO. Cuando se configure js/firebase-config.js este archivo deja de usarse.",
+ "roles": {
+  "056f862be61850f6ea3634e9a995eee8eb90c2d68cc52b7259802f29eb27a18d": "admin",
+  "87c528f88853a512a3ea7deb56b6dd60a9d2a6fc4b9351ad27ca482a57274912": "admin",
+  "04fca028e8d2d772389cfedd0a04359c9e0f36d4f653bb7a8697ea9813be4316": "admin",
+  "db5510b8d8f69facf6b26293123ef666c74d62dcc9e2f3c30ace5e740cee21a0": "admin",
+  "014049e388c5cd063788d296567c6365ff660a806cd714b2476fe35342d43ed8": "admin",
+  "d8f17ee0090afa33ad6e433941c6e22ff12d7138287aa0c6a2ac4a0e8e2a38d5": "coordinador",
+  "f6f3f82b3b64df50f3ebbc15d6c5f1b8993564e55e3e26ded87fc0c5ea0865e7": "coordinador",
+  "db2cfd8d102d1a1bb8055941d690ff0cddaae3126251dab1787bf7050745ec1a": "coordinador",
+  "be6ed54172e60605ce737d371b0d101239697cfcce1d2d4d7010a9927faf91e7": "coordinador",
+  "fd441bfc60107ea230d23675df83ac9fc1742a9b8b0e2885c80d5d7579d620bb": "coordinador"
+ }
+}

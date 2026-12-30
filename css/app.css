@@ -465,3 +465,4 @@ svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .pv-comp { padding: 8px 10px; border-radius: 10px; font-size: .86em; font-weight: 500; }
 .pv-comp.si { background: var(--okbg); color: #0a7c55; } .pv-comp.no { background: var(--surface2); border: 1px solid var(--divider); } .pv-comp.mal { background: var(--errbg); color: var(--err); }
 :root[data-theme="dark"] .pv-comp.si { color: #4fd1a5; background: #0d3b34; }
+.pv-demo { border-color: var(--pv-c2); background: color-mix(in srgb, var(--pv-c2) 10%, var(--surface)); }

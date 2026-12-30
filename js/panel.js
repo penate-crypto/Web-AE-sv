@@ -29,6 +29,11 @@
       const s = await E.sesionPanel();
       if (!s) { P.error = 'sesion'; P.cargando = false; return pintar(); }
       P.rol = s.rol;
+      if (s.demo) {
+        const [deptos, claves] = await Promise.all([E.cargarDeptos(), fetch('data/claves.json').then(r => r.json())]);
+        P.datos = { ...datosDemo(deptos, claves), deptos, claves, cuando: new Date(), demo: true };
+        P.cargando = false; return pintar();
+      }
       const [disp, uso, deptos] = await Promise.all([E.consultar(s, 'dispositivos'), E.consultar(s, 'uso', ['fecha', 'GREATER_THAN_OR_EQUAL', hace(400)]), E.cargarDeptos()]);
       const datos = { disp, uso, deptos, cuando: new Date() };
       if (s.rol === 'admin') {
@@ -40,6 +45,28 @@
       P.error = e.status === 403 || e.status === 401 ? 'permiso' : (navigator.onLine ? 'red' : 'sin-internet');
     }
     P.cargando = false; pintar();
+  }
+
+  // Datos de EJEMPLO (inventados) para el modo demostración. Siempre los mismos, para que se puedan comparar.
+  function datosDemo(deptos, claves) {
+    let s = 20261; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const pick = (pares) => { let x = rnd() * pares.reduce((n, p) => n + p[1], 0); for (const [v, w] of pares) { if ((x -= w) < 0) return v; } return pares[0][0]; };
+    const peso = { 'San Salvador': 30, 'La Libertad': 14, 'Santa Ana': 10, 'San Miguel': 9, 'Sonsonate': 6, 'Usulután': 5 };
+    const DEP = [...deptos.map(d => [d.n, peso[d.n] || 3]), ['', 12], ['FUERA', 2]];
+    const disp = [], uso = [], canjes = [];
+    for (let i = 0; i < 240; i++) {
+      const uid = 'demo' + i, d = pick(DEP), plat = pick([['android', 72], ['ios', 18], ['pc', 10]]);
+      const inicio = Math.floor(Math.pow(rnd(), 0.7) * 95), depto = d === 'FUERA' ? '' : d, pais = d === 'FUERA' ? 'otro' : d ? 'SV' : '';
+      let ultimo = hace(inicio);
+      for (let k = inicio; k >= 0; k--) {
+        if (rnd() >= 0.16 + (k < 10 ? 0.4 * rnd() : 0)) continue;
+        const c = (m) => Math.floor(rnd() * m); ultimo = hace(k);
+        uso.push({ uid, fecha: hace(k), depto, plataforma: plat, visitas: 1 + c(3), consultas: c(9), asistente: c(4), biblioteca: c(4), pdf: c(3), buscar: c(2), test: c(3), examen: c(2), paso: c(4), videoteca: c(2), youtube: c(2), capacitacion: c(2), ajustes: c(2), whatsapp: rnd() < .08 ? 1 : 0 });
+      }
+      disp.push({ id: uid, plataforma: plat, instalada: rnd() < 0.6, depto, pais, version: '1.0', creado: hace(inicio), ultimo });
+      if (rnd() < 0.9) canjes.push({ id: uid, clave: claves[Math.floor(rnd() * Math.min(claves.length, 350))], fecha: hace(inicio) });
+    }
+    return { disp, uso, canjes };
   }
 
   function resumen() {
@@ -221,6 +248,7 @@
     const rolTxt = (P.rol || E.rolPanel()) === 'admin' ? 'Administrador' : 'Coordinador';
     R.innerHTML = `<div class="etq-sup">PANEL · ${rolTxt.toUpperCase()}</div><div class="pv-top"><div class="h1">Panel</div>
         <button class="pv-salir" data-p="salir">Cerrar sesión del panel</button></div>
+      ${P.datos && P.datos.demo ? '<div class="tarjeta pv-aviso pv-demo"><b>Modo demostración.</b> Los números, el mapa y los canjes son DATOS DE EJEMPLO inventados, solo para ver cómo se verá el panel. Los datos reales aparecerán cuando se conecte Firebase.</div>' : ''}
       ${esAdmin ? `<div class="seg pv-pest"><button class="${P.pest === 'tablero' ? 'on' : ''}" data-p="pest" data-v="tablero">Tablero</button><button class="${P.pest === 'codigos' ? 'on' : ''}" data-p="pest" data-v="codigos">Códigos</button></div>` : ''}
       ${P.error ? htmlError() : P.cargando || !P.datos ? '<div class="pv-cargando"><div class="spinner"></div><p class="mini">Cargando datos…</p></div>' : P.pest === 'codigos' ? htmlCodigos() : htmlTablero()}`;
   }

@@ -1,5 +1,5 @@
 /* Service worker de Asistente Electoral SV: permite instalar la app y usarla sin internet. */
-const VERSION = 'aesv-v12';
+const VERSION = 'aesv-v13';
 const APP = 'app-' + VERSION;          // la app y sus datos: se guardan al instalar
 const LIBROS = 'libros-v1';            // los PDF: se guardan al abrirlos o con «Descargar libros»
 const EXTRA = 'extra-v1';              // fuentes de Google
@@ -8,7 +8,7 @@ const PRECACHE = [
   'js/app.js', 'js/firebase-config.js', 'js/estadisticas.js', 'js/panel.js', 'js/motor.js', 'js/preguntas.js', 'js/caliche.js', 'js/similitud.js', 'js/visor.js', 'js/pdfjs/pdf.min.js', 'js/pdfjs/pdf.worker.min.js',
   'data/aviso.json', 'data/banco_codigo_electoral.json', 'data/banco_conocimientos.json', 'data/banco_constitucion.json',
   'data/casos.json', 'data/claves.json', 'data/libros.json', 'data/pasos.json', 'data/preguntas.json', 'data/sinonimos_globales.json',
-  'data/preguntas_respuestas/banco_preguntas_respuestas.json', 'data/preguntas_respuestas/sinonimos_preguntas_respuestas.json', 'data/caliche_sv.json', 'data/departamentos_sv.json',
+  'data/preguntas_respuestas/banco_preguntas_respuestas.json', 'data/preguntas_respuestas/sinonimos_preguntas_respuestas.json', 'data/caliche_sv.json', 'data/departamentos_sv.json', 'data/roles_demo.json',
   'img/isotipo_02.png', 'img/logo_full_color_02.png',
   'img/equipo/rodrigo_penate.jpg', 'img/equipo/oscar_paredes.jpg', 'img/equipo/carlos_mojaras.jpg', 'img/equipo/eduardo_abrego.jpg', 'img/equipo/ramon_recinos.jpg', 'img/miniatura_playlist_1.png', 'img/miniatura_playlist_2.png', 'img/miniatura_playlist_3.png',
   'img/iconos/icono-192.png', 'img/iconos/icono-512.png', 'img/iconos/icono-maskable-512.png', 'img/iconos/apple-touch-icon.png', 'img/iconos/favicon-32.png',
