@@ -94,9 +94,9 @@
     equipo: [
       { nombre: 'Rodrigo Peñate', cargo: 'Creador y fundador de la aplicación', destacado: true },
       { nombre: 'Oscar Paredes', cargo: 'Coordinador del proyecto', destacado: true },
-      { nombre: 'Carlos Mojaras', cargo: 'Ingeniero en sistemas' },
-      { nombre: 'Eduardo Abrego', cargo: 'Ingeniero en sistemas' },
-      { nombre: 'Ramón Recinos', cargo: 'Ingeniero en sistemas' },
+      { nombre: 'Carlos Mojaras', cargo: 'Co-coordinador' },
+      { nombre: 'Eduardo Abrego', cargo: 'Co-coordinador' },
+      { nombre: 'Ramón Recinos', cargo: 'Co-coordinador' },
     ],
     herramientas: ['Claude Code', 'ChatGPT', 'Gemini'],
     notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
