@@ -363,5 +363,7 @@ svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .cred-her { padding: 14px; }
 .cred-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .cred-her .mini { margin: 10px 0 0; }
+.cred-sub { font-size: .78em; font-weight: 700; color: var(--text2); margin: 0 0 8px; }
+.cred-her .mini + .cred-sub { margin-top: 14px; }
 .cred-pie { text-align: center; margin: 18px 8px 8px; }
 .cajon-acerca { margin-top: 8px; opacity: .8; }

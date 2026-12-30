@@ -100,6 +100,7 @@
     ],
     herramientas: ['Claude Code', 'ChatGPT', 'Gemini', 'Google AI Studio'],
     notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
+    programacion: ['Python'],
   };
   const iniciales = (n) => n.replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
 
@@ -432,7 +433,8 @@
         <div class="etq-sup">EQUIPO CREADOR</div>
         <div class="tarjeta cred-lista">${CREDITOS.equipo.map((p) => persona(p, p.destacado ? 'jefe' : '')).join('')}</div>
         <div class="etq-sup">HERRAMIENTAS UTILIZADAS</div>
-        <div class="tarjeta cred-her"><div class="cred-chips">${CREDITOS.herramientas.map((h) => `<span class="chip">${esc(h)}</span>`).join('')}</div><p class="mini">${esc(CREDITOS.notaHerramientas)}</p></div>
+        <div class="tarjeta cred-her"><div class="cred-sub">Inteligencia artificial</div><div class="cred-chips">${CREDITOS.herramientas.map((h) => `<span class="chip">${esc(h)}</span>`).join('')}</div><p class="mini">${esc(CREDITOS.notaHerramientas)}</p>
+          <div class="cred-sub">Programación</div><div class="cred-chips">${CREDITOS.programacion.map((h) => `<span class="chip">${esc(h)}</span>`).join('')}</div></div>
         <p class="mini cred-pie">© ${new Date().getFullYear()} Asistente Electoral SV. Información de apoyo; no sustituye a las leyes ni a las instrucciones oficiales del TSE.</p>
       </div></div></div>`;
   }
