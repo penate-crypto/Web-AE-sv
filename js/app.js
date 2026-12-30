@@ -100,7 +100,7 @@
     ],
     herramientas: ['Claude Code', 'ChatGPT', 'Gemini', 'Google AI Studio'],
     notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
-    programacion: ['Python'],
+    programacion: ['Python', 'JavaScript', 'HTML', 'CSS', 'Kotlin'],
   };
   const iniciales = (n) => n.replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
 
