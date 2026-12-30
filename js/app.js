@@ -98,7 +98,7 @@
       { nombre: 'Eduardo Abrego', cargo: 'Co-coordinador' },
       { nombre: 'Ramón Recinos', cargo: 'Co-coordinador' },
     ],
-    herramientas: ['Claude Code', 'ChatGPT', 'Gemini'],
+    herramientas: ['Claude Code', 'ChatGPT', 'Gemini', 'Google AI Studio'],
     notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
   };
   const iniciales = (n) => n.replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
