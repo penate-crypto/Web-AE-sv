@@ -199,7 +199,8 @@
       if (D.claves.has(h)) { LS.set('activado', true); EST.registrarClave(h); siguiente(); return; }
       // ¿Es un código de administrador o coordinador? (necesita internet)
       try {
-        const rol = EST.activo() ? await EST.accesoPanel(norm) : null;
+        if (!EST.activo()) return pantallaLogin(/^(ADM|CRD)-/.test(norm) ? 'Este es un código de administración o coordinación, pero el panel aún no está activado en este sitio (falta conectar Firebase). Avise al ingeniero.' : 'El código no es válido. Revísalo e inténtalo de nuevo.');
+        const rol = await EST.accesoPanel(norm);
         if (rol) { LS.set('activado', true); S.tab = 'panel'; siguiente(); return; }
         pantallaLogin('El código no es válido. Revísalo e inténtalo de nuevo.');
       } catch (err) { pantallaLogin(err.sinInternet ? 'El código no es válido. Si es un código de administrador o coordinador, conéctese a internet.' : 'No se pudo comprobar el código. Revise su conexión e inténtelo de nuevo.'); }
@@ -702,6 +703,7 @@
     if (f.dataset.form === 'accesoPanel') {
       e.preventDefault(); const codigo = f.codigo.value.trim().toUpperCase(); if (!codigo) return;
       const b = f.querySelector('button'); b.disabled = true;
+      if (!EST.activo()) { toast('El panel aún no está activado en este sitio (falta conectar Firebase).'); return; }
       try { const rol = await EST.accesoPanel(codigo); if (rol) { S.tab = 'panel'; render(); toast(rol === 'admin' ? 'Bienvenido, administrador' : 'Bienvenido, coordinador'); } else { toast('El código no es válido para el panel.'); b.disabled = false; } }
       catch (err) { toast(err.sinInternet ? 'Necesita internet para entrar al panel.' : 'No se pudo conectar. Intente de nuevo.'); b.disabled = false; }
       return;
