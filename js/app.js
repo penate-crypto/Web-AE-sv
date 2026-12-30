@@ -92,11 +92,11 @@
   const CREDITOS = {
     version: '1.0',
     equipo: [
-      { nombre: 'Rodrigo Peñate', cargo: 'Creador y fundador de la aplicación', destacado: true },
-      { nombre: 'Oscar Paredes', cargo: 'Coordinador del proyecto', destacado: true },
-      { nombre: 'Carlos Mojaras', cargo: 'Co-coordinador' },
-      { nombre: 'Eduardo Abrego', cargo: 'Co-coordinador' },
-      { nombre: 'Ramón Recinos', cargo: 'Co-coordinador' },
+      { nombre: 'Rodrigo Peñate', foto: 'img/equipo/rodrigo_penate.jpg', cargo: 'Creador y fundador de la aplicación', destacado: true },
+      { nombre: 'Oscar Paredes', foto: 'img/equipo/oscar_paredes.jpg', cargo: 'Coordinador del proyecto', destacado: true },
+      { nombre: 'Carlos Mojaras', foto: 'img/equipo/carlos_mojaras.jpg', cargo: 'Co-coordinador' },
+      { nombre: 'Eduardo Abrego', foto: 'img/equipo/eduardo_abrego.jpg', cargo: 'Co-coordinador' },
+      { nombre: 'Ramón Recinos', foto: 'img/equipo/ramon_recinos.jpg', cargo: 'Co-coordinador' },
     ],
     herramientas: ['Claude Code', 'ChatGPT', 'Gemini', 'Google AI Studio'],
     notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
@@ -424,14 +424,26 @@
       <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--errbg);color:var(--err)">${ic('borrar')}</span><div><b>Gestión de datos</b><small>Todo se guarda solo en este navegador</small></div></div>
         <button class="btn btn-r btn-full" data-a="borrarHistorial">Borrar historial de consultas</button></div></div>`;
   }
+  let FOTO = null;
+  function verFoto(k) {
+    cerrarFoto(); const f = CREDITOS.equipo[k]; if (!f) return; FOTO = k;
+    const d = document.createElement('div'); d.className = 'cred-zoom'; d.dataset.a = 'cerrarFoto';
+    d.innerHTML = `<figure><img src="${f.foto}" alt="Foto de ${esc(f.nombre)}"><figcaption><b>${esc(f.nombre)}</b><small>${esc(f.cargo)}</small></figcaption></figure>`;
+    document.body.appendChild(d);
+  }
+  function cerrarFoto() { FOTO = null; document.querySelectorAll('.cred-zoom').forEach((x) => x.remove()); }
   function modalAcercaDe() {
-    const persona = (p, cls) => `<div class="cred-p ${cls || ''}"><span class="cred-av">${esc(iniciales(p.nombre))}</span><span><b>${esc(p.nombre)}</b><small>${esc(p.cargo)}</small></span></div>`;
+    const av = (p, k) => p.foto
+      ? `<button class="cred-av cred-foto" data-a="verFoto" data-i="${k}" aria-label="Ver foto de ${esc(p.nombre)}"><img src="${p.foto}" alt="" loading="lazy" onerror="this.remove()"><i>${esc(iniciales(p.nombre))}</i></button>`
+      : `<span class="cred-av">${esc(iniciales(p.nombre))}</span>`;
+    const persona = (p, cls, k) => `<div class="cred-p ${cls || ''}">${av(p, k)}<span><b>${esc(p.nombre)}</b><small>${esc(p.cargo)}</small></span></div>`;
+
     return `<div class="completa"><div class="completa-cab"><button class="ib" data-a="cerrarModal" aria-label="Volver">${ic('atras')}</button><div class="titulo"><b>Acerca de</b></div><span style="width:42px"></span></div>
       <div class="completa-cuerpo"><div class="ancho cred">
         <div class="tarjeta cred-cab"><img src="img/isotipo_02.png" alt=""><b>Asistente Electoral SV</b><small>Versión ${esc(CREDITOS.version)} · El Salvador</small>
           <p>Herramienta de apoyo para la jornada electoral: consulta de leyes, procedimientos de la JRV, test y material de capacitación.</p></div>
         <div class="etq-sup">EQUIPO CREADOR</div>
-        <div class="tarjeta cred-lista">${CREDITOS.equipo.map((p) => persona(p, p.destacado ? 'jefe' : '')).join('')}</div>
+        <div class="tarjeta cred-lista">${CREDITOS.equipo.map((p, k) => persona(p, p.destacado ? 'jefe' : '', k)).join('')}</div>
         <div class="etq-sup">HERRAMIENTAS UTILIZADAS</div>
         <div class="tarjeta cred-her"><div class="cred-sub">Inteligencia artificial</div><div class="cred-chips">${CREDITOS.herramientas.map((h) => `<span class="chip">${esc(h)}</span>`).join('')}</div><p class="mini">${esc(CREDITOS.notaHerramientas)}</p>
           <div class="cred-sub">Programación</div><div class="cred-chips">${CREDITOS.programacion.map((h) => `<span class="chip">${esc(h)}</span>`).join('')}</div></div>
@@ -637,7 +649,7 @@
       case 'instalar': instalar(); break;
       case 'cerrarBanner': LS.set('bannerInstalar', 'no'); rerenderContenido(); break;
       case 'descargarLibros': descargarLibros(); break;
-      case 'cerrarModal': S.modal = null; rerenderModal(); break;
+      case 'cerrarModal': cerrarFoto(); S.modal = null; rerenderModal(); break;
       case 'examen': nuevoExamen(); break;
       case 'resp': EX.r[EX.i] = +el.dataset.k; rerenderModal(); break;
       case 'sigEx': if (EX.i < 24) EX.i++; else EX.fin = true; rerenderModal(); break;
@@ -657,7 +669,9 @@
       case 'fs': S.fs = +v; LS.set('fs', S.fs); aplicarTema(); rerenderContenido(); break;
       case 'vistaLib': S.vistaLib = v; LS.set('vistaLib', v); rerenderContenido(); break;
       case 'verAviso': S.modal = modalAviso; rerenderModal(); break;
-      case 'acercaDe': S.cajon = false; S.modal = modalAcercaDe; render(); break;
+      case 'acercaDe': S.cajon = false; cerrarFoto(); S.modal = modalAcercaDe; render(); break;
+      case 'verFoto': verFoto(+el.dataset.i); break;
+      case 'cerrarFoto': cerrarFoto(); break;
       case 'borrarHistorial': if (confirm('¿Borrar el historial de consultas de este navegador?')) { S.chat = []; LS.set('historial', []); rerenderChat(); toast('Historial borrado'); } break;
     }
   });
@@ -676,7 +690,7 @@
   document.addEventListener('input', (e) => {
     if (e.target.classList && e.target.classList.contains('campo-chat')) { borrador = e.target.value; e.target.style.height = ''; e.target.style.height = Math.min(e.target.scrollHeight, 110) + 'px'; }
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (S.modal) { S.modal = null; rerenderModal(); } else if (S.chatAbierto) { S.chatAbierto = false; render(); } else if (S.cajon) { S.cajon = false; render(); } } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (FOTO != null) { cerrarFoto(); } else if (S.modal) { S.modal = null; rerenderModal(); } else if (S.chatAbierto) { S.chatAbierto = false; render(); } else if (S.cajon) { S.cajon = false; render(); } } });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   cargarDatos().then(siguiente).catch(() => { $app.innerHTML = '<div class="pantalla-centro"><p>No se pudieron cargar los datos. Abra el sitio desde un servidor web (no con doble clic al archivo).</p></div>'; });
