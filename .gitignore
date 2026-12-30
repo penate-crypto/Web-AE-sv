@@ -1,0 +1,6 @@
+node_modules/
+# Accesos del panel: los códigos reales y la llave de servicio NUNCA van al repositorio
+herramientas/accesos/*.csv
+!herramientas/accesos/accesos_ejemplo.csv
+herramientas/accesos/*.json
+*-firebase-adminsdk-*.json

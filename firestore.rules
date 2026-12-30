@@ -1,0 +1,72 @@
+rules_version = '2';
+// Reglas de Firestore — Asistente Electoral SV
+// - Cada equipo (cuenta anónima) solo puede escribir SUS propios datos, con campos y valores limitados.
+// - Nadie puede leer los datos de otros, salvo las cuentas con rol de panel:
+//     coordinador → tablero (dispositivos y uso)
+//     admin       → tablero + códigos canjeados
+// - El rol lo asigna solo el script herramientas/accesos/crear_accesos.mjs (no se puede poner desde la app).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function rol() { return request.auth == null ? '' : request.auth.token.get('rol', ''); }
+    function esPanel() { return rol() == 'admin' || rol() == 'coordinador'; }
+    function esAdmin() { return rol() == 'admin'; }
+    function esDueno(uid) { return request.auth != null && request.auth.uid == uid; }
+    function texto(v, max) { return v is string && v.size() <= max; }
+    function fecha(v) { return v is string && v.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$'); }
+    function cuenta(d, k) { return !(k in d) || (d[k] is int && d[k] >= 0 && d[k] <= 100000); }
+    function plataforma(v) { return v in ['android', 'ios', 'pc', 'otro']; }
+
+    match /dispositivos/{uid} {
+      allow read: if esPanel();
+      allow create, update: if esDueno(uid)
+        && request.resource.data.keys().hasOnly(['plataforma', 'instalada', 'depto', 'pais', 'version', 'creado', 'ultimo'])
+        && plataforma(request.resource.data.plataforma)
+        && request.resource.data.instalada is bool
+        && texto(request.resource.data.depto, 40)
+        && request.resource.data.pais in ['SV', 'otro', '']
+        && texto(request.resource.data.version, 20)
+        && fecha(request.resource.data.creado) && fecha(request.resource.data.ultimo);
+    }
+
+    match /uso/{id} {
+      allow read: if esPanel();
+      allow create, update: if request.auth != null
+        && id == request.auth.uid + '_' + request.resource.data.fecha
+        && request.resource.data.keys().hasOnly(['uid', 'fecha', 'depto', 'plataforma', 'visitas', 'consultas', 'asistente', 'biblioteca', 'pdf', 'buscar', 'test', 'examen', 'paso', 'videoteca', 'youtube', 'capacitacion', 'ajustes', 'whatsapp'])
+        && request.resource.data.uid == request.auth.uid
+        && fecha(request.resource.data.fecha)
+        && texto(request.resource.data.depto, 40)
+        && plataforma(request.resource.data.plataforma)
+        && validarCuentas(request.resource.data);
+    }
+    function validarCuentas(d) {
+      return cuenta(d, 'visitas')
+        && cuenta(d, 'consultas')
+        && cuenta(d, 'asistente')
+        && cuenta(d, 'biblioteca')
+        && cuenta(d, 'pdf')
+        && cuenta(d, 'buscar')
+        && cuenta(d, 'test')
+        && cuenta(d, 'examen')
+        && cuenta(d, 'paso')
+        && cuenta(d, 'videoteca')
+        && cuenta(d, 'youtube')
+        && cuenta(d, 'capacitacion')
+        && cuenta(d, 'ajustes')
+        && cuenta(d, 'whatsapp');
+    }
+
+    match /canjes/{uid} {
+      allow read: if esAdmin();
+      allow create, update: if esDueno(uid)
+        && request.resource.data.keys().hasOnly(['clave', 'fecha'])
+        && request.resource.data.clave is string && request.resource.data.clave.matches('^[0-9a-f]{64}$')
+        && fecha(request.resource.data.fecha);
+    }
+
+    // Todo lo demás: cerrado
+    match /{todo=**} {
+      allow read, write: if false;
+    }
+  }
+}

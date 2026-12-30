@@ -1,0 +1,58 @@
+GUÍA PARA EL INGENIERO — ESTADÍSTICAS Y PANEL DE ADMINISTRADORES / COORDINADORES
+
+Se hace una sola vez. Todo es en el mismo proyecto de Firebase donde ya está el sitio.
+
+1. ACTIVAR LOS SERVICIOS (consola de Firebase)
+   a) Compilación → Firestore Database → «Crear base de datos» → modo producción →
+      ubicación cercana (por ejemplo nam5 o us-central1).
+   b) Compilación → Authentication → «Comenzar» → Método de acceso:
+        - activar «Anónimo»
+        - activar «Correo electrónico/contraseña»
+   El plan gratuito (Spark) alcanza.
+
+2. CONECTAR LA APP
+   Configuración del proyecto → General → Sus apps → (si no hay, «Agregar app» → Web) →
+   copie apiKey y projectId en js/firebase-config.js
+   (estos dos valores son públicos; la seguridad la dan las reglas del paso 3).
+
+3. SUBIR LAS REGLAS DE SEGURIDAD
+   En su firebase.json agregue la clave "firestore" y la lista "ignore" de hosting:
+
+     {
+       "hosting": {
+         "public": ".",                         <- deje el valor que ya tiene
+         "ignore": ["firebase.json", "**/.*", "**/node_modules/**",
+                    "herramientas/**", "pruebas/**", "firestore.rules", "README.md"]
+       },
+       "firestore": { "rules": "firestore.rules" }
+     }
+
+   («ignore» evita que la carpeta herramientas y las pruebas queden públicas en el sitio.)
+   Luego:   firebase deploy --only firestore:rules
+
+4. CREAR LOS CÓDIGOS DE ADMINISTRADORES Y COORDINADORES
+   En la carpeta herramientas/accesos:
+     a) npm install firebase-admin
+     b) Consola → Configuración del proyecto → Cuentas de servicio → «Generar nueva clave privada».
+        Guarde el .json FUERA del repositorio (nunca lo suba a GitHub ni al hosting).
+     c) Copie accesos_ejemplo.csv a, por ejemplo, ~/accesos_reales.csv y escriba los códigos:
+          codigo,rol,nombre
+          (código de 8 caracteres o más),admin,Nombre
+          (otro código),coordinador,Nombre
+     d) node crear_accesos.mjs ~/accesos_reales.csv ~/llave-servicio.json
+   - El mismo código sirve en todos los equipos que se quiera.
+   - Para cambiar el rol o quitar un acceso: edite el CSV (rol = quitar) y vuelva a correr el script.
+
+5. PUBLICAR EL SITIO
+     firebase deploy --only hosting
+
+6. COMPROBAR
+   - Abra el sitio en un teléfono, active con un código normal y acepte el aviso (ahora menciona
+     las estadísticas). En 1 o 2 minutos aparecen datos en Firestore (colecciones dispositivos y uso).
+   - En la pantalla de activación (o en Ajustes → «Acceso para coordinación») escriba un código
+     de coordinador: se abre el Panel con el tablero. Con un código de administrador aparece
+     además la pestaña «Códigos».
+
+RECOMENDADO (seguridad extra)
+   - Google Cloud → APIs y servicios → Credenciales → la «Browser key» de Firebase →
+     restringir por sitios web a su dominio de Firebase (y al de GitHub Pages si se usa).

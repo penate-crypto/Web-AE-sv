@@ -22,6 +22,7 @@
     video: 'M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-8 12.5v-9l6 4.5-6 4.5z',
     pregunta: 'M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z',
     escuela: 'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z',
+    grafica: 'M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z',
     ajustes: 'M19.14 12.94a7.07 7.07 0 0 0 .06-.94c0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z',
     buscar: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
     pdf: 'M20 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z',
@@ -102,6 +103,10 @@
     notaHerramientas: 'y otras herramientas de inteligencia artificial que apoyaron el diseño, la programación y la revisión de contenidos.',
     programacion: ['Python', 'JavaScript', 'HTML', 'CSS', 'Kotlin'],
   };
+  // Estadísticas anónimas (js/estadisticas.js); si no está configurado Firebase no hace nada.
+  const EST = window.Estadisticas || { activo: () => false, sumar() {}, enviar() {}, registrarClave() {}, rolPanel: () => '', refrescarUbicacion() {} };
+  const extras = () => EST.rolPanel() ? [...EXTRAS, ['panel', 'Panel', 'grafica']] : EXTRAS;
+  const VERSION_AVISO = 2;
   const iniciales = (n) => n.replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
 
   // ---------- Estado ----------
@@ -144,6 +149,7 @@
       if (S.tab === 'ajustes') rerenderContenido();
     }
   });
+  const htmlBannerUbic = () => (EST.activo() && S.tab !== 'panel' && !LS.get('ubicPreg', false) && 'geolocation' in navigator) ? `<div class="tarjeta banner-inst banner-ubic"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('info')}</span><div class="t"><b>¿Nos ayuda a saber en qué departamento se usa la app?</b><small>Solo se guarda el departamento, nunca su ubicación exacta.</small></div><button class="btn btn-p" data-a="ubicSi">Permitir</button><button class="ib" data-a="ubicNo" aria-label="Ahora no">${ic('cerrar')}</button></div>` : '';
   const htmlBannerInstalar = () => (puedeInstalar() && LS.get('bannerInstalar', 'si') !== 'no') ? `<div class="tarjeta banner-inst"><img src="img/iconos/icono-192.png" alt=""><div class="t"><b>Instale la app</b><small>Ábrala desde su pantalla de inicio y úsela sin internet.</small></div><button class="btn btn-p" data-a="instalar">Instalar</button><button class="ib" data-a="cerrarBanner" aria-label="Cerrar">${ic('cerrar')}</button></div>` : '';
 
   const aplicarTema = () => { document.documentElement.dataset.theme = S.tema; document.documentElement.style.setProperty('--fs', S.fs); };
@@ -190,8 +196,13 @@
       if (!norm || norm.length > 128) return pantallaLogin('Código no válido.');
       if (!D.claves) D.claves = new Set(await fetch('data/claves.json').then(x => x.json()));
       const h = await sha256(norm);
-      if (D.claves.has(h)) { LS.set('activado', true); siguiente(); }
-      else pantallaLogin('El código no es válido. Revísalo e inténtalo de nuevo.');
+      if (D.claves.has(h)) { LS.set('activado', true); EST.registrarClave(h); siguiente(); return; }
+      // ¿Es un código de administrador o coordinador? (necesita internet)
+      try {
+        const rol = EST.activo() ? await EST.accesoPanel(norm) : null;
+        if (rol) { LS.set('activado', true); S.tab = 'panel'; siguiente(); return; }
+        pantallaLogin('El código no es válido. Revísalo e inténtalo de nuevo.');
+      } catch (err) { pantallaLogin(err.sinInternet ? 'El código no es válido. Si es un código de administrador o coordinador, conéctese a internet.' : 'No se pudo comprobar el código. Revise su conexión e inténtelo de nuevo.'); }
     });
   }
   function pantallaAviso() {
@@ -207,14 +218,15 @@
   }
   function siguiente() {
     if (!LS.get('activado', false)) return pantallaLogin();
-    if (!LS.get('aviso', false)) return pantallaAviso();
+    if (!LS.get('aviso', false) || LS.get('avisoVersion', 1) < VERSION_AVISO) return pantallaAviso();
     if (!LS.get('introVista', false)) return pantallaIntro();
+    if (!siguiente.contada) { siguiente.contada = true; EST.sumar('visitas'); EST.refrescarUbicacion(); }
     render();
   }
 
   // ---------- Estructura ----------
   function render() {
-    const navItems = (cls) => [...TABS, ...EXTRAS].map(([id, n, i], k) => (k === TABS.length ? '<div class="sep"></div>' : '') +
+    const navItems = (cls) => [...TABS, ...extras()].map(([id, n, i], k) => (k === TABS.length ? '<div class="sep"></div>' : '') +
       `<button class="item-nav ${cls || ''} ${S.tab === id ? 'on' : ''}" data-tab="${id}">${ic(i)}<span>${n}</span></button>`).join('');
     const chatHTML = htmlChat();
     const itemInstalar = puedeInstalar() ? `<button class="item-nav" data-a="instalar">${ic('bajar')}<span>Instalar app</span></button>` : '';
@@ -228,7 +240,7 @@
           <button class="ib" data-a="recargar" aria-label="Volver al inicio">${ic('recargar')}</button>
           <span class="ib"><img src="img/isotipo_02.png" alt=""></span>
         </header>
-        <div class="scroll" id="scroll"><main class="contenido" id="contenido">${htmlBannerInstalar()}${htmlTab()}</main></div>
+        <div class="scroll" id="scroll"><main class="contenido" id="contenido">${htmlBannerInstalar()}${htmlBannerUbic()}${htmlTab()}</main></div>
       </div>
       <aside class="panel-chat" id="panelChat">${chatHTML}</aside>
       <nav class="bottomnav">${TABS.map(([id, n, i]) => `<button data-tab="${id}" data-testid="nav_item_${id}" class="${S.tab === id ? 'on' : ''}"><span class="pill">${ic(i)}</span>${n}</button>`).join('')}</nav>
@@ -240,7 +252,7 @@
     <div id="modal">${S.modal ? S.modal() : ''}</div>`;
     despuesDeRender();
   }
-  function rerenderContenido() { const c = document.getElementById('contenido'); if (c) { c.innerHTML = htmlBannerInstalar() + htmlTab(); despuesDeRender(); } }
+  function rerenderContenido() { const c = document.getElementById('contenido'); if (c) { c.innerHTML = htmlBannerInstalar() + htmlBannerUbic() + htmlTab(); despuesDeRender(); } }
   function rerenderModal() { const m = document.getElementById('modal'); if (m) m.innerHTML = S.modal ? S.modal() : ''; }
   function rerenderChat() {
     const h = htmlChat();
@@ -249,6 +261,7 @@
     document.querySelectorAll('.mensajes').forEach(m => { m.scrollTop = 0; });
   }
   function despuesDeRender() {
+    const pr = document.getElementById('panelRaiz'); if (pr && window.Panel) Panel.montar(pr);
     document.querySelectorAll('.mensajes').forEach(m => { m.scrollTop = 0; });
     const car = document.getElementById('carrusel');
     if (car) car.addEventListener('scroll', () => {
@@ -268,6 +281,7 @@
       case 'videoteca': return htmlVideoteca();
       case 'capacitacion': return htmlCapacitacion();
       case 'ajustes': return htmlAjustes();
+      case 'panel': return EST.rolPanel() && window.Panel ? '<div id="panelRaiz"></div>' : htmlBiblioteca();
     }
     return '';
   }
@@ -416,12 +430,16 @@
         <p class="mini" style="margin:0">En la web, el dictado usa el reconocimiento de voz del navegador (Chrome o Edge). Si su navegador no lo ofrece, el botón del micrófono no aparece.</p></div>
       <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('mazo')}</span><div><b>Información legal y privacidad</b><small>Aviso que aceptó al entrar</small></div></div>
         <button class="btn btn-o btn-full" data-a="verAviso">Ver aviso legal</button></div>
+      ${EST.activo() ? (EST.rolPanel() ? `<div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('grafica')}</span><div><b>Panel de ${EST.rolPanel() === 'admin' ? 'administración' : 'coordinación'}</b><small>Tablero de uso de la app${EST.rolPanel() === 'admin' ? ' y códigos' : ''}</small></div></div>
+        <button class="btn btn-p btn-full" data-a="abrirPanel">${ic('grafica')} Abrir panel</button></div>`
+      : `<div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('candado')}</span><div><b>Acceso para coordinación</b><small>Solo para administradores y coordinadores</small></div></div>
+        <form class="pv-acceso" data-form="accesoPanel" autocomplete="off"><label class="campo">${ic('llave')}<input name="codigo" autocomplete="off" placeholder="Código del panel" maxlength="128"></label><button class="btn btn-o">Entrar</button></form></div>`) : ''}
       <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--info);color:var(--primary)">${ic('info')}</span><div><b>Acerca de</b><small>Versión ${CREDITOS.version} · Equipo creador y herramientas</small></div></div>
         <button class="btn btn-o btn-full" data-a="acercaDe">${ic('gente')} Ver créditos</button></div>
       <div class="tarjeta ajuste"><div class="ajuste-cab"><div><b>Contacto</b><small>Escríbanos si tiene dudas o sugerencias</small></div></div>
         <a class="fila" href="https://wa.me/50374018574" target="_blank" rel="noopener"><span style="color:#25D366">${ic('whats')}</span><span class="t">WhatsApp<small>+503 7401 8574</small></span>${ic('flecha')}</a>
         <a class="fila" href="mailto:ai.proyectoelectorial@gmail.com"><span style="color:#EA4335">${ic('mail')}</span><span class="t">Correo electrónico<small>ai.proyectoelectorial@gmail.com</small></span>${ic('flecha')}</a></div>
-      <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--errbg);color:var(--err)">${ic('borrar')}</span><div><b>Gestión de datos</b><small>Todo se guarda solo en este navegador</small></div></div>
+      <div class="tarjeta ajuste"><div class="ajuste-cab"><span class="aviso-ic" style="background:var(--errbg);color:var(--err)">${ic('borrar')}</span><div><b>Gestión de datos</b><small>Sus consultas se guardan solo en este navegador</small></div></div>
         <button class="btn btn-r btn-full" data-a="borrarHistorial">Borrar historial de consultas</button></div></div>`;
   }
   let FOTO = null;
@@ -547,7 +565,7 @@
     if (/^[1-3]$/.test(q)) { const ult = [...S.chat].reverse().find(m => m.de === 'bot' && m.opciones); if (ult && ult.opciones[+q - 1]) q = ult.opciones[+q - 1]; }
     // Cada consulta empieza con el chat limpio: solo se muestra la pregunta nueva y su respuesta.
     if (leyendo) detenerLectura();
-    S.chat = [{ de: 'yo', text: q }]; S.consultando = true; rerenderChat();
+    S.chat = [{ de: 'yo', text: q }]; S.consultando = true; rerenderChat(); EST.sumar('consultas');
     setTimeout(() => {
       const m = responder(q);
       m.consulta = q; S.chat = [S.chat[0], m]; S.consultando = false;
@@ -621,18 +639,19 @@
   const esPC = () => matchMedia('(min-width: 1200px)').matches;
   function abrirChat(con) {
     if (esPC()) { if (con) preguntar(con); const i = document.querySelector('#panelChat .campo-chat'); if (i) i.focus(); return; }
-    S.chatAbierto = true; render(); if (con) preguntar(con);
+    EST.sumar('asistente'); S.chatAbierto = true; render(); if (con) preguntar(con);
   }
 
   // ---------- Eventos ----------
   document.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tab]');
-    if (tab) { S.tab = tab.dataset.tab; S.cajon = false; render(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); return; }
+    if (tab) { EST.sumar(tab.dataset.tab); S.tab = tab.dataset.tab; S.cajon = false; render(); const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; window.scrollTo(0, 0); return; }
+    const enl = e.target.closest('a.video, a.no-era'); if (enl) EST.sumar(enl.classList.contains('video') ? 'youtube' : 'whatsapp');
     const el = e.target.closest('[data-a]'); if (!el) return;
     const a = el.dataset.a, v = el.dataset.v;
     switch (a) {
       case 'tema': S.tema = S.tema === 'dark' ? 'light' : 'dark'; LS.set('tema', S.tema); aplicarTema(); if (document.querySelector('.shell')) render(); else siguiente(); break;
-      case 'aceptar': LS.set('aviso', true); siguiente(); break;
+      case 'aceptar': LS.set('aviso', true); LS.set('avisoVersion', VERSION_AVISO); siguiente(); break;
       case 'rechazar': $app.innerHTML = `<div class="pantalla-centro"><div class="tarjeta login-card"><h3>Consentimiento Requerido</h3><p class="sub">Para utilizar Asistente Electoral SV es necesario aceptar los Términos y Condiciones y la Política de Privacidad.</p><button class="btn btn-p btn-full" data-a="volverAviso">Volver al aviso</button></div></div>`; break;
       case 'volverAviso': pantallaAviso(); break;
       case 'cajon': S.cajon = !S.cajon; render(); break;
@@ -644,15 +663,18 @@
       case 'copiar': { const m = S.chat[+el.dataset.i]; if (m && navigator.clipboard) navigator.clipboard.writeText(m.text).then(() => toast('Respuesta copiada')); break; }
       case 'leer': { if (leyendo) detenerLectura(); else { const m = S.chat[+el.dataset.i]; if (m) leer(m.text); } break; }
       case 'libCat': S.libCat = v; rerenderContenido(); break;
-      case 'buscarLibro': { const l = D.libros.find(x => x.id === el.dataset.id); VisorPDF.abrir(l.id, l.titulo, 1, '', true); break; }
-      case 'pdf': { const l = D.libros.find(x => x.id === el.dataset.id) || { titulo: (PORTADAS[el.dataset.id] || ['', 'Documento'])[1] }; VisorPDF.abrir(el.dataset.id, l.titulo, +(el.dataset.p || 1)); break; }
+      case 'buscarLibro': { EST.sumar('buscar'); const l = D.libros.find(x => x.id === el.dataset.id); VisorPDF.abrir(l.id, l.titulo, 1, '', true); break; }
+      case 'pdf': { EST.sumar('pdf'); const l = D.libros.find(x => x.id === el.dataset.id) || { titulo: (PORTADAS[el.dataset.id] || ['', 'Documento'])[1] }; VisorPDF.abrir(el.dataset.id, l.titulo, +(el.dataset.p || 1)); break; }
       case 'instalar': instalar(); break;
+      case 'ubicSi': LS.set('ubicPreg', true); rerenderContenido(); EST.pedirUbicacion().then(ok => toast(ok ? 'Gracias. Solo se guardó el departamento.' : 'No se activó la ubicación.')); break;
+      case 'ubicNo': LS.set('ubicPreg', true); rerenderContenido(); break;
+      case 'abrirPanel': S.tab = 'panel'; render(); break;
       case 'cerrarBanner': LS.set('bannerInstalar', 'no'); rerenderContenido(); break;
       case 'descargarLibros': descargarLibros(); break;
       case 'cerrarModal': cerrarFoto(); S.modal = null; rerenderModal(); break;
       case 'examen': nuevoExamen(); break;
       case 'resp': EX.r[EX.i] = +el.dataset.k; rerenderModal(); break;
-      case 'sigEx': if (EX.i < 24) EX.i++; else EX.fin = true; rerenderModal(); break;
+      case 'sigEx': if (EX.i < 24) EX.i++; else { EX.fin = true; EST.sumar('examen'); } rerenderModal(); break;
       case 'estudio': ES = { q: '', cat: 'Todas', todas: false, vis: {} }; S.modal = modalEstudio; rerenderModal(); break;
       case 'estCat': ES.cat = v; rerenderModal(); break;
       case 'estTodas': ES.todas = !ES.todas; rerenderModal(); break;
@@ -675,8 +697,15 @@
       case 'borrarHistorial': if (confirm('¿Borrar el historial de consultas de este navegador?')) { S.chat = []; LS.set('historial', []); rerenderChat(); toast('Historial borrado'); } break;
     }
   });
-  document.addEventListener('submit', (e) => {
+  document.addEventListener('submit', async (e) => {
     const f = e.target;
+    if (f.dataset.form === 'accesoPanel') {
+      e.preventDefault(); const codigo = f.codigo.value.trim().toUpperCase(); if (!codigo) return;
+      const b = f.querySelector('button'); b.disabled = true;
+      try { const rol = await EST.accesoPanel(codigo); if (rol) { S.tab = 'panel'; render(); toast(rol === 'admin' ? 'Bienvenido, administrador' : 'Bienvenido, coordinador'); } else { toast('El código no es válido para el panel.'); b.disabled = false; } }
+      catch (err) { toast(err.sinInternet ? 'Necesita internet para entrar al panel.' : 'No se pudo conectar. Intente de nuevo.'); b.disabled = false; }
+      return;
+    }
     if (f.dataset.form === 'chat') { e.preventDefault(); if (grabando && rec) rec.abort(); const i = f.querySelector('.campo-chat'); const q = i.value; i.value = ''; i.style.height = ''; borrador = ''; preguntar(q); }
   });
   document.addEventListener('input', (e) => {
@@ -693,5 +722,6 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (FOTO != null) { cerrarFoto(); } else if (S.modal) { S.modal = null; rerenderModal(); } else if (S.chatAbierto) { S.chatAbierto = false; render(); } else if (S.cajon) { S.cajon = false; render(); } } });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('aesv-panel-salir', () => { if (window.Panel) Panel.reiniciar(); S.tab = 'ajustes'; render(); toast('Sesión del panel cerrada'); });
   cargarDatos().then(siguiente).catch(() => { $app.innerHTML = '<div class="pantalla-centro"><p>No se pudieron cargar los datos. Abra el sitio desde un servidor web (no con doble clic al archivo).</p></div>'; });
 })();
