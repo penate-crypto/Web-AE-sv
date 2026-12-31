@@ -1,0 +1,31 @@
+# Da de alta (o quita) los códigos de administradores y coordinadores en Firebase.
+# Se ejecuta a mano: GitHub → Actions → «Crear accesos del panel» → Run workflow.
+# Usa dos secretos del repositorio:
+#   FIREBASE_SERVICE_ACCOUNT  contenido del .json de la cuenta de servicio
+#   ACCESOS_PANEL             contenido del CSV  codigo,rol,nombre  (nunca se guarda en el repositorio)
+# El registro de la ejecución solo muestra rol y nombre, nunca los códigos.
+name: Crear accesos del panel
+on:
+  workflow_dispatch:
+jobs:
+  accesos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar firebase-admin
+        working-directory: herramientas/accesos
+        run: npm install --no-save firebase-admin@12
+      - name: Crear accesos
+        working-directory: herramientas/accesos
+        env:
+          LLAVE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          ACCESOS: ${{ secrets.ACCESOS_PANEL }}
+        run: |
+          umask 077
+          printf '%s' "$LLAVE" > "$RUNNER_TEMP/llave.json"
+          printf '%s\n' "$ACCESOS" > "$RUNNER_TEMP/accesos.csv"
+          node crear_accesos.mjs "$RUNNER_TEMP/accesos.csv" "$RUNNER_TEMP/llave.json"
+          rm -f "$RUNNER_TEMP/llave.json" "$RUNNER_TEMP/accesos.csv"

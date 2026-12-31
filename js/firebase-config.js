@@ -6,6 +6,6 @@
 // Mientras apiKey esté vacío, la app funciona igual pero no envía estadísticas
 // y el acceso de administradores y coordinadores no se activa.
 window.AESV_FIREBASE = {
-  apiKey: '',
-  projectId: '',
+  apiKey: 'AIzaSyCPbh9J1O3P3YVbUnrVyL1HCzZXXVJXc24',
+  projectId: 'asistente-electoral-ffb36',
 };
